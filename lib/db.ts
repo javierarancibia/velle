@@ -96,7 +96,7 @@ export async function createCodOrder(input: {
   productId: string;
   variantId: string;
   customerName: string;
-  customerEmail: string;
+  customerEmail: string | null;
   customerPhone: string;
   shippingAddress: Record<string, unknown>;
   amountTotalCents: number;

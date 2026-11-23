@@ -13,6 +13,31 @@ interface Props {
   variants: ProductVariantRow[]; // ordered by price_cents ascending
 }
 
+// Velle's WhatsApp, digits with country code (same variable the COD success
+// page uses). Unset = no WhatsApp button. Added 23 Nov 2026: the page had no
+// way to ask a quick question except email.
+const VELLE_WHATSAPP = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || null;
+const WHATSAPP_QUESTION_URL = VELLE_WHATSAPP
+  ? `https://wa.me/${VELLE_WHATSAPP}?text=${encodeURIComponent("Hola, tengo una pregunta sobre el cuadro La Luz de Jesús")}`
+  : null;
+
+function WhatsAppQuestionButton() {
+  if (!WHATSAPP_QUESTION_URL) return null;
+  return (
+    <a
+      href={WHATSAPP_QUESTION_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366] bg-white py-3 text-sm font-medium text-foreground"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden>
+        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" />
+      </svg>
+      ¿Tienes dudas? Escríbenos por WhatsApp
+    </a>
+  );
+}
+
 // Cropped from our own customer photos in public/web-media.
 const AVATARS = [1, 2, 3, 4].map((n) => `${MEDIA}/avatar-${n}.webp`);
 
@@ -566,6 +591,8 @@ export default function CuadroJesusProductClient({ product, variants }: Props) {
             </Link>
           </p>
 
+          <WhatsAppQuestionButton />
+
           <div className="md:hidden mt-8">{infoAccordions}</div>
         </div>
       </section>
@@ -686,7 +713,19 @@ export default function CuadroJesusProductClient({ product, variants }: Props) {
             Preguntas frecuentes
           </h2>
           <p className="mt-3 text-center text-sm text-muted">
-            ¿Tienes otra pregunta? Escríbenos a <span className="text-foreground">info@velle.es</span>.
+            ¿Tienes otra pregunta?{" "}
+            {WHATSAPP_QUESTION_URL ? (
+              <>
+                <a href={WHATSAPP_QUESTION_URL} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2">
+                  Escríbenos por WhatsApp
+                </a>{" "}
+                o a <span className="text-foreground">info@velle.es</span>.
+              </>
+            ) : (
+              <>
+                Escríbenos a <span className="text-foreground">info@velle.es</span>.
+              </>
+            )}
           </p>
           <div className="mt-8 border-t border-border">
             {FAQ.map((item) => (

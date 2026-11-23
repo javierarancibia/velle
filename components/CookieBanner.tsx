@@ -25,6 +25,35 @@ function countConsentEvent(event: "shown" | "granted" | "denied", fromAd: boolea
 // the dialog sits at the bottom without dimming or locking the page.
 const READABLE_PAGES = ["/cookies", "/privacidad", "/aviso-legal", "/condiciones"];
 
+// The dialog covered the product on the first screen, and 31 % of ad visitors
+// left without answering it (20–23 Nov 2026). Now it waits until the visitor
+// scrolls or 6 seconds pass, so the first thing they see is the frame. No
+// optional cookie loads before an answer either way. Returns a cancel function.
+const FIRST_LOOK_MS = 6000;
+const FIRST_LOOK_SCROLL_PX = 150;
+function openAfterFirstLook(open: () => void): () => void {
+  let done = false;
+  const fire = () => {
+    if (done) return;
+    done = true;
+    cancel();
+    open();
+  };
+  const onScroll = () => {
+    if (window.scrollY > FIRST_LOOK_SCROLL_PX) fire();
+  };
+  const timer = window.setTimeout(fire, FIRST_LOOK_MS);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  function cancel() {
+    window.clearTimeout(timer);
+    window.removeEventListener("scroll", onScroll);
+  }
+  return () => {
+    done = true;
+    cancel();
+  };
+}
+
 export default function CookieBanner() {
   const pathname = usePathname();
   const blocking = !READABLE_PAGES.includes(pathname);
@@ -38,19 +67,31 @@ export default function CookieBanner() {
   useEffect(() => {
     // Cookies are only readable after mount, so the first visit shows the
     // banner one frame after hydration rather than flashing on returning visitors.
+    let cancelDelay = () => {};
     if (readConsent() === null) {
       const fromAd = new URLSearchParams(window.location.search).has("fbclid");
       counted.current = { fromAd };
+      // Counted on arrival, not when the dialog appears, so "shown" still means
+      // one per visitor and compares with the counts before 23 Nov 2026.
       countConsentEvent("shown", fromAd);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setOpen(true);
+      if (READABLE_PAGES.includes(window.location.pathname)) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setOpen(true);
+      } else {
+        cancelDelay = openAfterFirstLook(() => setOpen(true));
+      }
     }
-    return onConsentOpen(() => {
+    const stopListening = onConsentOpen(() => {
+      cancelDelay();
       counted.current = null;
       setAds(readConsent() === "granted");
       setConfiguring(true);
       setOpen(true);
     });
+    return () => {
+      cancelDelay();
+      stopListening();
+    };
   }, []);
 
   // While the dialog is open the page behind it doesn't scroll, and keyboard
@@ -163,19 +204,23 @@ export default function CookieBanner() {
               </button>
             ) : (
               <>
-                <button
-                  type="button"
-                  onClick={() => choose(false)}
-                  className={`${btn} bg-[#1f2452] text-white hover:bg-[#2c3270]`}
-                >
-                  Rechazar
-                </button>
+                {/* Aceptar first (owner's call, 23 Nov 2026). The order is free,
+                    but both must keep the same look: a reject button that
+                    stands out less is a deceptive design for the AEPD and the
+                    Dutch AP (Velle's seller is Dutch). */}
                 <button
                   type="button"
                   onClick={() => choose(true)}
                   className={`${btn} bg-[#1f2452] text-white hover:bg-[#2c3270]`}
                 >
                   Aceptar
+                </button>
+                <button
+                  type="button"
+                  onClick={() => choose(false)}
+                  className={`${btn} bg-[#1f2452] text-white hover:bg-[#2c3270]`}
+                >
+                  Rechazar
                 </button>
               </>
             )}

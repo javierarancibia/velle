@@ -233,12 +233,44 @@ Why: all 3 real orders were 1 cuadro (about 34 € kept per sale vs about 71 €
 - Tested on a local production build at 390 px with Meta, the banner counter, `/api/cod` and `/api/checkout` intercepted (no test orders in the DB).
 - **Watch:** COD forms sent per InitiateCheckout before/after (if fewer people send the form, the offer may feel pushy), and refusals at the door on 89,80 € orders.
 
+## 2026-11-23 — Monday decision read (end of the freeze)
+
+No weekend reads were logged (21–22 Nov); this covers 20 Nov → 23 Nov ~09:00 Madrid. Nothing changed in Meta or on the site.
+
+**Orders (DB):** one new, **VEL-20261121-XUUR (21 Nov 13:12, Menorca, 1 cuadro, 44,90 €, COD, `cod_pending`)**. No pack upgrade (the note has no "Pack elegido en el formulario"), no card checkout. Meta doesn't credit it to any ad. Real sales since launch: **4**, all 1 cuadro. Since the dialog went live (19 Nov ~18:45): **1**.
+
+**Meta, Presentación by day (spend / outbound clicks / landing page views / checkouts):** 20 Nov 25,04 € / 34 / 19 / 1 · 21 Nov 14,02 € / 23 / 5 / 1 · 22 Nov 36,33 € / 56 / 21 / 1 · 23 Nov (early) 3,93 € / 3 / 2 / 0. CPM 12–15 €. 20–23 Nov: **79,32 €, 116 clicks, 47 landing page views, 3 checkouts, 1 real sale**. The 3 checkouts are about 3 COD forms opened; 1 was sent (Menorca, 21 Nov).
+
+**Cookie dialog, ad visitors, 20–23 Nov:** 90 shown, 47 accepted (52 %), 15 rejected (17 %), 28 left without answering (31 %). Accept rate holds at 52 %.
+
+**Totals 13 → 23 Nov:** Presentación 266,83 € + retargeting 1,19 € = **268,02 € for 4 real sales (≈67 € per sale, revenue 179,60 €, ROAS ≈0,67)**. Since COD went live (17 Nov): ≈145 € for 3 sales (≈48 € each). Break-even is 34 €.
+
+**By ad (13–23 Nov, spend / clicks / LPV / checkouts / Meta purchases):** 3A 47,10 € / 60 / 13 / 2 / 1 · **6B 44,24 € / 95 / 30 / 0 / 0** (past the 36 € pause line; best CTR and cheapest CPM, 10 €, but no checkout in 95 clicks) · 5A 35,76 € / 51 / 15 / 2 / 1 · V0 v2 35,11 € / 54 / 18 / 1 / 0 · 1B 33,65 € / 41 / 14 / 1 / 0 · V0 (paused) 22,55 € · 1A 16,63 € · 5B 16,28 € · 6C, 3C, 3B, 2B, 2A, 6A under 7 € each.
+
+**Against the rule agreed on 20 Nov:** ≈80 € per sale since the dialog (1 sale), ≈48 € since COD went live, so it's in the "over 45 €" case: **don't raise the budget; the problem is the page or the offer, not the ads.** Clicks are cheap enough (≈0,68 € each, CTR ~2 %) but only ~1 in 100 ad clicks buys, and ~3 in 100 open the COD form. The old store sold the same frame at ≈19 € per sale (Oct 2025–Jun 2026, CPM 7–9 €).
+
+## 2026-11-23 (later) — Page fixes from the audit; Meta is now hands-off for Claude
+
+**New rule (user, 23 Nov):** Claude makes no changes to Meta campaigns through the MCP. The user makes every change by hand in Ads Manager; Claude gives step-by-step instructions. Read-only reports are still fine.
+
+**Built (user's OK), not deployed yet:**
+1. COD form: email optional ("Email (opcional)"). Server accepts empty; with no email the confirmation email is skipped and the order is confirmed by WhatsApp only (`lib/validation.ts`, `app/api/cod/route.ts`, `lib/db.ts`).
+2. COD form: the 3-pack offer moved from the top to just above "Hacer pedido", and its button is now outlined so the order button stays the strongest (`components/CodOrderForm.tsx`).
+3. Product page: "¿Tienes dudas? Escríbenos por WhatsApp" button under the trust lines, plus a WhatsApp link in the FAQ. Uses `NEXT_PUBLIC_WHATSAPP_NUMBER`; hidden if it's not set.
+4. Cookie dialog: Aceptar now on the left, Rechazar on the right (same style; user asked for a filled Aceptar and transparent Rechazar, not done: unequal prominence is non-compliant for AEPD and the Dutch AP). On shop pages it opens after the first scroll (>150 px) or 6 s, whichever comes first, so the product is the first thing seen. "shown" is still counted on arrival, so accept rates compare with before. Legal pages show it at once as before.
+- Tested on a local production build at 390 px, with /api/cod, the cookie counter and Meta intercepted: no dialog at 1,5 s or 4,5 s; dialog after a scroll and at 7 s; scroll locks once it's open; form sends with no email; schema accepts "" and missing email and rejects a bad one.
+- **Compare from the deploy date:** ad visitors who leave without answering the cookie box (31 % before); COD forms sent per form opened (≈1 in 3 before); share of orders with no email; pack take-up when the offer sits above the button.
+
 ## To-dos
 
 ### Next session (start here)
 
+**Mon 23 Nov decisions:** user chose only (3) for now; (1) budget and (2) merge into one ad set without 6B are on hold, nothing changed in Meta. (3) Page audit done: [optimizacion-destino-2026-11-23.html](optimizacion-destino-2026-11-23.html). Proposed, not built: email optional in the COD form, 3-pack offer moved below the fields, WhatsApp button, cookie dialog after scroll/~6 s, price above the fold; 39,90 € price test is the user's call.
+
+**Freeze until Mon 23 Nov (user, 20 Nov afternoon):** no more changes to Meta or the site until Monday's read. Daily reads only; report, don't propose changes.
+
 **Sat 21 Nov plan:**
-1. [ ] 6B: if it reaches 36 € with no sale, propose pausing it (user's OK).
+1. [ ] 6B: note whether it passed 36 € with no sale; raise it on Monday, not before.
 2. [ ] Orders since 20 Nov midday; COD confirmations.
 3. [ ] Accept rate from ads (52 % on day 1 of the dialog); checkouts started per 100 outbound clicks since the dialog + gallery.
 4. [ ] Budget stays at 25 €/day unless the user decides otherwise.

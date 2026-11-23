@@ -8,7 +8,7 @@ import type { ProductVariantRow } from "@/lib/types";
 
 interface Props {
   variant: ProductVariantRow;
-  // Bigger pack offered in one tap at the top of the form (20 Nov 2026: every
+  // Bigger pack offered in one tap above the order button (20 Nov 2026: every
   // buyer so far chose 1 cuadro and went straight here). Omit to hide it.
   upgrade?: ProductVariantRow;
   onClose: () => void;
@@ -22,7 +22,7 @@ const qtyOf = (v: ProductVariantRow) => parseInt(v.label, 10) || 1;
 const FIELDS = [
   { name: "name", label: "Nombre y apellidos", autoComplete: "name", required: true },
   { name: "phone", label: "Teléfono (WhatsApp)", autoComplete: "tel", type: "tel", inputMode: "tel", required: true },
-  { name: "email", label: "Email", autoComplete: "email", type: "email", inputMode: "email", required: true },
+  { name: "email", label: "Email (opcional)", autoComplete: "email", type: "email", inputMode: "email", required: false },
   { name: "line1", label: "Dirección (calle, número, piso)", autoComplete: "address-line1", required: true },
   { name: "line2", label: "Más datos de la dirección (opcional)", autoComplete: "address-line2", required: false },
   { name: "postalCode", label: "Código postal", autoComplete: "postal-code", inputMode: "numeric", required: true, half: true },
@@ -128,10 +128,6 @@ export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayB
           cuando lo recibas.
         </p>
 
-        {canUpgrade && upgrade ? (
-          <UpgradeBox opened={opened} upgrade={upgrade} upgraded={upgraded} fmt={fmt} onChange={setUpgraded} />
-        ) : null}
-
         <form onSubmit={submit} className="mt-5 grid grid-cols-2 gap-3" noValidate={false}>
           {FIELDS.map((f) => (
             <label key={f.name} className={`${"half" in f && f.half ? "col-span-1" : "col-span-2"} block text-sm`}>
@@ -148,6 +144,15 @@ export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayB
           ))}
           {/* Honeypot: hidden from people, bots fill it. */}
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+
+          {/* After the address, right above "Hacer pedido" (23 Nov 2026): at
+              the top it was the first and loudest thing in the form and asked
+              someone who had just picked 1 cuadro to decide again. */}
+          {canUpgrade && upgrade ? (
+            <div className="col-span-2">
+              <UpgradeBox opened={opened} upgrade={upgrade} upgraded={upgraded} fmt={fmt} onChange={setUpgraded} />
+            </div>
+          ) : null}
 
           {errors.length ? (
             <div className="col-span-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
@@ -235,7 +240,7 @@ function UpgradeBox({
       <button
         type="button"
         onClick={() => onChange(true)}
-        className="mt-2.5 w-full rounded-full bg-[#c98b4f] py-2.5 text-sm font-medium text-white"
+        className="mt-2.5 w-full rounded-full border-2 border-[#c98b4f] bg-white py-2 text-sm font-medium text-[#9a6431]"
       >
         Sí, quiero {qty}
       </button>

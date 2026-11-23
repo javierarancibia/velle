@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimización de Destino — velle.es — 23 Nov 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#F5F6F7;font-family:'Lato',sans-serif;color:#2e3848}
+  section{max-width:1200px;margin:32px auto;padding:0 24px}
+  .card{background:white;border:1px solid #d2d2d7;border-radius:12px;padding:24px}
+  h2{font-weight:900;font-size:20px;margin:0 0 16px}
+  ol,ul{font-size:14px;line-height:1.8;padding-left:20px;margin:0}
+  li{margin-bottom:10px}
+  .lbl{font-size:12px;color:#777;text-transform:uppercase;letter-spacing:.5px}
+  .big{font-size:24px;font-weight:900;margin-top:4px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  td,th{border-bottom:1px solid #d2d2d7;padding:8px;text-align:left}
+  th{font-size:12px;color:#777;text-transform:uppercase}
+  .muted{color:#666;font-size:13px}
+</style>
+</head>
+<body>
+<div style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(46,56,72,0.9);display:flex;align-items:center;justify-content:center;z-index:9999;font-family:'Lato',sans-serif" id="disclaimer">
+  <div style="background:white;border-radius:16px;padding:40px;max-width:520px;text-align:center">
+    <h2 style="font-size:20px;font-weight:900;margin-bottom:16px;color:#2e3848">Antes de continuar</h2>
+    <p style="font-size:14px;color:#555;line-height:1.6;margin-bottom:24px">Estas son <strong>recomendaciones generales</strong> basadas en mejores prácticas — no garantía de resultado. Adaptalas a tu negocio. Complementa con la comunidad de Felipe Vergara.</p>
+    <button onclick="document.getElementById('disclaimer').style.display='none'" style="background:#2e3848;color:#74fbfb;border:none;padding:14px 32px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer">Acepto y entiendo →</button>
+  </div>
+</div>
+
+<div style="background:#2e3848;padding:32px 24px">
+  <div style="max-width:1200px;margin:0 auto">
+    <h1 style="color:white;font-weight:900;margin:0;font-size:28px">Optimización de Destino</h1>
+    <p style="color:#8dd0df;margin:8px 0 0;font-size:14px">E-commerce · velle.es/products/cuadro-jesus (mobile, 390 px, as a Meta ad visitor) · 23 Nov 2026</p>
+  </div>
+</div>
+
+<section>
+  <div class="card">
+    <h2>Diagnóstico</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+      <div><div class="lbl">Ad click → order (20–23 Nov)</div><div class="big">≈0,9 %</div><div class="muted">116 clicks → 1 order</div></div>
+      <div><div class="lbl">Needed to break even</div><div class="big">≈2 %</div><div class="muted">34 € ÷ 0,68 € per click ≈ 50 clicks per sale</div></div>
+      <div><div class="lbl">Prioridad</div><div style="margin-top:6px"><span style="background:#a01717;color:white;padding:6px 14px;border-radius:14px;font-size:14px;font-weight:700">🔴 Alta</span></div></div>
+    </div>
+    <h2 style="margin-top:28px">Where people drop off (ad visitors, 20 → 23 Nov)</h2>
+    <table>
+      <tr><th>Step</th><th>People</th><th>Kept</th><th>Source</th></tr>
+      <tr><td>Outbound clicks on the ads</td><td>116</td><td>—</td><td>Meta</td></tr>
+      <tr><td>Page loaded (cookie dialog shown)</td><td>90</td><td>78 %</td><td>consent_events, from_ad</td></tr>
+      <tr><td>Answered the cookie dialog</td><td>62</td><td>69 %</td><td>consent_events (28 left without answering)</td></tr>
+      <tr><td>Opened the pay-on-delivery form</td><td>≈3</td><td>≈5 % of the 62</td><td>Meta InitiateCheckout (only sees visitors who accepted)</td></tr>
+      <tr><td>Sent the form</td><td>1</td><td>≈1 in 3</td><td>orders DB</td></tr>
+    </table>
+    <p class="muted" style="margin-top:12px">The biggest drop is between seeing the page and opening the form. "Opened the form" is a floor: Meta only counts visitors who accepted cookies, so the real number could be up to twice as high. Samples are small; treat every percentage here as a direction, not a measurement.</p>
+  </div>
+</section>
+
+<section>
+  <div class="card" style="border-left:4px solid #74fbfb">
+    <h2>Acciones inmediatas (impacto alto)</h2>
+    <ol>
+      <li><strong>Make email optional in the pay-on-delivery form.</strong> The form asks for 8 fields and email is required (<code>components/CodOrderForm.tsx</code> line 25, <code>lib/validation.ts</code> line 58). Buyers are mostly older women buying for family. The order is confirmed by WhatsApp anyway, so the phone is enough. Optional email = 7 fields, and one fewer reason to quit halfway. If an email is given, keep sending the confirmation.</li>
+      <li><strong>Move the 3-pack offer below the fields, next to "Hacer pedido".</strong> Today the first thing in the form is a big orange "Sí, quiero 3" button. It's more eye-catching than the order button, and it shows up before the person has given a single detail. Someone who just decided on 1 frame is asked to decide again. Keep the offer, but show it after the address, as a tick box or small button above the submit button. Since the offer went live (20 Nov), 1 of ~3 forms opened was sent and nobody took the pack.</li>
+      <li><strong>Add a WhatsApp "¿Tienes dudas? Escríbenos" button.</strong> The page has no chat and no phone. The only contact is info@velle.es in the FAQ. With this audience and pay on delivery, a quick question ("¿llega antes de Navidad?", "¿cómo es de grande?") often decides the sale. You already confirm every order by WhatsApp, so it's the same number and workload.</li>
+      <li><strong>Let people see the product before the cookie dialog.</strong> The dialog covers the product video on the first screen, and 28 of 90 ad visitors (31 %) left without answering. Keep the dialog (it raised accept from 19 % to 52 %), but open it after the visitor scrolls or after ~6 seconds. The first thing they see is then the lit frame, not a privacy box. Meta still loads only after "Aceptar", so it stays legal.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="card" style="border-left:4px solid #4eaff8">
+    <h2>Acciones secundarias (impacto medio)</h2>
+    <ol>
+      <li><strong>Price on the first screen.</strong> The 59,90 € → 44,90 € price sits at ~780 px, just under the fold on a 390×844 phone. On the first screen it only shows in the small sticky bar. Moving the price line above the title, or showing it under the stars, answers "¿cuánto cuesta?" before the visitor scrolls.</li>
+      <li><strong>Price test (your call).</strong> The old store sold one frame at 39,90 € and averaged 48–55 € per order in December 2025. At 44,90 € Velle is the dearest item in its Amazon category (7 Maletas report), and all 4 buyers took a single frame. A one-week test at 39,90 € would show whether price is what stops people at the "open the form" step. It cuts margin per frame by 5 € (≈29 € left before ads), so only worth it if it at least doubles the order rate.</li>
+      <li><strong>Lighter first load.</strong> On a fast connection the first screen took ~2,9 s (largest paint) with ~1,8 MB loaded, of which 1,1 MB are images. Over mobile data that's slower, and 22 % of ad clicks never reached the page. Compress the 9 gallery images (target ≤150 KB each) and only load thumbnails 4–9 when the slider is swiped.</li>
+      <li><strong>Number next to the stars.</strong> "★★★★★ Lo que dicen nuestros clientes" has no count. "★★★★★ 4,9 · reseñas de clientes" (only with a real figure) is more believable at a glance.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Lo que ya está bien</h2>
+    <ul>
+      <li>Pay on delivery explained clearly ("No pagas nada ahora · Envío gratis"), free shipping, replacement if damaged, 14-day returns.</li>
+      <li>Sticky buy bar with price, always visible.</li>
+      <li>Packs with price per frame (39,95 € / 29,93 €) and savings shown.</li>
+      <li>Real off → on video as the first gallery slide; customer reaction videos; 7 real reviews; "+500 clientes felices".</li>
+      <li>Scarcity line ("Quedan pocas unidades") near the button; FAQ in accordions.</li>
+      <li>Videos are set to <code>preload="none"</code>, so they don't slow the first screen.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Herramientas recomendadas</h2>
+    <ul>
+      <li>The site's own <code>consent_events</code> counter plus the orders DB to measure each change (more reliable than Meta while half of visitors reject cookies).</li>
+      <li>Squoosh or TinyPNG to compress the gallery images.</li>
+      <li>WhatsApp Business: quick replies for size, delivery dates and pay on delivery.</li>
+    </ul>
+  </div>
+</section>
+
+<div style="background:#2e3848;padding:20px 24px;color:#8dd0df;font-size:12px;text-align:center">Audit made on the live site with orders, checkout, the cookie counter and Meta blocked: no test order, no visit counted.</div>
+</body>
+</html>

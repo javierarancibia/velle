@@ -26,7 +26,7 @@ export async function POST(req: Request) {
     productId: product.id,
     variantId: variant.id,
     customerName: input.name,
-    customerEmail: input.email.toLowerCase(),
+    customerEmail: input.email?.trim().toLowerCase() || null,
     customerPhone: phone,
     // Same shape Stripe gives card orders, so the admin and emails read both.
     shippingAddress: {
@@ -45,10 +45,13 @@ export async function POST(req: Request) {
   });
 
   // The order is saved either way; a failed email must not lose the sale.
+  // Email is optional: without one the customer only hears from us by WhatsApp.
   await Promise.all([
-    sendCustomerEmail(order, "confirmation", { idempotencyKey: `order-confirmation/${order.id}` }).catch((err) =>
-      console.error(`COD confirmation email failed for ${order.order_number}`, err)
-    ),
+    order.customer_email
+      ? sendCustomerEmail(order, "confirmation", { idempotencyKey: `order-confirmation/${order.id}` }).catch((err) =>
+          console.error(`COD confirmation email failed for ${order.order_number}`, err)
+        )
+      : null,
     notifyOperatorOfCodOrder(order, variant.label).catch((err) =>
       console.error(`COD operator email failed for ${order.order_number}`, err)
     ),

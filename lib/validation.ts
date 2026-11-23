@@ -55,7 +55,9 @@ export const codOrderRequestSchema = z.object({
     .string()
     .trim()
     .refine((v) => normalizeSpanishPhone(v) !== null, "Teléfono no válido"),
-  email: z.string().trim().email().max(200),
+  // Optional since 23 Nov 2026: the order is confirmed by WhatsApp, and many
+  // buyers are older people buying for family. Empty means no email.
+  email: z.union([z.literal(""), z.string().trim().email().max(200)]).optional(),
   line1: z.string().trim().min(3).max(200),
   line2: z.string().trim().max(200).optional(),
   // Spanish postcodes 01–52, minus Ceuta (51) and Melilla (52): the warehouse
