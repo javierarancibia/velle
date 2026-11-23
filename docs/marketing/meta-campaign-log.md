@@ -260,6 +260,10 @@ No weekend reads were logged (21–22 Nov); this covers 20 Nov → 23 Nov ~09:00
 4. Cookie dialog: Aceptar now on the left, Rechazar on the right (same style; user asked for a filled Aceptar and transparent Rechazar, not done: unequal prominence is non-compliant for AEPD and the Dutch AP). On shop pages it opens after the first scroll (>150 px) or 6 s, whichever comes first, so the product is the first thing seen. "shown" is still counted on arrival, so accept rates compare with before. Legal pages show it at once as before.
 - Tested on a local production build at 390 px, with /api/cod, the cookie counter and Meta intercepted: no dialog at 1,5 s or 4,5 s; dialog after a scroll and at 7 s; scroll locks once it's open; form sends with no email; schema accepts "" and missing email and rejects a bad one.
 - **Compare from the deploy date:** ad visitors who leave without answering the cookie box (31 % before); COD forms sent per form opened (≈1 in 3 before); share of orders with no email; pack take-up when the offer sits above the button.
+- Deployed 23 Nov (e9f62db), checked live at 390 px.
+
+**Form counter (user's OK, 23 Nov):** `components/CodOrderForm.tsx` → `POST /api/form-event` → table `form_events` (migration **0008**, run by hand in the Supabase SQL editor). One random `attempt` id per form opening (in memory only, not linked to the order). Events: `opened`, `invalid` (+ which fields failed: browser check, Ceuta/Melilla, or server), `closed` (×, outside, Escape), `left` (page hidden; can repeat or come before `sent`), `sent`. Each carries the last field typed in, how many fields had something, the pack (1–3) and `from_ad`. Field names only, never values. Sentence added to /cookies. Tested on a local production build with the route intercepted; the route rejects bad payloads (400).
+- **How to read it:** group by `attempt`; an attempt with `sent` is an order; otherwise its last event + `last_field` says where they stopped. Card payment chosen from the form shows as `left` (Stripe opens).
 
 ## To-dos
 

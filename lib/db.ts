@@ -346,3 +346,27 @@ export async function insertConsentEvent(event: ConsentEventKind, fromAd: boolea
   const { error } = await supabase.from("consent_events").insert({ event, from_ad: fromAd });
   if (error) throw error;
 }
+
+// Anonymous pay-on-delivery form steps (migration 0008). Field names only.
+export type FormEventKind = "opened" | "invalid" | "closed" | "left" | "sent";
+
+export async function insertFormEvent(row: {
+  attempt: string;
+  event: FormEventKind;
+  lastField: string | null;
+  fieldsFilled: number | null;
+  invalidFields: string | null;
+  pack: number | null;
+  fromAd: boolean;
+}): Promise<void> {
+  const { error } = await supabase.from("form_events").insert({
+    attempt: row.attempt,
+    event: row.event,
+    last_field: row.lastField,
+    fields_filled: row.fieldsFilled,
+    invalid_fields: row.invalidFields,
+    pack: row.pack,
+    from_ad: row.fromAd,
+  });
+  if (error) throw error;
+}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { formatPrice } from "@/lib/format";
 import type { ProductVariantRow } from "@/lib/types";
 
@@ -39,6 +39,22 @@ const FIELD_ERRORS: Record<string, string> = {
   city: "Escribe tu ciudad.",
 };
 
+type FieldName = (typeof FIELDS)[number]["name"];
+const FIELD_NAMES = FIELDS.map((f) => f.name) as readonly string[];
+const isFieldName = (n: string): n is FieldName => FIELD_NAMES.includes(n);
+
+// Anonymous form counter (app/api/form-event, migration 0008, 23 Nov 2026):
+// where people give up. Sends field NAMES and counts only, never what was
+// typed. sendBeacon still delivers when the page is being hidden or closed.
+type FormEvent = "opened" | "invalid" | "closed" | "left" | "sent";
+function sendFormEvent(body: Record<string, unknown>) {
+  const json = JSON.stringify(body);
+  try {
+    if (navigator.sendBeacon?.("/api/form-event", json)) return;
+  } catch {}
+  fetch("/api/form-event", { method: "POST", body: json, keepalive: true }).catch(() => {});
+}
+
 // The server refuses 51xxx/52xxx too (lib/validation.ts); this gives the reason.
 const NO_SHIPPING_MSG = "Lo sentimos, de momento no enviamos a Ceuta ni Melilla.";
 
@@ -56,14 +72,67 @@ export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayB
   const fmt = (cents: number) => formatPrice(cents, variant.currency, "es-ES");
   const price = fmt(variant.price_cents);
 
+  // Form counter state. Refs, so the page-hidden listener reads current values.
+  const formRef = useRef<HTMLFormElement>(null);
+  const attemptRef = useRef<string | null>(null);
+  const lastFieldRef = useRef<FieldName | null>(null);
+  const sentRef = useRef(false);
+  const pendingInvalid = useRef<Set<FieldName>>(new Set());
+
+  const track = (event: FormEvent, invalidFields?: FieldName[]) => {
+    if (!attemptRef.current) return;
+    const form = formRef.current;
+    const filled = form
+      ? FIELD_NAMES.filter((n) => String(new FormData(form).get(n) ?? "").trim() !== "").length
+      : null;
+    sendFormEvent({
+      attempt: attemptRef.current,
+      event,
+      lastField: lastFieldRef.current,
+      fieldsFilled: filled,
+      invalidFields,
+      pack: qtyOf(variant),
+      fromAd: new URLSearchParams(window.location.search).has("fbclid"),
+    });
+  };
+  // Effect-safe version: the page-hidden listener always sees the current pack.
+  const trackFromEffect = useEffectEvent((event: FormEvent) => track(event));
+
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     dialogRef.current?.querySelector("input")?.focus();
+
+    attemptRef.current = crypto.randomUUID?.() ?? null;
+    trackFromEffect("opened");
+    const onHidden = () => {
+      if (document.visibilityState === "hidden" && !sentRef.current) trackFromEffect("left");
+    };
+    document.addEventListener("visibilitychange", onHidden);
     return () => {
       document.body.style.overflow = prev;
+      document.removeEventListener("visibilitychange", onHidden);
     };
   }, []);
+
+  function close() {
+    if (!sentRef.current) track("closed");
+    onClose();
+  }
+
+  // The browser's own required/email check blocks the submit and fires
+  // "invalid" once per bad field; group them into one event.
+  function onInvalidField(e: React.FormEvent<HTMLFormElement>) {
+    const name = (e.target as HTMLInputElement).name;
+    if (!isFieldName(name)) return;
+    if (pendingInvalid.current.size === 0) {
+      setTimeout(() => {
+        track("invalid", [...pendingInvalid.current]);
+        pendingInvalid.current.clear();
+      }, 0);
+    }
+    pendingInvalid.current.add(name);
+  }
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -71,6 +140,7 @@ export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayB
     setErrors([]);
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     if (/^5[12]/.test((data.postalCode ?? "").trim())) {
+      track("invalid", ["postalCode"]);
       setErrors([NO_SHIPPING_MSG]);
       setSubmitting(false);
       return;
@@ -83,11 +153,13 @@ export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayB
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const fieldErrors = Object.keys(json?.error?.fieldErrors ?? {})
-          .map((k) => FIELD_ERRORS[k])
-          .filter(Boolean);
+        const badKeys = Object.keys(json?.error?.fieldErrors ?? {});
+        if (res.status === 400) track("invalid", badKeys.filter(isFieldName));
+        const fieldErrors = badKeys.map((k) => FIELD_ERRORS[k]).filter(Boolean);
         throw fieldErrors.length ? fieldErrors : ["No se pudo enviar el pedido. Inténtalo de nuevo."];
       }
+      sentRef.current = true;
+      track("sent");
       router.push(`/checkout/success?order=${encodeURIComponent(json.orderNumber ?? "")}`);
     } catch (err) {
       setErrors(Array.isArray(err) ? err : ["No se pudo enviar el pedido. Revisa tu conexión e inténtalo de nuevo."]);
@@ -98,8 +170,8 @@ export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayB
   return (
     <div
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50"
-      onClick={onClose}
-      onKeyDown={(e) => e.key === "Escape" && onClose()}
+      onClick={close}
+      onKeyDown={(e) => e.key === "Escape" && close()}
     >
       <div
         ref={dialogRef}
@@ -118,7 +190,7 @@ export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayB
               {variant.label} · <span className="font-medium text-foreground">{price}</span> · Envío gratis
             </p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Cerrar" className="-mr-1 p-1 text-2xl leading-none text-muted">
+          <button type="button" onClick={close} aria-label="Cerrar" className="-mr-1 p-1 text-2xl leading-none text-muted">
             ×
           </button>
         </div>
@@ -128,7 +200,17 @@ export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayB
           cuando lo recibas.
         </p>
 
-        <form onSubmit={submit} className="mt-5 grid grid-cols-2 gap-3" noValidate={false}>
+        <form
+          ref={formRef}
+          onSubmit={submit}
+          onInvalidCapture={onInvalidField}
+          onInput={(e) => {
+            const name = (e.target as HTMLInputElement).name;
+            if (isFieldName(name)) lastFieldRef.current = name;
+          }}
+          className="mt-5 grid grid-cols-2 gap-3"
+          noValidate={false}
+        >
           {FIELDS.map((f) => (
             <label key={f.name} className={`${"half" in f && f.half ? "col-span-1" : "col-span-2"} block text-sm`}>
               <span className="text-muted">{f.label}</span>

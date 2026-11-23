@@ -87,6 +87,11 @@ export default function CookiesPage() {
         (aceptar, rechazar o sin respuesta). No guardamos ninguna cookie, dirección IP ni dato que te
         identifique.
       </p>
+      <p className="mt-3 text-muted">
+        Del mismo modo, en el formulario de pago al recibir contamos de forma anónima en qué paso se queda cada
+        intento (por ejemplo, el nombre del último campo rellenado), para mejorar el formulario. Nunca guardamos lo
+        que escribes en él salvo que envíes el pedido, ni ninguna cookie, dirección IP o dato que te identifique.
+      </p>
 
       <h2 className="mt-10 text-lg font-medium">Transferencias y más información</h2>
       <p className="mt-3 text-muted">
