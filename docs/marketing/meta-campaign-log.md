@@ -265,9 +265,74 @@ No weekend reads were logged (21–22 Nov); this covers 20 Nov → 23 Nov ~09:00
 **Form counter (user's OK, 23 Nov):** `components/CodOrderForm.tsx` → `POST /api/form-event` → table `form_events` (migration **0008**, run by hand in the Supabase SQL editor). One random `attempt` id per form opening (in memory only, not linked to the order). Events: `opened`, `invalid` (+ which fields failed: browser check, Ceuta/Melilla, or server), `closed` (×, outside, Escape), `left` (page hidden; can repeat or come before `sent`), `sent`. Each carries the last field typed in, how many fields had something, the pack (1–3) and `from_ad`. Field names only, never values. Sentence added to /cookies. Tested on a local production build with the route intercepted; the route rejects bad payloads (400).
 - **How to read it:** group by `attempt`; an attempt with `sent` is an order; otherwise its last event + `last_field` says where they stopped. Card payment chosen from the form shows as `left` (Stripe opens).
 
+## 2026-11-23 (late morning) — Ads now mainland Spain only (Baleares, Canarias, Ceuta, Melilla excluded)
+
+**Why (user):** shipping to Baleares costs more and takes longer, so the ads target mainland Spain only. **The site keeps shipping to Baleares and Canarias** (user's choice): only Ceuta/Melilla are refused (`lib/validation.ts`), and the shipping text stays "Península, Baleares y Canarias".
+
+**What changed:** all 5 Presentación ad sets now exclude Ceuta and Melilla (cities), Islas Baleares (region 1017) and Canarias (region 1026), replacing the 19 Nov postcode exclusions. Included: Spain with the new location option ("home, recent"). Ages 25–65, VELLE_COMPRADORES_180D exclusion and Advantage+ audience unchanged; `targeting_automation.individual_setting.geo = 0` so the locations aren't treated as suggestions. Retargeting (paused) not touched: **it still targets all of Spain, so add the same 4 exclusions before turning it back on.**
+- **The Ads Manager error:** "Actualiza la segmentación por lugar" (code 1870194). Meta removed the old "people who live in / recently in / travelling to" choice, and the 4 ad sets created on 12 Nov still had the old setting (`frequently_in, home`), so any edit failed to publish. Niño (edited by the user at 11:28) saved fine; the other 4 didn't.
+- **How it was fixed:** with the user's OK as a one-off exception to the hands-off rule, Claude staged the new targeting on Reseñas, Montaje, Abuelos and Control through the MCP (no errors). Publishing through the MCP was blocked by Claude Code's permissions, so the user published with "Revisar y publicar" (~11:41). Read back live: all 5 have the same locations, no drafts left. Status right after: "Procesando" / "En revisión" (normal re-review).
+- The user's Ads Manager drafts for Reseñas and Montaje carried `regional_regulated_categories = SPAIN_FINSERV`, which went out with the publish. The user found no regulated or financial category in either ad set. **Watch:** if Reseñas or Montaje spend clearly less than the other 3 after review, look at this first.
+
+**Effect on data:** history is kept (same ad set IDs). A targeting edit restarts the learning phase, so expect unstable cost per result for ~3–5 days; don't judge or edit the ad sets until then. Audience is ~7 % smaller from 23 Nov; mark the date when comparing before/after. All 5 changed the same morning, so comparing ad sets against each other stays fair. Note: 1 of the 4 real sales so far (VEL-20261121-XUUR) was from Menorca, which the ads no longer reach (Meta didn't credit it to any ad).
+
+## 2026-11-26 (morning) — Thursday read: 1 sale since the page fixes, cost per sale still ~2× break-even
+
+Covers 23 Nov ~10:00 (e9f62db live) → 26 Nov ~09:30 Madrid. Nothing changed in Meta or on the site since 23 Nov.
+
+**Orders (DB):** one new, **VEL-20261124-3D5I (24 Nov 14:12, San Sebastián de los Reyes, 2 cuadros, 79,90 €, COD, `cod_pending`, email given)**. Opened the form already on the 2-pack (not an upgrade from inside the form). Meta credits it to **6B** (its first sale). Confirmation by WhatsApp still to ask the user. Real sales since launch: **5** (4 × 1 cuadro, 1 × 2-pack), revenue 259,50 €.
+
+**Form counter (`form_events`, all from ads):** only 3 attempts in 3 days.
+- 24 Nov 14:12: opened on the 2-pack → sent in 21 s (the order above).
+- 26 Nov 04:30: opened on the **3-pack**, filled 7 fields up to `province`, then **closed** (×/outside/Escape) after 35 s. Reopened at 04:32 and closed after 9 s with nothing typed. A lost 89,80 € order at the last step; no way to contact them (no values stored).
+- No `invalid` events. Sent per opened: 1 of 3 (same as before). No-email share can't be read yet (the only order gave an email).
+
+**Cookie box, ad visitors since 23 Nov 09:00:** 93 shown, 43 accepted (**46 %**, was 52 %), 18 rejected (19 %), 32 left without answering (**34 %**, was 31 %). Showing it after scroll/6 s didn't lower the no-answer share. "Shown" is counted on arrival, so it includes people who left before it appeared.
+
+**Meta, Presentación by day (spend / outbound clicks / LPV / checkouts / purchases):** 23 Nov 25,85 € / 20 / 7 / 0 / 0 · 24 Nov 26,50 € / 24 / 8 / 1 / 1 · 25 Nov 23,85 € / 18 / 6 / 0 / 0 · 26 Nov (to ~09:30) 13,42 € / 13 / 6 / 0 / 0. CPM 15–20 € (was 9–11 € at launch). 23–26 Nov: **89,62 €, 75 clicks, 1 sale** (≈1,3 per 100 clicks, ≈1 before: no clear change from the page fixes).
+
+**By ad (23–26 Nov, spend / clicks / LPV / checkouts / purchases):** **6B 18,43 € / 20 / 12 / 1 / 1** · 1B 17,66 € / 20 / 5 / 0 / 0 · 3A 16,92 € / 11 / 2 / 0 / 0 (CPM 26 €) · V0 v2 15,75 € / 12 / 0 LPV / 0 / 0 · 5B 11,50 € / 3 / 3 / 0 / 0 · 5A 6,70 € / 6 / 4 / 0 / 0 · rest under 1 € each.
+
+**Totals 13 → 26 Nov morning:** Presentación ≈352,50 € + retargeting 1,19 € = **≈353,70 € for 5 real sales (≈71 € per sale, ROAS ≈0,73)**. Money kept from the 5 sales after frames and delivery: 4 × 33,90 € + 64,90 € ≈ 200 €, so ads are ≈150 € down.
+
+**Stop rule check:** at 25 €/day spend reaches ≈615 € by end of 6 Dec. To earn that back, the ~10 remaining days need ≈415 € kept, i.e. ~12 single sales (or ~6 three-packs). Current pace ≈0,35 sales/day (1 in 3 days since the fixes) → about 3–4 more by 6 Dec. Not heading under 34 €. Counterpoint: Dec 2025 was this frame's best month (31 sales at 9,80 € on the old store, CPM 7–10 €), so the first week of December is the last fair test.
+
+## 2026-11-26 (later) — Why it isn't selling: occasions, not saturation. Ads keep running to 6 Dec with a 3 Dec stop check
+
+**Not saturation (checked, Meta, Oct 2025 → 26 Nov 2026):** total reach 110.535 people, frequency 2,5, out of ~25–30 M Spanish adults on FB/IG. Who sees the ads hasn't changed: mostly women 35–64, same placement mix (IG Reels/feed, FB feed/Reels) every month.
+
+**Sales per 100 outbound clicks follow religious occasions:** Dec 2025 (Christmas) 4,0 · Feb–Mar 2026 (Lent / Semana Santa) 2,8–2,5 · May–Jun 2026 (no occasion) 1,7–1,5 · Nov 2026 velle.es 1,1 (5 real sales / 458 clicks; at June's rate we'd expect ~7, so within noise). The new site isn't the main problem.
+
+**Dec 2025 price was the normal 39,99 € (user, 26 Nov):** "Liquidación" was only a campaign name, so that month's 9,80 € per sale came from Christmas, not a discount.
+
+**What did change:** CPM 13,49 € now vs 8,32 € in Dec 2025 (same season), so clicks cost 0,77 € vs 0,39 €. Cause unclear; Meta seeing only ~half of purchases (consent) is a likely part.
+
+**Decision (agreed with the user, 26 Nov):** keep Presentación at 25 €/day, no structure changes (avoid a learning reset right before the test). At 0,77 € per click, 2,3 sales per 100 clicks = break-even; Dec 2025 did 4,0.
+- **Stop check Thu 3 Dec (morning):** no real sale from ads 1–3 Dec → user pauses the campaign.
+- **Final check Mon 7 Dec:** cost per sale 1–6 Dec under ~34 € → continue to the Christmas cut-off; otherwise pause.
+
+**Price stays 44,90 €** (39,90 € keeps 28,90 € per sale vs 33,90 € and needs ~2,7 sales per 100 clicks to break even; changing it now would mix the price effect with the Christmas effect).
+
+**Stock (user, 26 Nov): no clearance before Christmas.** In January, after Reyes, decide with what is left (~190 units): clear it out (anything above the ~7 € delivery adds cash, frames are already paid) or keep it for Comuniones (Apr–Jun 2027); ask Beeping whether it charges for storage. Parish/shop bulk sales at a wholesale price can start now.
+
+**Past customers:** the old store ran on Beeping (not Dropi); the numbers are in the user's WhatsApp. **The user sends the Christmas WhatsApps personally**, one by one; Claude doesn't build the link list.
+
+**Log correction:** Nov 2025 wasn't 0 €: 81,72 € spent, 57 outbound clicks, 0 sales, outbound CTR 0,43 % (a weak ad, not a seasonal signal).
+
 ## To-dos
 
 ### Next session (start here)
+
+**Next reads:** Thu 3 Dec morning (any real sale from ads 1–3 Dec? none → user pauses Presentación) and Mon 7 Dec (cost per sale 1–6 Dec under ~34 € → continue to the Christmas cut-off, else pause). Ask the user how the past-customer WhatsApps went and which orders came from them; Christmas cut-off (18 Dec proposed) still open. January: clearance vs keep stock for Comuniones.
+
+**Thu 26 Nov read (agreed 23 Nov).** Page fixes live since 23 Nov ~10:00 (e9f62db), form counter since ~10:40 (4f98498). Claude only reads Meta; any change = steps for the user to do in Ads Manager.
+1. [x] (done 26 Nov) Orders since 23 Nov (DB): how many, pack, how many with no email.
+2. [x] (done 26 Nov) Form counter (`form_events`, group by `attempt`): opened → sent, and where the others stopped (last field, invalid fields, closed vs left).
+3. [x] (done 26 Nov) Cookie box, ad visitors: left without answering (31 % before), accept rate (52 % before).
+4. [x] (done 26 Nov) Meta: spend, outbound clicks, orders per 100 clicks (≈1 before). Cost per sale vs the 34 € break-even.
+5. [ ] (26 Nov: replaced by the 3 Dec stop check / 7 Dec final check, see 26 Nov later entry) Stop rule: ad spend reaches ≈615 € by end of 6 Dec at 25 €/day; ~12 more sales needed by then to earn back the ad money. If cost per sale isn't heading under ~34 €, plan to stop ads and focus on past customers + Comuniones (Apr–Jun 2027) / parish and shop bulk sales.
+6. [ ] Past customers (~92; same business, so LSSI 21.2 soft opt-in applies; user has phones and emails): Christmas WhatsApp + email drafted 23 Nov. One message per person: WhatsApp first (one by one from WhatsApp Business), email only if no phone or WhatsApp didn't arrive; opt-out line in each ("baja"), never contact opt-outs again. Links: `?utm_source=whatsapp|email&utm_campaign=clientes-navidad`. Ask whether they were sent and when; separate these orders from ad orders (ask the user which orders came from past customers, since the DB doesn't store UTMs).
+7. [ ] Christmas delivery cut-off still to set by 30 Nov.
 
 **Mon 23 Nov decisions:** user chose only (3) for now; (1) budget and (2) merge into one ad set without 6B are on hold, nothing changed in Meta. (3) Page audit done: [optimizacion-destino-2026-11-23.html](optimizacion-destino-2026-11-23.html). Proposed, not built: email optional in the COD form, 3-pack offer moved below the fields, WhatsApp button, cookie dialog after scroll/~6 s, price above the fold; 39,90 € price test is the user's call.
 
@@ -399,11 +464,11 @@ Past campaigns (Oct 2025 – Jun 2026) ran on the old store with COD (contrareem
 | Month | Campaigns | Spend | Sales | Cost per sale | ROAS | CPM |
 | --- | --- | --- | --- | --- | --- | --- |
 | Oct 2025 | Testeo 3 | 73 € | 4 | 18,32 € | 2.3 | 8,23 € |
-| Nov 2025 | none | 0 € | 0 | — | — | — |
+| Nov 2025 | Testeo 3 | 82 € | 0 | — | 0 | 6,16 € |
 | Dec 2025 | Testeo 3 + Liquidación | 304 € | 31 | 9,80 € | 5.3 | 7,27–9,81 € |
 | Feb 2026 | Febrero2026 | 90 € | 6 | 14,92 € | 3.1 | 7,76 € |
 | Mar 2026 | Febrero2026 | 485 € | 27 | 17,95 € | 2.6 | 6,77 € |
 | May 2026 | Mayo 2026 | 231 € | 8 | 28,85 € | 1.6 | 8,97 € |
 | Jun 2026 | Mayo 2026 | 584 € | 16 | 36,52 € | 1.2 | 7,09 € |
 
-Total 1.766 € for 92 sales (19,20 € each). CTR stayed between 2.2% and 3.7% every month.
+Total 1.848 € for 92 sales (20,09 € each). CTR stayed between 2.2% and 3.7% every month.
