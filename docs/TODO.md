@@ -21,6 +21,8 @@ Decided 16 Nov 2026: build it, but after the Navidad campaign analysis.
 
 Note: only customers who tick the consent box can be contacted.
 
+**Blocked (found 1 Dec 2026):** Stripe's `consent_collection.promotions` is "only available to US merchants and US customers" (stripe 22.6.2 type docs). Velle is a Dutch seller with Spanish buyers, so Checkout shows no consent box, and without it an expired session keeps no email. The plan above can't work as written. Options put to the user: our own email + consent step before Stripe (adds friction to every card buyer), an optional "podéis escribirme si no termino" box in the COD form, or drop it. Yield is small either way: about 2 abandoned card checkouts and 5 COD forms a week (Nov 2026). **User's call (1 Dec): do nothing for now**; focus on the campaign and the 3 Dec check.
+
 ## Server-side purchases to Meta (Conversions API) — parked 18 Nov 2026
 
 Decided 18 Nov 2026: build it ourselves instead of buying a tool like wetracked.io (Shopify-oriented, ~$49–149/month, and "recover 100%" tools usually ignore cookie consent, which isn't legal in Spain).
