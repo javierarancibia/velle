@@ -344,6 +344,11 @@ Covers 26 Nov ~09:30 → 1 Dec ~midday Madrid. Nothing changed in Meta or on the
 - Next step proposed to the user: build the "Abandoned carts" item from `docs/TODO.md` now.
 - Stripe payment analytics (user's screenshot, to 29 Nov): card acceptance 100 %, no declined or failed payments. So all 6 unpaid sessions left before pressing "Pagar"; nobody to contact.
 - **Bizum approved in Stripe live (user, 1 Dec).** Checkout already shows every method switched on in the dashboard; the Bizum logo was added to the badges under the buy button. Live Bizum test purchase still to do.
+- **Bizum shows on the live Stripe page (user's test, 1 Dec).** Paying was refused ("El proveedor del método de pago ha rechazado tu método"), as expected: the user has no Bizum (Dutch bank). The paid path (order → paid on `async_payment_succeeded`) is still untested; watch the first real Bizum order. The test left one `pending_payment` order with a made-up address; ignore it.
+
+**COD outcomes (user, 1 Dec):** Córdoba, Menorca and San Sebastián de los Reyes delivered and paid; **Alicante (VEL-20261119-WTIX) refused at the door.** So **7 real sales** since 13 Nov (≈482 € → ≈69 € each); COD refusals 1 of 4.
+
+**Purchase events received by the pixel (26 Nov → 1 Dec):** 2 at 27 Nov ~23:00 (Mataró) and 2 at 29 Nov ~13:00 (Pamplona); none for the Sevilla order (no ad visit, no consent). Both ad-visitor purchases reached Meta, so a server-side Conversions API (legal only for visitors who accepted) would add almost nothing now. **Parked (user agrees, 1 Dec).** Each purchase arrived **twice**; `TrackPurchase` sends no `eventID`, so Meta can't drop the copy. Ads Manager still showed 1 purchase / 44,90 € on 27 Nov.
 
 ## To-dos
 

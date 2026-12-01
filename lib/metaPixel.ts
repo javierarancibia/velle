@@ -16,29 +16,41 @@ declare global {
   }
 }
 
-type PendingEvent = [eventName: string, params: MetaPixelEventParams | undefined];
+// eventID: Meta keeps one event per pixel + event name + eventID (within
+// 48 h) and drops the copies, e.g. a Purchase sent again when the thank-you
+// page opens in a second tab. The same ID will let a server-side event
+// dedupe against the browser one if a Conversions API is added later.
+export type MetaPixelEventOptions = { eventID?: string };
+
+type PendingEvent = [eventName: string, params: MetaPixelEventParams | undefined, options: MetaPixelEventOptions | undefined];
 
 const MAX_PENDING = 20;
 let pending: PendingEvent[] = [];
 
-function send(eventName: string, params?: MetaPixelEventParams): void {
-  if (params) {
+function send(eventName: string, params?: MetaPixelEventParams, options?: MetaPixelEventOptions): void {
+  if (options?.eventID) {
+    window.fbq!("track", eventName, params ?? {}, { eventID: options.eventID });
+  } else if (params) {
     window.fbq!("track", eventName, params);
   } else {
     window.fbq!("track", eventName);
   }
 }
 
-export function trackMetaPixelEvent(eventName: string, params?: MetaPixelEventParams): void {
+export function trackMetaPixelEvent(
+  eventName: string,
+  params?: MetaPixelEventParams,
+  options?: MetaPixelEventOptions
+): void {
   if (typeof window === "undefined") return;
   if (typeof window.fbq === "function") {
-    send(eventName, params);
+    send(eventName, params, options);
     return;
   }
   // Also held when consent is already "granted" but MetaPixel's effect hasn't
   // loaded the pixel yet (child components' effects run first on mount).
   if (readConsent() !== "denied" && pending.length < MAX_PENDING) {
-    pending.push([eventName, params]);
+    pending.push([eventName, params, options]);
   }
 }
 
@@ -47,7 +59,7 @@ export function flushPendingMetaPixelEvents(): void {
   if (typeof window.fbq !== "function") return;
   const queued = pending;
   pending = [];
-  for (const [eventName, params] of queued) send(eventName, params);
+  for (const [eventName, params, options] of queued) send(eventName, params, options);
 }
 
 // Called by MetaPixel when the visitor rejects.
