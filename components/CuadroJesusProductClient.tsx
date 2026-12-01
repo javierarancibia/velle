@@ -167,11 +167,11 @@ function LazyVideo({ src, poster, className }: { src: string; poster: string; cl
 // Logos in public/payments. Keep in line with the methods switched on in
 // Stripe (Configuración > Pagos > Métodos de pago). Bizum's logo is public
 // domain (Wikimedia Commons); the others come from Simple Icons.
-// TODO(javier): add { file: "bizum", name: "Bizum", h: "h-4" } after Visa
-// and Mastercard once Stripe approves Bizum in live mode.
+// Bizum approved in Stripe live mode on 1 Dec 2026.
 const PAYMENT_BADGES = [
   { file: "visa", name: "Visa", h: "h-3.5" },
   { file: "mastercard", name: "Mastercard", h: "h-5" },
+  { file: "bizum", name: "Bizum", h: "h-4" },
   { file: "applepay", name: "Apple Pay", h: "h-5" },
   { file: "googlepay", name: "Google Pay", h: "h-5" },
   { file: "klarna", name: "Klarna", h: "h-3.5" },

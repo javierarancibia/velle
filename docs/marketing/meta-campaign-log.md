@@ -319,6 +319,32 @@ Covers 23 Nov ~10:00 (e9f62db live) → 26 Nov ~09:30 Madrid. Nothing changed in
 
 **Log correction:** Nov 2025 wasn't 0 €: 81,72 € spent, 57 outbound clicks, 0 sales, outbound CTR 0,43 % (a weak ad, not a seasonal signal).
 
+## 2026-12-01 (morning) — Tuesday read: 3 card sales since 26 Nov, best stretch so far; keep the 3 Dec / 7 Dec checks
+
+Covers 26 Nov ~09:30 → 1 Dec ~midday Madrid. Nothing changed in Meta or on the site.
+
+**Orders (DB):** 3 new **card** orders, all 1 cuadro, 44,90 €, `paid`: VEL-20261127-BIMR (27 Nov 09:46, Sevilla), VEL-20261127-B1B4 (27 Nov 23:21, Mataró), VEL-20261129-AQAP (29 Nov 13:08, Pamplona). B1B4 and AQAP each follow an ad visitor accepting cookies 1–5 min before. BIMR has no ad visit in the 50 min before it (a returning visitor or a WhatsApp to a past customer). Meta credits only 1 (27 Nov, 3A). **All 3 confirmed real by the user (1 Dec): shipped and paid through checkout.** Also 3 card checkouts left unpaid (28, 29, 30 Nov, `pending_payment`) and 4 COD forms opened, none sent (29 Nov: one left at `city` with 7 fields, one closed at `email` with 4; two left with nothing typed).
+
+**Meta, Presentación by day (spend / outbound clicks / LPV / checkouts / purchases):** 26 Nov 25,39 € / 20 / 9 / 0 / 0 · 27 Nov 21,52 € / 21 / 6 / 1 / 1 · 28 Nov 15,04 € / 7 / 1 / 1 / 0 · 29 Nov 36,12 € / 36 / 25 / 2 / 0 · 30 Nov 28,83 € / 33 / 17 / 3 / 0 · 1 Dec (to midday) 14,44 € / 13 / 4 / 0 / 0. Outbound CTR ≈1,3 %, CPM 12,7–16,8 €. Only ≈48 % of outbound clicks become landing page views.
+
+**By ad (26 Nov → 1 Dec):** V0 v2 30,10 € / 32 clicks / 1 checkout · 5A 27,54 € / 25 / 3 checkouts · 6B 26,18 € / 21 / 1 · 1B 25,47 € / 34 / 20 LPV / 0 checkouts · 3A 22,51 € / 13 / 2 / 1 purchase (CPM 24 €) · rest under 5 €.
+
+**Since the 26 Nov read:** ≈128 €, ≈117 clicks, 3 sales → ≈43 € per sale, 2,6 sales per 100 clicks (break-even needs 2,3; before this it was 1,1). If BIMR wasn't from ads: ≈64 € per sale.
+
+**Totals 13 Nov → 1 Dec midday:** ≈482 € for 8 real sales (≈60 € each), revenue 394,20 €, ≈302 € kept after frames and delivery → ads ≈180 € down.
+
+**Recommendation to the user:** don't stop today; keep the agreed checks. Thu 3 Dec: no real ad sale 1–3 Dec → pause. Mon 7 Dec: cost per sale 1–6 Dec under ~34 € → continue to the Christmas cut-off, otherwise pause. Worst case from here to 7 Dec ≈150 € more.
+
+**"Half the clicks don't load the page" is a measuring effect, not a slow page.** Meta's landing page view needs the pixel, and the pixel only loads after "Aceptar" (`components/MetaPixel.tsx`). Since 26 Nov our own counter saw 123 ad visitors arrive (≈95 % of 130 outbound clicks) and 53 accept (43 %), which matches LPV/clicks ≈48 %. Live page check (1 Dec, 390 px, no cache): ≈0,5 MB, 53 requests, first paint ≈2,9 s with a 1 s server response on the first load. Fine; nothing to fix for loading.
+
+**CTR (todos) vs outbound CTR:** Ads Manager's "CTR (todos)" (2,4–3,7 % per ad set) counts every click: likes, comments, profile, "ver más", taps on the video. Only ≈1,3 % of impressions click through to velle.es (Control 3,69 % all vs 1,27 % outbound). The "over 2 % is good" rule of thumb is about link CTR.
+
+**Why checkouts don't finish (1 Dec):** card, since 13 Nov: 10 real Stripe sessions opened, 4 paid (40 %); the 6 unpaid are 13, 16, 17, 28, 29, 30 Nov. COD since the counter (23 Nov): 7 forms opened, 1 sent. The COD drop-offs come late and fast: browser autofill fills 4–7 fields in under 20 s, then the person leaves the page or closes the form. So it's hesitation at the commitment step, not a hard form; too few cases to say more. The live Stripe sessions can't be read from here (`.env.local` has the test key).
+- **Can they be contacted? No.** The Stripe sessions have no `consent_collection` or `after_expiration.recovery`, so Stripe keeps no email for an unfinished checkout. The COD form stores field names only, never values (as /cookies says). Only exception: if a card was **declined**, Stripe → Pagos shows the failed attempt with an email; one message about their own failed order is fine.
+- Next step proposed to the user: build the "Abandoned carts" item from `docs/TODO.md` now.
+- Stripe payment analytics (user's screenshot, to 29 Nov): card acceptance 100 %, no declined or failed payments. So all 6 unpaid sessions left before pressing "Pagar"; nobody to contact.
+- **Bizum approved in Stripe live (user, 1 Dec).** Checkout already shows every method switched on in the dashboard; the Bizum logo was added to the badges under the buy button. Live Bizum test purchase still to do.
+
 ## To-dos
 
 ### Next session (start here)
