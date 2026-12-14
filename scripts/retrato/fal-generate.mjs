@@ -1,7 +1,7 @@
 // Genera imágenes del "Retrato de tu mascota" con la API de fal.ai.
 //
 // Uso (desde la raíz del repo; FAL_KEY en .env.local):
-//   node --env-file=.env.local scripts/retrato/fal-generate.mjs ilustraciones --mascotas labrador --estilos cartel,sello --modelo recraft --n 1
+//   node --env-file=.env.local scripts/retrato/fal-generate.mjs ilustraciones --mascotas teckel,gato-negro --estilos alpino,capitan --n 1
 //   node --env-file=.env.local scripts/retrato/fal-generate.mjs fotos --escena coche --tarjetas ruta1.png[,ruta2.png] --n 2
 //   Añade --prueba para ver los prompts y el coste estimado sin gastar nada.
 //
@@ -16,9 +16,9 @@ const OUT = path.join("scripts", "retrato", "out");
 
 // Modelos (precios de fal a 14 dic 2026, por imagen).
 const MODELS = {
-  recraft: { id: "fal-ai/recraft/v4.1/pro/text-to-image", price: 0.21, input: () => ({ image_size: "portrait_4_3" }) },
-  seedream: { id: "bytedance/seedream/v5/pro/text-to-image", price: 0.0675, input: () => ({ image_size: { width: 1024, height: 1280 }, output_format: "png" }) },
-  nanobanana: { id: "fal-ai/nano-banana-pro", price: 0.15, input: () => ({ aspect_ratio: "4:5", resolution: "1K", output_format: "png" }) },
+  // 2:3 vertical: la ilustración va a sangre en la tarjeta (7 × 11 cm).
+  seedream: { id: "bytedance/seedream/v5/pro/text-to-image", price: 0.0675, input: () => ({ image_size: { width: 1024, height: 1536 }, output_format: "png" }) },
+  nanobanana: { id: "fal-ai/nano-banana-pro", price: 0.15, input: () => ({ aspect_ratio: "2:3", resolution: "1K", output_format: "png" }) },
 };
 const EDIT_MODEL = { id: "bytedance/seedream/v5.5/edit", price: 0.054 };
 
@@ -66,7 +66,7 @@ const stamp = () => new Date().toISOString().slice(11, 19).replaceAll(":", "");
 async function illustrations() {
   const subjects = (arg("mascotas", "labrador") === "todas" ? Object.keys(SUBJECTS) : arg("mascotas", "labrador").split(","));
   const styles = (arg("estilos", "todos") === "todos" ? Object.keys(STYLES) : arg("estilos").split(","));
-  const modelName = arg("modelo", "recraft");
+  const modelName = arg("modelo", "seedream");
   const model = MODELS[modelName];
   if (!model) throw new Error(`Modelo desconocido: ${modelName} (${Object.keys(MODELS).join(", ")})`);
   const n = Number(arg("n", "1"));

@@ -32,24 +32,24 @@ export const PREORDER = {
 export type RetratoSku = "RETRATO-8" | "RETRATO-4";
 
 export const PACKS: Record<RetratoSku, { cards: number; styles: string; badge?: string; isDefault?: boolean }> = {
-  "RETRATO-8": { cards: 8, styles: "4 estilos × 2", badge: "Mejor valor", isDefault: true },
-  "RETRATO-4": { cards: 4, styles: "4 estilos" },
+  "RETRATO-8": { cards: 8, styles: "4 personajes × 2", badge: "Mejor valor", isDefault: true },
+  "RETRATO-4": { cards: 4, styles: "4 personajes" },
 };
 
 // ─── Diseños ───────────────────────────────────────────────
 // Uno por raza o color. Para añadir uno: una línea aquí, su descripción en
 // scripts/retrato/prompts.mjs y sus 4 ilustraciones (fal-generate.mjs).
-// `title` es el texto que lleva la tarjeta impresa.
+// `title` es la raza que lleva la placa de la tarjeta, bajo el personaje.
 
 export type PetType = "perro" | "gato";
 
 export const DESIGNS = [
   { id: "labrador", petType: "perro", label: "Labrador", title: "Labrador" },
   { id: "teckel", petType: "perro", label: "Teckel", title: "Teckel" },
-  { id: "bulldog-frances", petType: "perro", label: "Bulldog francés", title: "Bulldog" },
-  { id: "gato-atigrado", petType: "gato", label: "Gato atigrado", title: "Gato" },
-  { id: "gato-negro", petType: "gato", label: "Gato negro", title: "Gato" },
-  { id: "gato-naranja", petType: "gato", label: "Gato naranja", title: "Gato" },
+  { id: "bulldog-frances", petType: "perro", label: "Bulldog francés", title: "Bulldog francés" },
+  { id: "gato-atigrado", petType: "gato", label: "Gato atigrado", title: "Gato atigrado" },
+  { id: "gato-negro", petType: "gato", label: "Gato negro", title: "Gato negro" },
+  { id: "gato-naranja", petType: "gato", label: "Gato naranja", title: "Gato naranja" },
 ] as const satisfies readonly { id: string; petType: PetType; label: string; title: string }[];
 
 export type DesignId = (typeof DESIGNS)[number]["id"];
@@ -59,13 +59,16 @@ export function designById(id: string) {
   return DESIGNS.find((d) => d.id === id);
 }
 
-// ─── Estilos de las tarjetas ───────────────────────────────
+// ─── Personajes de las tarjetas ────────────────────────────
+// Cada pack trae los 4 personajes del diseño elegido (ilustración antigua y
+// óleo clásico). El id es el nombre del archivo de la ilustración; el label
+// va impreso en la placa de la tarjeta.
 
 export const CARD_STYLES = [
-  { id: "cartel", label: "Cartel años 50" },
-  { id: "sello", label: "Sello postal" },
-  { id: "etiqueta", label: "Etiqueta de viaje" },
-  { id: "poster", label: "Póster retro" },
+  { id: "alpino", label: "El Alpino" },
+  { id: "invierno", label: "Tarde de invierno" },
+  { id: "capitan", label: "El Capitán" },
+  { id: "boina", label: "Boina y café" },
 ] as const;
 
 export type CardStyleId = (typeof CARD_STYLES)[number]["id"];
@@ -92,13 +95,13 @@ export const PHOTOS = [
   { file: "coche.webp", alt: "Tarjeta aromática con una ilustración vintage de un perro colgada del retrovisor de un coche", where: "coche" },
   { file: "armario.webp", alt: "Tarjeta aromática colgada en la barra de un armario entre la ropa", where: "armario" },
   { file: "recibidor.webp", alt: "Tarjeta aromática colgada de un perchero en el recibidor", where: "recibidor" },
-  { file: "pack.webp", alt: "Las tarjetas del pack con sus cuatro estilos vintage junto al sobre en que se envían", where: null },
+  { file: "pack.webp", alt: "Las tarjetas del pack con sus cuatro personajes junto al sobre en que se envían", where: null },
   { file: "regalo.webp", alt: "Sobre con las tarjetas aromáticas preparado para regalar", where: null },
 ] as const;
 
 // Qué incluye cada pack (sección "Qué incluye"). Confirmar el cordón.
 export const INCLUDES_COMMON = [
-  "Ilustración vintage del diseño que elijas",
+  "Retratos de estilo antiguo de la raza o el gato que elijas",
   `Aroma ${PREORDER.scent}`,
   "Cordón para colgar cada tarjeta",
   "Todo en un sobre, listo para regalar",

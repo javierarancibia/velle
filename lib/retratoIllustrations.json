@@ -1,1 +1,38 @@
-{}
+{
+  "labrador": {
+    "alpino": "/retrato/ilustraciones/labrador/alpino.webp",
+    "invierno": "/retrato/ilustraciones/labrador/invierno.webp",
+    "capitan": "/retrato/ilustraciones/labrador/capitan.webp",
+    "boina": "/retrato/ilustraciones/labrador/boina.webp"
+  },
+  "teckel": {
+    "alpino": "/retrato/ilustraciones/teckel/alpino.webp",
+    "invierno": "/retrato/ilustraciones/teckel/invierno.webp",
+    "capitan": "/retrato/ilustraciones/teckel/capitan.webp",
+    "boina": "/retrato/ilustraciones/teckel/boina.webp"
+  },
+  "bulldog-frances": {
+    "alpino": "/retrato/ilustraciones/bulldog-frances/alpino.webp",
+    "invierno": "/retrato/ilustraciones/bulldog-frances/invierno.webp",
+    "capitan": "/retrato/ilustraciones/bulldog-frances/capitan.webp",
+    "boina": "/retrato/ilustraciones/bulldog-frances/boina.webp"
+  },
+  "gato-atigrado": {
+    "alpino": "/retrato/ilustraciones/gato-atigrado/alpino.webp",
+    "invierno": "/retrato/ilustraciones/gato-atigrado/invierno.webp",
+    "capitan": "/retrato/ilustraciones/gato-atigrado/capitan.webp",
+    "boina": "/retrato/ilustraciones/gato-atigrado/boina.webp"
+  },
+  "gato-negro": {
+    "alpino": "/retrato/ilustraciones/gato-negro/alpino.webp",
+    "invierno": "/retrato/ilustraciones/gato-negro/invierno.webp",
+    "capitan": "/retrato/ilustraciones/gato-negro/capitan.webp",
+    "boina": "/retrato/ilustraciones/gato-negro/boina.webp"
+  },
+  "gato-naranja": {
+    "alpino": "/retrato/ilustraciones/gato-naranja/alpino.webp",
+    "invierno": "/retrato/ilustraciones/gato-naranja/invierno.webp",
+    "capitan": "/retrato/ilustraciones/gato-naranja/capitan.webp",
+    "boina": "/retrato/ilustraciones/gato-naranja/boina.webp"
+  }
+}

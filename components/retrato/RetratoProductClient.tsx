@@ -59,7 +59,7 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
-  const [previewStyle, setPreviewStyle] = useState<CardStyleId>("cartel");
+  const [previewStyle, setPreviewStyle] = useState<CardStyleId>("alpino");
   const [photoIndex, setPhotoIndex] = useState<number | null>(null); // null = vista previa
 
   const selected = packs.find((p) => p.sku === sku) ?? packs[0];
@@ -204,7 +204,7 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
             <span className="absolute bottom-2 right-3 text-[11px] opacity-60">Imagen ilustrativa</span>
           </div>
 
-          {/* Miniaturas: los 4 estilos del diseño elegido y las fotos. */}
+          {/* Miniaturas: los 4 personajes del diseño elegido y las fotos. */}
           <div className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
             {CARD_STYLES.map((s) => {
               const active = photoIndex === null && previewStyle === s.id;
@@ -216,7 +216,7 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
                     setPreviewStyle(s.id);
                     setPhotoIndex(null);
                   }}
-                  aria-label={`Ver estilo ${s.label}`}
+                  aria-label={`Ver personaje ${s.label}`}
                   className="flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-md border-2 flex items-center justify-center"
                   style={{ borderColor: active ? C.teal : "transparent", background: C.paper }}
                 >
@@ -240,7 +240,7 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
             ))}
           </div>
           <p className="mt-2 text-xs opacity-70">
-            {shown.label} · Estilo {CARD_STYLES.find((s) => s.id === previewStyle)?.label}. Tu pack trae los 4 estilos.
+            {shown.label} · {CARD_STYLES.find((s) => s.id === previewStyle)?.label}. Tu pack trae los 4 personajes.
           </p>
         </div>
 
@@ -252,8 +252,8 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
             {product.name}
           </h1>
           <p className="mt-3 leading-relaxed opacity-85">
-            Ambientadores aromáticos con ilustraciones vintage de tu raza de perro o de tu gato. Para el coche, el armario
-            o el recibidor. Hechos a mano bajo pedido.
+            Ambientadores aromáticos con retratos de estilo antiguo de tu raza de perro o de tu gato, vestidos de
+            personaje. Para el coche, el armario o el recibidor. Hechos a mano bajo pedido.
           </p>
           <p className="mt-4 flex items-baseline gap-3">
             <span className="text-3xl" style={serif}>
@@ -405,7 +405,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "¿Llevan el nombre de mi mascota?",
-    a: "No. Son diseños vintage ya preparados, uno por raza (o color, en los gatos), con 4 estilos: cartel años 50, sello postal, etiqueta de viaje y póster retro.",
+    a: "No. Son diseños ya preparados, uno por raza (o color, en los gatos), con 4 personajes de estilo antiguo: El Alpino, Tarde de invierno, El Capitán y Boina y café.",
   },
   {
     q: "Mi raza no está",
