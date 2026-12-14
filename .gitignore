@@ -42,3 +42,5 @@ yarn-error.log*
 next-env.d.ts
 
 .playwright-mcp/*
+# imágenes candidatas generadas con fal.ai (solo se publican las elegidas)
+/scripts/retrato/out/

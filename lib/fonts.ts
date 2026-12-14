@@ -1,4 +1,4 @@
-import { Cormorant_Garamond } from "next/font/google";
+import { Alfa_Slab_One, Cormorant_Garamond, Fraunces, Yellowtail } from "next/font/google";
 
 // Serif headings for the cuadro pages (home + product), to match the
 // devotional look of its creatives -- the rest of the store stays on Geist.
@@ -8,4 +8,29 @@ export const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500"],
   style: ["normal", "italic"],
+});
+
+// "Retrato de tu mascota": tipografías vintage de la landing y de las
+// tarjetas (el nombre de la mascota se escribe con ellas, no con IA).
+//   Fraunces: títulos de la landing y sello postal
+//   Alfa Slab One: etiqueta de viaje y póster retro
+//   Yellowtail: rótulo a mano del cartel años 50
+
+export const fraunces = Fraunces({
+  variable: "--font-retrato-serif",
+  subsets: ["latin"],
+  weight: ["400", "600", "800"],
+  style: ["normal", "italic"],
+});
+
+export const alfaSlab = Alfa_Slab_One({
+  variable: "--font-retrato-slab",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+export const yellowtail = Yellowtail({
+  variable: "--font-retrato-script",
+  subsets: ["latin"],
+  weight: "400",
 });

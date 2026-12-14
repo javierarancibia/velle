@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { attachStripeSession, createPendingOrder, getProductBySlug, getVariantById } from "@/lib/db";
 import { SHIP_COUNTRIES, SHIP_COUNTRIES_CUADRO_JESUS, stripe } from "@/lib/stripe";
 import { checkoutRequestSchema } from "@/lib/validation";
+import { petSummary, PREORDER } from "@/lib/retrato";
 
 export async function POST(req: Request) {
   const body = await req.json();
@@ -25,6 +26,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Personalization does not match product" }, { status: 400 });
   }
 
+  // Retrato: el pack elegido en la landing tiene que ser esta variante.
+  if (personalization.kind === "retrato-mascota" && variant.sku !== personalization.sku) {
+    return NextResponse.json({ error: "Pack does not match variant" }, { status: 400 });
+  }
+
   const order = await createPendingOrder({ productId: product.id, variantId: variant.id, personalization });
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -33,16 +39,26 @@ export async function POST(req: Request) {
   // client). Prefer a pre-created Stripe Price (variant.stripe_price_id,
   // set manually in the Stripe dashboard); fall back to inline price_data
   // so checkout still works before that manual setup step is done.
+  // Retrato: la personalización va en la descripción de la línea, así se ve
+  // en la página de pago y en el pago dentro del panel de Stripe.
+  const retrato = personalization.kind === "retrato-mascota" ? personalization : null;
+  const lineDescription = retrato
+    ? `${petSummary(retrato)} · «${retrato.petName}» · Preventa: envío a partir del ${PREORDER.shipFrom}`
+    : undefined;
+
   const lineItem = variant.stripe_price_id
     ? { price: variant.stripe_price_id, quantity: 1 }
     : {
         price_data: {
           currency: variant.currency,
           unit_amount: variant.price_cents,
-          product_data: { name: `${product.name} — ${variant.label}` },
+          product_data: { name: `${product.name} — ${variant.label}`, description: lineDescription },
         },
         quantity: 1,
       };
+
+  // Productos que se venden en España (página en español, envío solo a ES).
+  const spanish = productSlug === "cuadro-jesus" || productSlug === "retrato-mascota";
 
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
@@ -51,17 +67,25 @@ export async function POST(req: Request) {
     success_url: `${siteUrl}/checkout/success?order=${order.order_number}`,
     cancel_url: `${siteUrl}/products/${productSlug}`,
     shipping_address_collection: {
-      allowed_countries: productSlug === "cuadro-jesus" ? SHIP_COUNTRIES_CUADRO_JESUS : SHIP_COUNTRIES,
+      allowed_countries: spanish ? SHIP_COUNTRIES_CUADRO_JESUS : SHIP_COUNTRIES,
     },
-    // The cuadro page is in Spanish; keep Stripe's own page in the same language.
-    locale: productSlug === "cuadro-jesus" ? "es" : undefined,
+    // The Spanish pages keep Stripe's own page in the same language.
+    locale: spanish ? "es" : undefined,
+    // Retrato: recordatorio de la preventa junto al botón de pagar.
+    custom_text: retrato
+      ? {
+          submit: {
+            message: `Preventa de la primera edición: envío a partir del ${PREORDER.shipFrom}. Si no se alcanzan ${PREORDER.minOrders} pedidos antes del ${PREORDER.deadline}, te devolvemos el importe completo. Solo enviamos a España peninsular y Baleares.`,
+          },
+        }
+      : undefined,
     // No Spanish IVA registration yet (decided 12 Nov 2026), so Stripe Tax is
     // off for the cuadro. Switch it back on once a registration is added in
     // Stripe > Tax.
     // Couriers in Spain need a phone number for delivery; it lands in the
     // order shipping_address via the webhook.
-    phone_number_collection: { enabled: productSlug === "cuadro-jesus" },
-    automatic_tax: { enabled: productSlug !== "cuadro-jesus" },
+    phone_number_collection: { enabled: spanish },
+    automatic_tax: { enabled: !spanish },
     customer_email: undefined,
   });
 

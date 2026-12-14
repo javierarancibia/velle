@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import MetaPixel from "@/components/MetaPixel";
+import SiteHeader from "@/components/SiteHeader";
 import CookieBanner, { CookieSettingsLink } from "@/components/CookieBanner";
 import "./globals.css";
 
@@ -34,21 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <MetaPixel pixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID} />
         ) : null}
         <AnnouncementBar />
-        <header className="border-b border-border">
-          <div className="mx-auto max-w-5xl px-6 py-5 flex items-center justify-between">
-            <Link href="/" aria-label="Velle — inicio">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="Velle" width={261} height={96} className="h-7 w-auto" />
-            </Link>
-            {/* Star Map and Pet Portrait are off the nav while the store focuses on
-                the cuadro; their pages still work by direct link. */}
-            <nav className="flex gap-6 text-sm text-muted">
-              <Link href="/products/cuadro-jesus" className="hover:text-foreground transition-colors">
-                El cuadro
-              </Link>
-            </nav>
-          </div>
-        </header>
+        <SiteHeader />
         <main className="flex-1">{children}</main>
         <footer className="border-t border-border">
           <div className="mx-auto max-w-5xl px-6 py-8 text-xs text-muted flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

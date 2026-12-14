@@ -48,8 +48,24 @@ export type PersonalizationCuadroJesus = {
   kind: "cuadro-jesus";
 };
 
+// Preventa "Retrato de tu mascota" (lib/retrato.ts). Son las "propiedades del
+// artículo": se ven en el panel, en el email y en la línea de Stripe.
+export type PersonalizationRetratoMascota = {
+  kind: "retrato-mascota";
+  sku: "RETRATO-8" | "RETRATO-4";
+  petType: "perro" | "gato";
+  breed?: string; // solo perro: id de DOG_BREEDS
+  color?: string; // solo gato: id de CAT_COLORS
+  description?: string; // solo "Otra raza o mestizo"
+  petName: string;
+  preorderAccepted: true; // casilla "Entiendo que es una preventa..."
+};
+
 export type Personalization =
-  PersonalizationStarMap | PersonalizationPetPortrait | PersonalizationCuadroJesus;
+  | PersonalizationStarMap
+  | PersonalizationPetPortrait
+  | PersonalizationCuadroJesus
+  | PersonalizationRetratoMascota;
 
 export interface ProductRow {
   id: string;
@@ -68,6 +84,7 @@ export interface ProductVariantRow {
   currency: string;
   stripe_price_id: string | null;
   gelato_product_uid: string | null;
+  sku?: string | null; // migración 0009
   active: boolean;
   created_at: string;
 }

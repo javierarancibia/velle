@@ -4,6 +4,7 @@ import CustomerEmailButton from "@/components/CustomerEmailButton";
 import { CUSTOMER_EMAILS } from "@/lib/customerEmails";
 import { getOrderById } from "@/lib/db";
 import { formatPrice } from "@/lib/format";
+import { petSummary } from "@/lib/retrato";
 
 export const dynamic = "force-dynamic";
 
@@ -53,6 +54,17 @@ export default async function AdminOrderDetailPage({
           </ul>
         ) : order.personalization.kind === "cuadro-jesus" ? (
           <p className="text-sm text-muted">Cuadro de Jesús — not personalized, ship from stock.</p>
+        ) : order.personalization.kind === "retrato-mascota" ? (
+          // Propiedades del artículo de la preventa Retrato.
+          <ul className="text-sm space-y-1">
+            <li>Pack: {order.personalization.sku}</li>
+            <li>Mascota: {petSummary(order.personalization)}</li>
+            <li>
+              Nombre: <strong>{order.personalization.petName}</strong>
+            </li>
+            {order.personalization.description ? <li>Descripción: {order.personalization.description}</li> : null}
+            <li>Preventa aceptada: {order.personalization.preorderAccepted ? "Sí" : "No"}</li>
+          </ul>
         ) : (
           <div className="text-sm space-y-2">
             <p>Pet name: {order.personalization.petName}</p>
