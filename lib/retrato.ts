@@ -92,11 +92,11 @@ export function eurES(cents: number): string {
 // aviso "Imagen ilustrativa". La página solo muestra los archivos que ya
 // existen en public/retrato/fotos/.
 export const PHOTOS = [
-  { file: "coche.webp", alt: "Tarjeta aromática con una ilustración vintage de un perro colgada del retrovisor de un coche", where: "coche" },
-  { file: "armario.webp", alt: "Tarjeta aromática colgada en la barra de un armario entre la ropa", where: "armario" },
-  { file: "recibidor.webp", alt: "Tarjeta aromática colgada de un perchero en el recibidor", where: "recibidor" },
-  { file: "pack.webp", alt: "Las tarjetas del pack con sus cuatro personajes junto al sobre en que se envían", where: null },
-  { file: "regalo.webp", alt: "Sobre con las tarjetas aromáticas preparado para regalar", where: null },
+  { file: "pack.webp", alt: "Las cuatro tarjetas del Labrador (El Alpino, Tarde de invierno, El Capitán y Boina y café) junto al sobre", where: null },
+  { file: "coche.webp", alt: "Tarjeta del Teckel «Boina y café» colgada del retrovisor de un coche", where: "coche" },
+  { file: "armario.webp", alt: "Tarjeta del gato atigrado «Tarde de invierno» colgada en la barra de un armario entre la ropa", where: "armario" },
+  { file: "recibidor.webp", alt: "Tarjeta del Labrador «El Alpino» colgada de un perchero en el recibidor", where: "recibidor" },
+  { file: "regalo.webp", alt: "Tarjetas de varios diseños asomando de un sobre de papel kraft atado con cordel, listas para regalar", where: null },
 ] as const;
 
 // Qué incluye cada pack (sección "Qué incluye"). Confirmar el cordón.
