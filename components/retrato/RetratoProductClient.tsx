@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import RetratoCard from "@/components/retrato/RetratoCard";
 import { trackMetaPixelEvent } from "@/lib/metaPixel";
 import {
+  BRAND_NAME,
   CARD_STYLES,
   DESIGNS,
   designById,
@@ -122,9 +123,9 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          productSlug: "retrato-mascota",
+          productSlug: "tarjetas-aromaticas",
           variantId: selected.variant.id,
-          personalization: { kind: "retrato-mascota", sku: selected.sku, design, preorderAccepted: true },
+          personalization: { kind: "tarjetas-aromaticas", sku: selected.sku, design, preorderAccepted: true },
         }),
       });
       const json = await res.json();
@@ -144,7 +145,7 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
     }
   }
 
-  const buttonLabel = submitting ? "Abriendo el pago…" : `Reservar mi Retrato · ${eurES(price)}`;
+  const buttonLabel = submitting ? "Abriendo el pago…" : `Reservar mi pack · ${eurES(price)}`;
   const activePhoto = photoIndex === null ? null : photos[photoIndex];
   const errorText = (f: Field) =>
     errors[f] ? (
@@ -249,7 +250,7 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
             Primera edición · Preventa
           </p>
           <h1 className="mt-2 text-4xl sm:text-5xl leading-[1.05]" style={{ ...serif, fontWeight: 600 }}>
-            {product.name}
+            {BRAND_NAME}
           </h1>
           <p className="mt-3 leading-relaxed opacity-85">
             Ambientadores aromáticos con retratos de estilo antiguo de tu raza de perro o de tu gato, vestidos de
@@ -381,7 +382,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "¿Cuánto dura el aroma?",
-    a: "Cada tarjeta perfuma aproximadamente una semana. Depende del calor y la ventilación: en un coche al sol dura menos. Si usas una tarjeta cada vez, el Retrato 8 te da unas 8 semanas de aroma.",
+    a: "Cada tarjeta perfuma aproximadamente una semana. Depende del calor y la ventilación: en un coche al sol dura menos. Si usas una tarjeta cada vez, el Pack 8 te da unas 8 semanas de aroma.",
   },
   {
     q: "¿Elimina los olores?",
@@ -482,7 +483,7 @@ function Sections({ photos }: { photos: Photo[] }) {
             return (
               <div key={s} className="rounded-xl bg-white p-6" style={{ border: `1px solid ${C.line}` }}>
                 <p className="text-xl" style={serif}>
-                  Retrato {pack.cards}{" "}
+                  Pack {pack.cards}{" "}
                   {pack.badge ? (
                     <span className="ml-2 align-middle rounded-full px-2 py-0.5 text-[10px] uppercase tracking-wide text-white" style={{ background: C.red, fontFamily: "inherit" }}>
                       {pack.badge}

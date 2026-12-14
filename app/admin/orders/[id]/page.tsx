@@ -54,8 +54,8 @@ export default async function AdminOrderDetailPage({
           </ul>
         ) : order.personalization.kind === "cuadro-jesus" ? (
           <p className="text-sm text-muted">Cuadro de Jesús — not personalized, ship from stock.</p>
-        ) : order.personalization.kind === "retrato-mascota" ? (
-          // Propiedades del artículo de la preventa Retrato.
+        ) : order.personalization.kind === "tarjetas-aromaticas" ? (
+          // Propiedades del artículo de la preventa de tarjetas aromáticas.
           <ul className="text-sm space-y-1">
             <li>Pack: {order.personalization.sku}</li>
             <li>

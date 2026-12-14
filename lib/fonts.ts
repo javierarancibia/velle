@@ -10,7 +10,7 @@ export const cormorant = Cormorant_Garamond({
   style: ["normal", "italic"],
 });
 
-// "Retrato de tu mascota": tipografías vintage de la landing y de las
+// Preventa de tarjetas aromáticas: tipografías de la landing y de las
 // tarjetas (el nombre de la mascota se escribe con ellas, no con IA).
 //   Fraunces: títulos de la landing y sello postal
 //   Alfa Slab One: etiqueta de viaje y póster retro

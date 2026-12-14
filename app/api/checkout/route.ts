@@ -26,8 +26,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Personalization does not match product" }, { status: 400 });
   }
 
-  // Retrato: el pack elegido en la landing tiene que ser esta variante.
-  if (personalization.kind === "retrato-mascota" && variant.sku !== personalization.sku) {
+  // Tarjetas aromáticas: el pack elegido en la landing tiene que ser esta variante.
+  if (personalization.kind === "tarjetas-aromaticas" && variant.sku !== personalization.sku) {
     return NextResponse.json({ error: "Pack does not match variant" }, { status: 400 });
   }
 
@@ -39,9 +39,9 @@ export async function POST(req: Request) {
   // client). Prefer a pre-created Stripe Price (variant.stripe_price_id,
   // set manually in the Stripe dashboard); fall back to inline price_data
   // so checkout still works before that manual setup step is done.
-  // Retrato: el diseño elegido va en la descripción de la línea, así se ve
+  // Tarjetas aromáticas: el diseño elegido va en la descripción de la línea, así se ve
   // en la página de pago y en el pago dentro del panel de Stripe.
-  const retrato = personalization.kind === "retrato-mascota" ? personalization : null;
+  const retrato = personalization.kind === "tarjetas-aromaticas" ? personalization : null;
   const lineDescription = retrato
     ? `Diseño: ${designById(retrato.design)?.label ?? retrato.design} · Preventa: envío a partir del ${PREORDER.shipFrom}`
     : undefined;
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
       };
 
   // Productos que se venden en España (página en español, envío solo a ES).
-  const spanish = productSlug === "cuadro-jesus" || productSlug === "retrato-mascota";
+  const spanish = productSlug === "cuadro-jesus" || productSlug === "tarjetas-aromaticas";
 
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
@@ -71,7 +71,7 @@ export async function POST(req: Request) {
     },
     // The Spanish pages keep Stripe's own page in the same language.
     locale: spanish ? "es" : undefined,
-    // Retrato: recordatorio de la preventa junto al botón de pagar.
+    // Tarjetas aromáticas: recordatorio de la preventa junto al botón de pagar.
     custom_text: retrato
       ? {
           submit: {

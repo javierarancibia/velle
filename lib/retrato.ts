@@ -1,4 +1,4 @@
-// "Retrato de tu mascota": configuración única del producto en preventa.
+// Preventa de tarjetas aromáticas: configuración única del producto.
 // Todo lo que haya que cambiar (diseños, packs, fechas, textos de la preventa)
 // se cambia aquí; la landing, la validación del servidor y el pago leen de
 // este archivo.
@@ -8,7 +8,11 @@
 
 import illustrations from "./retratoIllustrations.json";
 
-export const RETRATO_SLUG = "retrato-mascota";
+// El producto es genérico en la base de datos ("Tarjetas aromáticas", y así
+// sale en Stripe y en el extracto del banco). La marca solo vive aquí: para
+// cambiarla, cambia BRAND_NAME.
+export const RETRATO_SLUG = "tarjetas-aromaticas";
+export const BRAND_NAME = "Las Tarjetas de Don Chucho";
 
 // ─── Preventa ──────────────────────────────────────────────
 

@@ -28,10 +28,10 @@ export const cuadroJesusPersonalizationSchema = z.object({
   kind: z.literal("cuadro-jesus"),
 });
 
-// Retrato de tu mascota: las mismas reglas que la landing, comprobadas otra
+// Tarjetas aromáticas: las mismas reglas que la landing, comprobadas otra
 // vez en el servidor (nunca nos fiamos solo del navegador).
 export const retratoMascotaPersonalizationSchema = z.object({
-  kind: z.literal("retrato-mascota"),
+  kind: z.literal("tarjetas-aromaticas"),
   sku: z.enum(["RETRATO-8", "RETRATO-4"]),
   design: z.enum(DESIGN_IDS),
   preorderAccepted: z.literal(true),
@@ -45,7 +45,7 @@ export const personalizationSchema = z.discriminatedUnion("kind", [
 ]);
 
 export const checkoutRequestSchema = z.object({
-  productSlug: z.enum(["star-map", "pet-portrait", "cuadro-jesus", "retrato-mascota"]),
+  productSlug: z.enum(["star-map", "pet-portrait", "cuadro-jesus", "tarjetas-aromaticas"]),
   variantId: z.string().uuid(),
   personalization: personalizationSchema,
 });
