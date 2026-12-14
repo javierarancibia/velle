@@ -50,14 +50,11 @@ export type PersonalizationCuadroJesus = {
 
 // Preventa "Retrato de tu mascota" (lib/retrato.ts). Son las "propiedades del
 // artículo": se ven en el panel, en el email y en la línea de Stripe.
+// Diseños hechos de antemano (sin nombre): solo pack + diseño + casilla.
 export type PersonalizationRetratoMascota = {
   kind: "retrato-mascota";
   sku: "RETRATO-8" | "RETRATO-4";
-  petType: "perro" | "gato";
-  breed?: string; // solo perro: id de DOG_BREEDS
-  color?: string; // solo gato: id de CAT_COLORS
-  description?: string; // solo "Otra raza o mestizo"
-  petName: string;
+  design: string; // id de DESIGNS, p. ej. "teckel" o "gato-negro"
   preorderAccepted: true; // casilla "Entiendo que es una preventa..."
 };
 

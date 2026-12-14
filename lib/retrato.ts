@@ -1,7 +1,10 @@
 // "Retrato de tu mascota": configuración única del producto en preventa.
-// Todo lo que haya que cambiar (razas, colores, packs, fechas, textos de la
-// preventa) se cambia aquí; la landing, la validación del servidor y el pago
-// leen de este archivo.
+// Todo lo que haya que cambiar (diseños, packs, fechas, textos de la preventa)
+// se cambia aquí; la landing, la validación del servidor y el pago leen de
+// este archivo.
+//
+// Los diseños están hechos de antemano, uno por raza de perro o color de gato.
+// No llevan el nombre de la mascota: el producto no es personalizado.
 
 import illustrations from "./retratoIllustrations.json";
 
@@ -33,39 +36,28 @@ export const PACKS: Record<RetratoSku, { cards: number; styles: string; badge?: 
   "RETRATO-4": { cards: 4, styles: "4 estilos" },
 };
 
-// ─── Mascota ───────────────────────────────────────────────
+// ─── Diseños ───────────────────────────────────────────────
+// Uno por raza o color. Para añadir uno: una línea aquí, su descripción en
+// scripts/retrato/prompts.mjs y sus 4 ilustraciones (fal-generate.mjs).
+// `title` es el texto que lleva la tarjeta impresa.
 
 export type PetType = "perro" | "gato";
 
-// Razas de perro. Para añadir una: una línea aquí y sus ilustraciones en
-// public/retrato/ilustraciones/{id}/ (las genera scripts/retrato/fal-generate.mjs).
-export const DOG_BREEDS = [
-  { id: "labrador", label: "Labrador" },
-  { id: "bulldog-frances", label: "Bulldog francés" },
-  { id: "teckel", label: "Teckel" },
-  { id: "border-collie", label: "Border Collie" },
-  { id: "otra", label: "Otra raza o mestizo" },
-] as const;
+export const DESIGNS = [
+  { id: "labrador", petType: "perro", label: "Labrador", title: "Labrador" },
+  { id: "teckel", petType: "perro", label: "Teckel", title: "Teckel" },
+  { id: "bulldog-frances", petType: "perro", label: "Bulldog francés", title: "Bulldog" },
+  { id: "gato-atigrado", petType: "gato", label: "Gato atigrado", title: "Gato" },
+  { id: "gato-negro", petType: "gato", label: "Gato negro", title: "Gato" },
+  { id: "gato-naranja", petType: "gato", label: "Gato naranja", title: "Gato" },
+] as const satisfies readonly { id: string; petType: PetType; label: string; title: string }[];
 
-export const CAT_COLORS = [
-  { id: "atigrado", label: "Atigrado" },
-  { id: "negro", label: "Negro" },
-  { id: "blanco", label: "Blanco" },
-  { id: "naranja", label: "Naranja" },
-  { id: "tricolor", label: "Tricolor" },
-  { id: "gris", label: "Gris" },
-] as const;
+export type DesignId = (typeof DESIGNS)[number]["id"];
+export const DESIGN_IDS = DESIGNS.map((d) => d.id) as [DesignId, ...DesignId[]];
 
-export type DogBreedId = (typeof DOG_BREEDS)[number]["id"];
-export type CatColorId = (typeof CAT_COLORS)[number]["id"];
-
-export const OTHER_BREED_ID: DogBreedId = "otra";
-
-// Nombre de la mascota: máximo 12 caracteres; letras (con tildes y ñ),
-// números, espacios y . ' - &. Así quedan fuera los emojis y los símbolos
-// que no se pueden imprimir bien.
-export const PET_NAME_MAX = 12;
-export const PET_NAME_PATTERN = /^[\p{L}\p{N} .'’&-]+$/u;
+export function designById(id: string) {
+  return DESIGNS.find((d) => d.id === id);
+}
 
 // ─── Estilos de las tarjetas ───────────────────────────────
 
@@ -78,28 +70,13 @@ export const CARD_STYLES = [
 
 export type CardStyleId = (typeof CARD_STYLES)[number]["id"];
 
-// Carpeta de la ilustración de cada mascota: perro → su raza, gato → "gato-{color}".
-export function subjectId(petType: PetType, breedOrColor: string): string {
-  return petType === "gato" ? `gato-${breedOrColor}` : breedOrColor;
-}
-
 // Ilustraciones ya generadas y aprobadas: retratoIllustrations.json lo
 // escribe scripts/retrato/publish-illustrations.mjs. Si falta una, la tarjeta
 // muestra un marcador de posición.
 const ILLUSTRATIONS = illustrations as Record<string, Partial<Record<CardStyleId, string>>>;
 
-export function illustrationFor(subject: string, style: CardStyleId): string | null {
-  return ILLUSTRATIONS[subject]?.[style] ?? null;
-}
-
-// Texto de la mascota para el pedido, el email y Stripe: "Perro · Teckel".
-export function petSummary(p: { petType: PetType; breed?: string; color?: string }): string {
-  if (p.petType === "gato") {
-    const color = CAT_COLORS.find((c) => c.id === p.color)?.label ?? p.color ?? "";
-    return `Gato · ${color}`;
-  }
-  const breed = DOG_BREEDS.find((b) => b.id === p.breed)?.label ?? p.breed ?? "";
-  return `Perro · ${breed}`;
+export function illustrationFor(design: string, style: CardStyleId): string | null {
+  return ILLUSTRATIONS[design]?.[style] ?? null;
 }
 
 // Precio en formato español: "39,95 €".
@@ -112,7 +89,7 @@ export function eurES(cents: number): string {
 // aviso "Imagen ilustrativa". La página solo muestra los archivos que ya
 // existen en public/retrato/fotos/.
 export const PHOTOS = [
-  { file: "coche.webp", alt: "Tarjeta aromática con la ilustración de un perro y su nombre colgada del retrovisor de un coche", where: "coche" },
+  { file: "coche.webp", alt: "Tarjeta aromática con una ilustración vintage de un perro colgada del retrovisor de un coche", where: "coche" },
   { file: "armario.webp", alt: "Tarjeta aromática colgada en la barra de un armario entre la ropa", where: "armario" },
   { file: "recibidor.webp", alt: "Tarjeta aromática colgada de un perchero en el recibidor", where: "recibidor" },
   { file: "pack.webp", alt: "Las tarjetas del pack con sus cuatro estilos vintage junto al sobre en que se envían", where: null },
@@ -121,7 +98,7 @@ export const PHOTOS = [
 
 // Qué incluye cada pack (sección "Qué incluye"). Confirmar el cordón.
 export const INCLUDES_COMMON = [
-  "Ilustración vintage de su raza (o su color, si es gato) con su nombre",
+  "Ilustración vintage del diseño que elijas",
   `Aroma ${PREORDER.scent}`,
   "Cordón para colgar cada tarjeta",
   "Todo en un sobre, listo para regalar",

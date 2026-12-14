@@ -2,9 +2,8 @@ import Image from "next/image";
 import type { CardStyleId } from "@/lib/retrato";
 
 // Una tarjeta del pack, dibujada en HTML/CSS: el marco, los colores y el
-// nombre son código, y solo la ilustración de la mascota es una imagen (IA).
-// Así el nombre sale siempre exacto, la vista previa es instantánea y la misma
-// plantilla servirá para las hojas de impresión.
+// título (la raza) son código, y solo la ilustración es una imagen (IA).
+// Así el texto sale siempre exacto y la misma plantilla sirve para imprimir.
 //
 // Forma: rectángulo con esquinas redondeadas y agujero para el cordón arriba
 // (nunca silueta de pino). Proporción 7 × 11 cm. Los tamaños van en cqw
@@ -22,7 +21,7 @@ export const CARD_PALETTE = {
 
 interface Props {
   style: CardStyleId;
-  petName: string;
+  title: string; // texto impreso en la tarjeta, p. ej. "Labrador"
   illustration: string | null; // ruta en /public o null → marcador de posición
   alt: string;
   priority?: boolean;
@@ -30,7 +29,7 @@ interface Props {
   className?: string;
 }
 
-// El nombre se encoge si es largo (máximo 12 caracteres).
+// El título se encoge si es largo.
 function nameSize(name: string, base: number, perChar: number): string {
   const len = Math.max(name.length, 4);
   return `${Math.min(base, perChar / len)}cqw`;
@@ -57,14 +56,14 @@ function Illustration({ src, alt, priority, sizes }: { src: string | null; alt: 
   return <Image src={src} alt={alt} fill priority={priority} sizes={sizes ?? "(max-width: 768px) 80vw, 400px"} className="object-cover" />;
 }
 
-export default function RetratoCard({ style, petName, illustration, alt, priority, sizes, className }: Props) {
-  const name = petName.trim() || "Tu mascota";
+export default function RetratoCard({ style, title, illustration, alt, priority, sizes, className }: Props) {
+  const name = title;
   const P = CARD_PALETTE;
   const base = "relative w-full aspect-[7/11] overflow-hidden rounded-[7cqw] shadow-[0_6px_24px_rgba(43,36,32,0.18)]";
   const frame = { containerType: "inline-size" as const, WebkitMask: HOLE_MASK, mask: HOLE_MASK };
   const ill = <Illustration src={illustration} alt={alt} priority={priority} sizes={sizes} />;
 
-  // ── Cartel años 50: sol radiante, arco con la ilustración, cinta roja con el nombre a mano.
+  // ── Cartel años 50: sol radiante, arco con la ilustración, cinta roja con el título a mano.
   if (style === "cartel") {
     return (
       <div className={`${className ?? ""}`} style={{ containerType: "inline-size" }}>
@@ -89,7 +88,7 @@ export default function RetratoCard({ style, petName, illustration, alt, priorit
     );
   }
 
-  // ── Sello postal: tarjeta verde con un sello de bordes dentados y el nombre en cursiva.
+  // ── Sello postal: tarjeta verde con un sello de bordes dentados y el título en cursiva.
   if (style === "sello") {
     // Dientes del sello: agujeros solo en el borde (capa 2) + el interior
     // macizo (capa 1); las dos capas de la máscara se suman.
@@ -127,7 +126,7 @@ export default function RetratoCard({ style, petName, illustration, alt, priorit
     );
   }
 
-  // ── Etiqueta de viaje: papel kraft, refuerzo del agujero, "Equipaje de" + nombre en letra de molde.
+  // ── Etiqueta de viaje: papel kraft, refuerzo del agujero, "Compañero de viaje" + título en letra de molde.
   if (style === "etiqueta") {
     return (
       <div className={className} style={{ containerType: "inline-size" }}>
@@ -135,7 +134,7 @@ export default function RetratoCard({ style, petName, illustration, alt, priorit
           <div className="absolute left-1/2 top-[6.5%] h-[13cqw] w-[13cqw] -translate-x-1/2 -translate-y-1/2 rounded-full border-[2.4cqw]" style={{ borderColor: P.cream }} />
           <div className="absolute inset-[4cqw] rounded-[4cqw] border-[0.6cqw] border-dashed" style={{ borderColor: P.brown }} />
           <p className="absolute inset-x-0 top-[15.5%] text-center uppercase tracking-[0.35em] text-[3.4cqw]" style={{ fontFamily: "var(--font-retrato-serif)", fontWeight: 600 }}>
-            Equipaje de
+            Compañero de viaje
           </p>
           <p className="absolute inset-x-[8%] top-[20%] text-center uppercase leading-none" style={{ fontFamily: "var(--font-retrato-slab)", fontSize: nameSize(name, 14, 75) }}>
             {name}
@@ -151,7 +150,7 @@ export default function RetratoCard({ style, petName, illustration, alt, priorit
     );
   }
 
-  // ── Póster retro: bloque de color, nombre enorme arriba, ilustración a sangre abajo.
+  // ── Póster retro: bloque de color, título enorme arriba, ilustración a sangre abajo.
   return (
     <div className={className} style={{ containerType: "inline-size" }}>
       <div className={base} style={{ ...frame, background: P.mustard, color: P.ink }}>

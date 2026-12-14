@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { attachStripeSession, createPendingOrder, getProductBySlug, getVariantById } from "@/lib/db";
 import { SHIP_COUNTRIES, SHIP_COUNTRIES_CUADRO_JESUS, stripe } from "@/lib/stripe";
 import { checkoutRequestSchema } from "@/lib/validation";
-import { petSummary, PREORDER } from "@/lib/retrato";
+import { designById, PREORDER } from "@/lib/retrato";
 
 export async function POST(req: Request) {
   const body = await req.json();
@@ -39,11 +39,11 @@ export async function POST(req: Request) {
   // client). Prefer a pre-created Stripe Price (variant.stripe_price_id,
   // set manually in the Stripe dashboard); fall back to inline price_data
   // so checkout still works before that manual setup step is done.
-  // Retrato: la personalización va en la descripción de la línea, así se ve
+  // Retrato: el diseño elegido va en la descripción de la línea, así se ve
   // en la página de pago y en el pago dentro del panel de Stripe.
   const retrato = personalization.kind === "retrato-mascota" ? personalization : null;
   const lineDescription = retrato
-    ? `${petSummary(retrato)} · «${retrato.petName}» · Preventa: envío a partir del ${PREORDER.shipFrom}`
+    ? `Diseño: ${designById(retrato.design)?.label ?? retrato.design} · Preventa: envío a partir del ${PREORDER.shipFrom}`
     : undefined;
 
   const lineItem = variant.stripe_price_id

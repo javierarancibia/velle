@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { STAR_MAP_THEMES } from "./types";
-import { CAT_COLORS, DOG_BREEDS, OTHER_BREED_ID, PET_NAME_MAX, PET_NAME_PATTERN } from "./retrato";
+import { DESIGN_IDS } from "./retrato";
 
 export const starMapPersonalizationSchema = z.object({
   kind: z.literal("star-map"),
@@ -30,34 +30,12 @@ export const cuadroJesusPersonalizationSchema = z.object({
 
 // Retrato de tu mascota: las mismas reglas que la landing, comprobadas otra
 // vez en el servidor (nunca nos fiamos solo del navegador).
-const dogBreedIds = DOG_BREEDS.map((b) => b.id) as [string, ...string[]];
-const catColorIds = CAT_COLORS.map((c) => c.id) as [string, ...string[]];
-
-export const retratoMascotaPersonalizationSchema = z
-  .object({
-    kind: z.literal("retrato-mascota"),
-    sku: z.enum(["RETRATO-8", "RETRATO-4"]),
-    petType: z.enum(["perro", "gato"]),
-    breed: z.enum(dogBreedIds).optional(),
-    color: z.enum(catColorIds).optional(),
-    description: z.string().trim().max(200).optional(),
-    petName: z.string().trim().min(1).max(PET_NAME_MAX).regex(PET_NAME_PATTERN),
-    preorderAccepted: z.literal(true),
-  })
-  .superRefine((p, ctx) => {
-    if (p.petType === "perro" && !p.breed) ctx.addIssue({ code: "custom", path: ["breed"], message: "Elige la raza" });
-    if (p.petType === "gato" && !p.color) ctx.addIssue({ code: "custom", path: ["color"], message: "Elige el color" });
-    if (p.petType === "perro" && p.breed === OTHER_BREED_ID && (p.description ?? "").length < 3) {
-      ctx.addIssue({ code: "custom", path: ["description"], message: "Describe a tu perro" });
-    }
-  })
-  // Solo se guarda lo que corresponde a la mascota elegida.
-  .transform((p) => ({
-    ...p,
-    breed: p.petType === "perro" ? p.breed : undefined,
-    color: p.petType === "gato" ? p.color : undefined,
-    description: p.petType === "perro" && p.breed === OTHER_BREED_ID ? p.description : undefined,
-  }));
+export const retratoMascotaPersonalizationSchema = z.object({
+  kind: z.literal("retrato-mascota"),
+  sku: z.enum(["RETRATO-8", "RETRATO-4"]),
+  design: z.enum(DESIGN_IDS),
+  preorderAccepted: z.literal(true),
+});
 
 export const personalizationSchema = z.discriminatedUnion("kind", [
   starMapPersonalizationSchema,

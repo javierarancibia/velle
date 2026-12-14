@@ -1,24 +1,19 @@
 // Prompts de las ilustraciones del "Retrato de tu mascota".
 //
 // La ilustración va SIN texto ni marco: el marco, los colores de fondo y el
-// nombre los pone la plantilla (components/retrato/RetratoCard.tsx). Por eso
+// título los pone la plantilla (components/retrato/RetratoCard.tsx). Por eso
 // cada prompt pide "no text, no border" y deja aire alrededor del animal.
 //
-// Para añadir una raza: una línea en SUBJECTS (mismo id que lib/retrato.ts;
-// los gatos van como "gato-{color}").
+// Para añadir un diseño: una línea en SUBJECTS (mismo id que DESIGNS en
+// lib/retrato.ts).
 
 export const SUBJECTS = {
   labrador: "a yellow Labrador Retriever dog with a friendly expression",
-  "bulldog-frances": "a fawn French Bulldog with a dark mask and big upright bat ears",
   teckel: "a smooth-haired red Dachshund (teckel) with long body, short legs and floppy ears",
-  "border-collie": "a black and white Border Collie with a white blaze and alert eyes",
-  otra: "a friendly medium-sized mixed-breed dog, tan with a white chest",
+  "bulldog-frances": "a fawn French Bulldog with a dark mask and big upright bat ears",
   "gato-atigrado": "a brown tabby cat with classic striped markings",
   "gato-negro": "a sleek black cat with amber eyes",
-  "gato-blanco": "a fluffy white cat with pale green eyes",
   "gato-naranja": "an orange ginger tabby cat",
-  "gato-tricolor": "a calico cat with white, orange and black patches",
-  "gato-gris": "a blue-grey short-haired cat with copper eyes",
 };
 
 // Un bloque de estilo por tarjeta del pack. Paleta común: crema, mostaza,
@@ -46,8 +41,8 @@ export function illustrationPrompt(subject, style) {
 }
 
 // Fotos de la landing: se le pasa a la IA la tarjeta ya montada (PNG de la
-// plantilla, con el nombre real) y se le pide colocarla en la escena tal cual.
-const KEEP = "Use the provided card image exactly as it is: same artwork, same name text, same colours and rounded-rectangle shape with a small hole and a thin cord at the top. Do not redraw or change the card. Photorealistic, natural light, shallow depth of field, warm and cosy, Spain, no extra text.";
+// plantilla) y se le pide colocarla en la escena tal cual.
+const KEEP = "Use the provided card image exactly as it is: same artwork, same title text, same colours and rounded-rectangle shape with a small hole and a thin cord at the top. Do not redraw or change the card. Photorealistic, natural light, shallow depth of field, warm and cosy, Spain, no extra text.";
 
 export const SCENES = {
   coche: `A small printed air-freshener card hanging by its cord from a car's rear-view mirror, seen from the passenger seat, sunny Spanish street blurred through the windscreen. ${KEEP}`,

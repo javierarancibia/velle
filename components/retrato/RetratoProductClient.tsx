@@ -7,19 +7,15 @@ import RetratoCard from "@/components/retrato/RetratoCard";
 import { trackMetaPixelEvent } from "@/lib/metaPixel";
 import {
   CARD_STYLES,
-  CAT_COLORS,
-  DOG_BREEDS,
+  DESIGNS,
+  designById,
   eurES,
   illustrationFor,
   INCLUDES_COMMON,
-  OTHER_BREED_ID,
   PACKS,
-  PET_NAME_MAX,
-  PET_NAME_PATTERN,
   PREORDER,
-  subjectId,
   type CardStyleId,
-  type PetType,
+  type DesignId,
   type RetratoSku,
 } from "@/lib/retrato";
 import type { ProductRow, ProductVariantRow } from "@/lib/types";
@@ -36,49 +32,29 @@ interface Props {
   photos: Photo[]; // solo las fotos que ya existen en /public
 }
 
-type Field = "petType" | "breed" | "color" | "description" | "petName" | "preorder";
+type Field = "design" | "preorder";
 type Errors = Partial<Record<Field, string>>;
 
 const serif = { fontFamily: "var(--font-retrato-serif), Georgia, serif" };
 const C = { cream: "#f6efe3", paper: "#fbf7ef", ink: "#2b2420", red: "#b5432c", mustard: "#e0a33a", teal: "#2f5d62", line: "#e3d6c0" };
 
 // Comprueba lo obligatorio; devuelve un mensaje por campo con problema.
-function validate(s: {
-  petType: PetType | null;
-  breed: string | null;
-  color: string | null;
-  description: string;
-  petName: string;
-  preorder: boolean;
-}): Errors {
+function validate(s: { design: DesignId | null; preorder: boolean }): Errors {
   const e: Errors = {};
-  if (!s.petType) e.petType = "Elige si es perro o gato.";
-  if (s.petType === "perro" && !s.breed) e.breed = "Elige la raza de tu perro.";
-  if (s.petType === "gato" && !s.color) e.color = "Elige el color de tu gato.";
-  if (s.petType === "perro" && s.breed === OTHER_BREED_ID && s.description.trim().length < 3)
-    e.description = "Cuéntanos cómo es tu perro: raza, color y tamaño.";
-  const name = s.petName.trim();
-  if (!name) e.petName = "Escribe el nombre de tu mascota.";
-  else if (!PET_NAME_PATTERN.test(name)) e.petName = "Usa solo letras, números y espacios (sin emojis).";
-  else if (name.length > PET_NAME_MAX) e.petName = `Máximo ${PET_NAME_MAX} caracteres.`;
+  if (!s.design) e.design = "Elige el diseño de tu perro o gato.";
   if (!s.preorder) e.preorder = "Marca la casilla para confirmar que entiendes que es una preventa.";
   return e;
 }
 
-const FIELD_ORDER: Field[] = ["petType", "breed", "color", "description", "petName", "preorder"];
+const FIELD_ORDER: Field[] = ["design", "preorder"];
 
 export default function RetratoProductClient({ product, variants, photos }: Props) {
-  const bySku = (sku: RetratoSku) => variants.find((v) => v.sku === sku);
   const packs = (["RETRATO-8", "RETRATO-4"] as RetratoSku[])
-    .map((sku) => ({ sku, variant: bySku(sku) }))
+    .map((sku) => ({ sku, variant: variants.find((v) => v.sku === sku) }))
     .filter((p): p is { sku: RetratoSku; variant: ProductVariantRow } => Boolean(p.variant));
 
   const [sku, setSku] = useState<RetratoSku>(packs.find((p) => PACKS[p.sku].isDefault)?.sku ?? packs[0].sku);
-  const [petType, setPetType] = useState<PetType | null>(null);
-  const [breed, setBreed] = useState<string | null>(null);
-  const [color, setColor] = useState<string | null>(null);
-  const [description, setDescription] = useState("");
-  const [petName, setPetName] = useState("");
+  const [design, setDesign] = useState<DesignId | null>(null);
   const [preorder, setPreorder] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -88,19 +64,12 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
 
   const selected = packs.find((p) => p.sku === sku) ?? packs[0];
   const price = selected.variant.price_cents;
-  const state = { petType, breed, color, description, petName, preorder };
-
   // Los errores solo se muestran tras el primer intento, y se actualizan
   // mientras se corrige.
-  const errors: Errors = submitted ? validate(state) : {};
+  const errors: Errors = submitted ? validate({ design, preorder }) : {};
 
-  // Mascota de la vista previa: la elegida o, hasta entonces, un labrador.
-  const subject =
-    petType === "gato" ? subjectId("gato", color ?? "atigrado") : subjectId("perro", breed && breed !== OTHER_BREED_ID ? breed : breed ?? "labrador");
-  const subjectLabel =
-    petType === "gato"
-      ? `gato ${CAT_COLORS.find((c) => c.id === color)?.label.toLowerCase() ?? ""}`
-      : DOG_BREEDS.find((b) => b.id === breed)?.label ?? "Labrador";
+  // Diseño de la vista previa: el elegido o, hasta entonces, el primero.
+  const shown = designById(design ?? DESIGNS[0].id) ?? DESIGNS[0];
 
   // ViewContent una vez al entrar (el pack por defecto).
   useEffect(() => {
@@ -133,14 +102,14 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
   }, []);
   const mainBuyVisible = mainInView || !scrolled;
 
-  function choosePet(t: PetType) {
-    setPetType(t);
+  function chooseDesign(id: DesignId) {
+    setDesign(id);
     setPhotoIndex(null);
   }
 
   async function handleReserve() {
     setSubmitted(true);
-    const e = validate(state);
+    const e = validate({ design, preorder });
     const first = FIELD_ORDER.find((f) => e[f]);
     if (first) {
       document.getElementById(`campo-${first}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -155,16 +124,7 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
         body: JSON.stringify({
           productSlug: "retrato-mascota",
           variantId: selected.variant.id,
-          personalization: {
-            kind: "retrato-mascota",
-            sku: selected.sku,
-            petType,
-            breed: petType === "perro" ? breed : undefined,
-            color: petType === "gato" ? color : undefined,
-            description: petType === "perro" && breed === OTHER_BREED_ID ? description.trim() : undefined,
-            petName: petName.trim(),
-            preorderAccepted: true,
-          },
+          personalization: { kind: "retrato-mascota", sku: selected.sku, design, preorderAccepted: true },
         }),
       });
       const json = await res.json();
@@ -186,19 +146,38 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
 
   const buttonLabel = submitting ? "Abriendo el pago…" : `Reservar mi Retrato · ${eurES(price)}`;
   const activePhoto = photoIndex === null ? null : photos[photoIndex];
-
-  const chip = (active: boolean) =>
-    `rounded-full border px-4 py-2 text-sm transition-colors ${active ? "text-white" : "bg-white"}`;
-  const chipStyle = (active: boolean) => ({
-    background: active ? C.teal : undefined,
-    borderColor: active ? C.teal : C.line,
-  });
   const errorText = (f: Field) =>
     errors[f] ? (
       <p role="alert" className="mt-2 text-sm" style={{ color: C.red }}>
         {errors[f]}
       </p>
     ) : null;
+
+  const designGroup = (petType: "perro" | "gato", heading: string) => (
+    <div className="mt-3">
+      <p className="text-xs uppercase tracking-[0.15em] opacity-70 mb-2">{heading}</p>
+      <div className="grid grid-cols-3 gap-2">
+        {DESIGNS.filter((d) => d.petType === petType).map((d) => {
+          const isSel = design === d.id;
+          return (
+            <button
+              key={d.id}
+              type="button"
+              aria-pressed={isSel}
+              onClick={() => chooseDesign(d.id)}
+              className="rounded-lg px-2 pt-3 pb-2 flex flex-col items-center gap-2 text-center"
+              style={{ border: `${isSel ? 2 : 1}px solid ${isSel ? C.teal : C.line}`, background: isSel ? "#eef3f1" : "white" }}
+            >
+              <span className="w-[46%]" aria-hidden>
+                <RetratoCard style={previewStyle} title={d.title} illustration={illustrationFor(d.id, previewStyle)} alt="" sizes="60px" />
+              </span>
+              <span className="text-sm leading-tight">{d.label}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   return (
     <div lang="es" className="w-full" style={{ background: C.cream, color: C.ink }}>
@@ -213,9 +192,9 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
                 <div className="w-[56%] max-w-[300px] -rotate-2">
                   <RetratoCard
                     style={previewStyle}
-                    petName={petName}
-                    illustration={illustrationFor(subject, previewStyle)}
-                    alt={`Ilustración vintage de ${subjectLabel}`}
+                    title={shown.title}
+                    illustration={illustrationFor(shown.id, previewStyle)}
+                    alt={`Ilustración vintage de ${shown.label.toLowerCase()}`}
                     priority
                     sizes="(max-width: 768px) 56vw, 300px"
                   />
@@ -225,7 +204,7 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
             <span className="absolute bottom-2 right-3 text-[11px] opacity-60">Imagen ilustrativa</span>
           </div>
 
-          {/* Miniaturas: los 4 estilos (con el nombre escrito) y las fotos. */}
+          {/* Miniaturas: los 4 estilos del diseño elegido y las fotos. */}
           <div className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
             {CARD_STYLES.map((s) => {
               const active = photoIndex === null && previewStyle === s.id;
@@ -242,7 +221,7 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
                   style={{ borderColor: active ? C.teal : "transparent", background: C.paper }}
                 >
                   <div className="w-[52%]">
-                    <RetratoCard style={s.id} petName={petName} illustration={illustrationFor(subject, s.id)} alt="" sizes="48px" />
+                    <RetratoCard style={s.id} title={shown.title} illustration={illustrationFor(shown.id, s.id)} alt="" sizes="48px" />
                   </div>
                 </button>
               );
@@ -261,7 +240,7 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
             ))}
           </div>
           <p className="mt-2 text-xs opacity-70">
-            Estilo: {CARD_STYLES.find((s) => s.id === previewStyle)?.label}. Tu pack trae los 4 estilos.
+            {shown.label} · Estilo {CARD_STYLES.find((s) => s.id === previewStyle)?.label}. Tu pack trae los 4 estilos.
           </p>
         </div>
 
@@ -273,8 +252,8 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
             {product.name}
           </h1>
           <p className="mt-3 leading-relaxed opacity-85">
-            Ambientadores aromáticos vintage con la ilustración de su raza y su nombre. Para el coche, el armario o el
-            recibidor. Hechos a mano bajo pedido.
+            Ambientadores aromáticos con ilustraciones vintage de tu raza de perro o de tu gato. Para el coche, el armario
+            o el recibidor. Hechos a mano bajo pedido.
           </p>
           <p className="mt-4 flex items-baseline gap-3">
             <span className="text-3xl" style={serif}>
@@ -324,94 +303,13 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
             </div>
           </fieldset>
 
-          {/* Mascota */}
-          <fieldset id="campo-petType" className="mt-7">
-            <legend className="text-sm font-medium mb-3">2. Tu mascota</legend>
-            <div className="flex gap-2">
-              {(["perro", "gato"] as PetType[]).map((t) => (
-                <button key={t} type="button" aria-pressed={petType === t} onClick={() => choosePet(t)} className={`${chip(petType === t)} flex-1`} style={chipStyle(petType === t)}>
-                  {t === "perro" ? "Perro" : "Gato"}
-                </button>
-              ))}
-            </div>
-            {errorText("petType")}
+          {/* Diseño */}
+          <fieldset id="campo-design" className="mt-7">
+            <legend className="text-sm font-medium">2. Elige el diseño</legend>
+            {designGroup("perro", "Perros")}
+            {designGroup("gato", "Gatos")}
+            {errorText("design")}
           </fieldset>
-
-          {petType === "perro" ? (
-            <fieldset id="campo-breed" className="mt-5">
-              <legend className="text-sm font-medium mb-3">Raza</legend>
-              <div className="flex flex-wrap gap-2">
-                {DOG_BREEDS.map((b) => (
-                  <button key={b.id} type="button" aria-pressed={breed === b.id} onClick={() => setBreed(b.id)} className={chip(breed === b.id)} style={chipStyle(breed === b.id)}>
-                    {b.label}
-                  </button>
-                ))}
-              </div>
-              {errorText("breed")}
-            </fieldset>
-          ) : null}
-
-          {petType === "perro" && breed === OTHER_BREED_ID ? (
-            <div id="campo-description" className="mt-5">
-              <label htmlFor="descripcion" className="block text-sm font-medium mb-2">
-                Describe a tu perro (raza, color, tamaño)
-              </label>
-              <textarea
-                id="descripcion"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                maxLength={200}
-                rows={2}
-                placeholder="Ej.: mestizo de podenco, canela con el pecho blanco, mediano"
-                className="w-full rounded-md border bg-white px-3 py-2"
-                style={{ borderColor: errors.description ? C.red : C.line }}
-              />
-              <p className="mt-1 text-xs opacity-70">Después te escribimos por email para pedirte una foto.</p>
-              {errorText("description")}
-            </div>
-          ) : null}
-
-          {petType === "gato" ? (
-            <fieldset id="campo-color" className="mt-5">
-              <legend className="text-sm font-medium mb-3">Color</legend>
-              <div className="flex flex-wrap gap-2">
-                {CAT_COLORS.map((c) => (
-                  <button key={c.id} type="button" aria-pressed={color === c.id} onClick={() => setColor(c.id)} className={chip(color === c.id)} style={chipStyle(color === c.id)}>
-                    {c.label}
-                  </button>
-                ))}
-              </div>
-              {errorText("color")}
-            </fieldset>
-          ) : null}
-
-          {/* Nombre, con vista previa pequeña en móvil (la grande queda arriba). */}
-          <div id="campo-petName" className="mt-7">
-            <label htmlFor="nombre" className="block text-sm font-medium mb-2">
-              3. Su nombre
-            </label>
-            <div className="flex items-center gap-4">
-              <input
-                id="nombre"
-                type="text"
-                value={petName}
-                onChange={(e) => setPetName(e.target.value)}
-                maxLength={PET_NAME_MAX}
-                autoComplete="off"
-                placeholder="Ej.: Toby"
-                className="min-w-0 flex-1 rounded-md border bg-white px-3 py-3 text-lg"
-                style={{ borderColor: errors.petName ? C.red : C.line }}
-                onFocus={() => setPhotoIndex(null)}
-              />
-              <div className="w-14 flex-shrink-0 md:hidden" aria-hidden>
-                <RetratoCard style={previewStyle} petName={petName} illustration={illustrationFor(subject, previewStyle)} alt="" sizes="56px" />
-              </div>
-            </div>
-            <p className="mt-1 text-xs opacity-70">
-              {petName.trim().length}/{PET_NAME_MAX} caracteres · Así aparecerá en las tarjetas
-            </p>
-            {errorText("petName")}
-          </div>
 
           <p className="mt-6 text-sm opacity-80">
             Aroma: <strong>{PREORDER.scent}</strong>
@@ -463,14 +361,7 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
         <button
           type="button"
           tabIndex={mainBuyVisible ? -1 : 0}
-          onClick={() => {
-            if (!petType || !petName.trim() || !preorder) {
-              document.getElementById("reservar")?.scrollIntoView({ behavior: "smooth" });
-              setTimeout(handleReserve, 400);
-            } else {
-              handleReserve();
-            }
-          }}
+          onClick={handleReserve}
           className="w-full rounded-full py-3.5 font-medium text-white"
           style={{ background: C.red }}
         >
@@ -483,7 +374,7 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
 
 // ─── Secciones bajo el configurador ─────────────────────────
 
-const FAQ: { q: string; a: React.ReactNode }[] = [
+const FAQ: { q: string; a: string }[] = [
   {
     q: "¿Cuándo lo recibo?",
     a: `Es una preventa: enviamos la primera edición a partir del ${PREORDER.shipFrom}, por correo con seguimiento (PostNL) desde Países Bajos. El envío suele tardar ${PREORDER.transitTime}. Si hubiera cualquier retraso, te avisamos y puedes cancelar sin coste.`,
@@ -506,19 +397,19 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "¿Se puede devolver?",
-    a: "Al ser un producto personalizado con el nombre de tu mascota, no se aplica el derecho de desistimiento de 14 días después de la entrega. Pero si una tarjeta llega dañada o con un error, la rehacemos gratis.",
+    a: "Sí. Tienes 14 días desde que lo recibes para devolverlo sin dar explicaciones: escríbenos a info@velle.es y te decimos cómo. Y si una tarjeta llega dañada, te la reponemos gratis.",
   },
   {
     q: "¿Y si tengo alergias o sensibilidad a los perfumes?",
     a: "Escríbenos antes de reservar y te contamos la composición de la fragancia. Mantén las tarjetas fuera del alcance de niños y mascotas, que no toquen plásticos ni tapicerías, y en el coche cuélgala donde no te quite visibilidad.",
   },
   {
-    q: "¿Cómo es la personalización?",
-    a: `Cada tarjeta lleva una ilustración vintage de la raza de tu perro (o del color de tu gato) y su nombre, de hasta ${PET_NAME_MAX} caracteres. El pack trae 4 estilos: cartel años 50, sello postal, etiqueta de viaje y póster retro. Revisamos cada nombre a mano antes de imprimir.`,
+    q: "¿Llevan el nombre de mi mascota?",
+    a: "No. Son diseños vintage ya preparados, uno por raza (o color, en los gatos), con 4 estilos: cartel años 50, sello postal, etiqueta de viaje y póster retro.",
   },
   {
-    q: "Mi perro es de otra raza o mestizo",
-    a: "Elige «Otra raza o mestizo» y descríbelo. Después te escribimos por email para pedirte una foto y adaptar la ilustración a su color y su forma.",
+    q: "Mi raza no está",
+    a: "En esta primera edición empezamos con las razas más populares. Escríbenos qué raza tienes: las próximas ediciones las elegimos según lo que nos pidáis.",
   },
 ];
 
@@ -535,8 +426,8 @@ function Sections({ photos }: { photos: Photo[] }) {
         </h2>
         <ol className="mt-8 grid gap-6 sm:grid-cols-3">
           {[
-            ["Eliges", "Su raza (o su color, si es gato) y su nombre."],
-            ["Lo preparamos", "Componemos sus tarjetas y las imprimimos y cortamos a mano en nuestro taller de Países Bajos."],
+            ["Eliges", "El diseño de tu raza de perro o de tu gato, y el pack."],
+            ["Lo preparamos", "Imprimimos y cortamos tus tarjetas a mano en nuestro taller de Países Bajos."],
             ["Lo cuelgas", "Te llega por correo en un sobre. Cuélgalo en el coche, el armario o la entrada."],
           ].map(([t, d], i) => (
             <li key={t} className="rounded-xl bg-white/70 p-6 text-center">
@@ -591,7 +482,12 @@ function Sections({ photos }: { photos: Photo[] }) {
             return (
               <div key={s} className="rounded-xl bg-white p-6" style={{ border: `1px solid ${C.line}` }}>
                 <p className="text-xl" style={serif}>
-                  Retrato {pack.cards} {pack.badge ? <span className="ml-2 align-middle rounded-full px-2 py-0.5 text-[10px] uppercase tracking-wide text-white" style={{ background: C.red, fontFamily: "inherit" }}>{pack.badge}</span> : null}
+                  Retrato {pack.cards}{" "}
+                  {pack.badge ? (
+                    <span className="ml-2 align-middle rounded-full px-2 py-0.5 text-[10px] uppercase tracking-wide text-white" style={{ background: C.red, fontFamily: "inherit" }}>
+                      {pack.badge}
+                    </span>
+                  ) : null}
                 </p>
                 <ul className="mt-3 space-y-1.5 text-sm">
                   <li>
@@ -615,10 +511,10 @@ function Sections({ photos }: { photos: Photo[] }) {
             ¿Por qué en preventa?
           </h2>
           <p className="mt-4 leading-relaxed opacity-95">
-            Cada pack se hace a mano y bajo pedido, con el nombre de tu mascota. Esta es nuestra primera edición: en vez de
-            fabricar a ciegas, abrimos reservas. Si llegamos a {PREORDER.minOrders} pedidos antes del {PREORDER.deadline}, la
-            producimos y la enviamos a partir del {PREORDER.shipFrom}. Si no, te devolvemos el importe completo en{" "}
-            {PREORDER.refundDays} días hábiles. Y puedes cancelar gratis en cualquier momento antes del envío.
+            Cada pack se hace a mano y bajo pedido. Esta es nuestra primera edición: en vez de fabricar a ciegas, abrimos
+            reservas. Si llegamos a {PREORDER.minOrders} pedidos antes del {PREORDER.deadline}, la producimos y la enviamos a
+            partir del {PREORDER.shipFrom}. Si no, te devolvemos el importe completo en {PREORDER.refundDays} días hábiles. Y
+            puedes cancelar gratis en cualquier momento antes del envío.
           </p>
           <Link href={PREORDER.conditionsPath} className="mt-5 inline-block underline underline-offset-4">
             Leer las condiciones de la preventa
@@ -655,7 +551,9 @@ function Sections({ photos }: { photos: Photo[] }) {
           <ul className="mt-3 space-y-1.5">
             <li>✓ Envío gratis a España peninsular y Baleares.</li>
             <li>✓ Por correo con seguimiento (PostNL) desde Países Bajos, en un sobre.</li>
-            <li>✓ Envío a partir del {PREORDER.shipFrom}; suele tardar {PREORDER.transitTime}.</li>
+            <li>
+              ✓ Envío a partir del {PREORDER.shipFrom}; suele tardar {PREORDER.transitTime}.
+            </li>
             <li>✗ No enviamos a Canarias, Ceuta ni Melilla. Si un pedido llega con una de esas direcciones, lo cancelamos y te devolvemos el importe.</li>
           </ul>
         </div>

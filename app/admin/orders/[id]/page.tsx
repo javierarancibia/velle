@@ -4,7 +4,7 @@ import CustomerEmailButton from "@/components/CustomerEmailButton";
 import { CUSTOMER_EMAILS } from "@/lib/customerEmails";
 import { getOrderById } from "@/lib/db";
 import { formatPrice } from "@/lib/format";
-import { petSummary } from "@/lib/retrato";
+import { designById } from "@/lib/retrato";
 
 export const dynamic = "force-dynamic";
 
@@ -58,11 +58,9 @@ export default async function AdminOrderDetailPage({
           // Propiedades del artículo de la preventa Retrato.
           <ul className="text-sm space-y-1">
             <li>Pack: {order.personalization.sku}</li>
-            <li>Mascota: {petSummary(order.personalization)}</li>
             <li>
-              Nombre: <strong>{order.personalization.petName}</strong>
+              Diseño: <strong>{designById(order.personalization.design)?.label ?? order.personalization.design}</strong>
             </li>
-            {order.personalization.description ? <li>Descripción: {order.personalization.description}</li> : null}
             <li>Preventa aceptada: {order.personalization.preorderAccepted ? "Sí" : "No"}</li>
           </ul>
         ) : (

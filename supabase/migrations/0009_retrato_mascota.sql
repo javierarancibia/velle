@@ -1,17 +1,17 @@
--- "Retrato de tu mascota": preventa de ambientadores personalizados
+-- "Retrato de tu mascota": preventa de ambientadores vintage por raza
 -- (test de demanda, 6-16 de enero de 2027). Ejecútalo en el editor SQL de
 -- Supabase después de 0008.
 --
--- Precios finales con envío gratis. La personalización (mascota, raza o color,
--- nombre, casilla de preventa) se guarda en orders.personalization con
--- kind = 'retrato-mascota'.
+-- Precios finales con envío gratis. Diseños hechos de antemano por raza (sin
+-- nombre). El diseño elegido y la casilla de preventa se guardan en
+-- orders.personalization con kind = 'retrato-mascota'.
 
 -- SKU por variante, para el CSV de producción y el píxel de Meta.
 alter table product_variants add column if not exists sku text unique;
 
 insert into products (slug, name, description) values
   ('retrato-mascota', 'Retrato de tu mascota',
-   'Ambientadores aromáticos vintage con la ilustración de la raza de tu mascota y su nombre. Hechos a mano bajo pedido. Primera edición en preventa.')
+   'Ambientadores aromáticos vintage con la ilustración de tu raza de perro o gato. Hechos a mano bajo pedido. Primera edición en preventa.')
 on conflict (slug) do nothing;
 
 insert into product_variants (product_id, label, price_cents, currency, sku)
