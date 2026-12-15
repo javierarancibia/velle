@@ -37,9 +37,12 @@ export type RetratoSku = "RETRATO-8" | "RETRATO-4";
 
 // shippingCents: lo que paga el cliente por el envío, cobrado en el pago de
 // Stripe (15 dic, decisión del dueño: 4,95 € en el Pack 4, gratis en el Pack 8).
-export const PACKS: Record<RetratoSku, { cards: number; styles: string; shippingCents: number; badge?: string; isDefault?: boolean }> = {
-  "RETRATO-8": { cards: 8, styles: "4 personajes × 2", shippingCents: 0, badge: "Mejor valor" },
-  "RETRATO-4": { cards: 4, styles: "4 personajes", shippingCents: 495, isDefault: true },
+// perk: lo que da el pack más allá del precio (duración real: ~1 semana por
+// tarjeta, ver FAQ). El del Pack 8 empuja a elegirlo por algo más que el
+// precio por tarjeta.
+export const PACKS: Record<RetratoSku, { cards: number; styles: string; shippingCents: number; perk: string; badge?: string; isDefault?: boolean }> = {
+  "RETRATO-8": { cards: 8, styles: "4 personajes × 2", shippingCents: 0, perk: "Casi 2 meses de aroma, o coche y casa a la vez", badge: "Mejor valor" },
+  "RETRATO-4": { cards: 4, styles: "4 personajes", shippingCents: 495, perk: "Alrededor de 1 mes de aroma", isDefault: true },
 };
 
 // "Envío gratis" o "Envío 4,95 €" para un pack.

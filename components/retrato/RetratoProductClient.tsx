@@ -154,6 +154,17 @@ export default function RetratoProductClient({ product, variants, photos, angle,
     }
   }
 
+  // Diferencia real (con envío) entre el pack elegido y el Pack 8, si el
+  // elegido es el pequeño.
+  const big = packs.find((p) => p.sku === "RETRATO-8");
+  const upgrade =
+    big && selected.sku !== big.sku
+      ? {
+          sku: big.sku,
+          extraCents:
+            big.variant.price_cents + PACKS[big.sku].shippingCents - (selected.variant.price_cents + PACKS[selected.sku].shippingCents),
+        }
+      : null;
   const buttonLabel = submitting ? "Abriendo el pago…" : `Reservar mi pack · ${eurES(price)}`;
   const activePhoto = photoIndex === null ? null : photos[photoIndex];
   // Precio por tarjeta del pack más grande, para el beneficio "asequible".
@@ -326,6 +337,9 @@ export default function RetratoProductClient({ product, variants, photos, angle,
                       <span className="block text-xs opacity-70 mt-0.5">
                         {pack.cards} tarjetas · {pack.styles}
                       </span>
+                      <span className="block text-xs mt-1" style={{ color: pack.shippingCents === 0 ? C.teal : undefined, fontWeight: pack.shippingCents === 0 ? 600 : undefined, opacity: pack.shippingCents === 0 ? 1 : 0.7 }}>
+                        {pack.perk}
+                      </span>
                     </span>
                     <span className="text-right flex-shrink-0">
                       <span className="block font-medium">{eurES(variant.price_cents)}</span>
@@ -338,6 +352,18 @@ export default function RetratoProductClient({ product, variants, photos, angle,
                 );
               })}
             </div>
+            {/* Empujón al Pack 8 por lo que da, no solo por el precio por tarjeta. */}
+            {upgrade ? (
+              <div className="mt-3 rounded-lg px-4 py-3 text-sm leading-snug" style={{ background: "#fbf3e2", border: `1px dashed ${C.mustard}` }}>
+                <p>
+                  <strong>¿Te pasas al Pack 8?</strong> Por {eurES(upgrade.extraCents)} más tienes el doble de tarjetas: casi 2 meses de aroma, o una para
+                  el coche y otra para casa a la vez. Y el envío es gratis.
+                </p>
+                <button type="button" onClick={() => setSku(upgrade.sku)} className="mt-2 font-semibold underline underline-offset-2" style={{ color: C.teal }}>
+                  Cambiar al Pack 8
+                </button>
+              </div>
+            ) : null}
           </fieldset>
 
           {/* Diseño */}
