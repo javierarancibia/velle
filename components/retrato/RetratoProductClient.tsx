@@ -9,6 +9,7 @@ import {
   ANGLES,
   BRAND_NAME,
   CARD_STYLES,
+  HERO_BULLETS,
   DESIGNS,
   designById,
   eurES,
@@ -274,6 +275,16 @@ export default function RetratoProductClient({ product, variants, photos, angle,
             {ANGLES[angle].tagline}
           </p>
           <p className="mt-3 leading-relaxed opacity-85">{ANGLES[angle].intro}</p>
+          <ul className="mt-4 space-y-2">
+            {HERO_BULLETS.map((b) => (
+              <li key={b} className="flex gap-2.5 leading-snug">
+                <span aria-hidden className="mt-0.5 font-bold" style={{ color: C.teal }}>
+                  ✓
+                </span>
+                <span>{b.replace("{porTarjeta}", perCard)}</span>
+              </li>
+            ))}
+          </ul>
           <p className="mt-4 flex items-baseline gap-3">
             <span className="text-3xl" style={serif}>
               {eurES(price)}

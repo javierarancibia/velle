@@ -97,30 +97,27 @@ export type AngleId = "raza" | "regalo" | "olor" | "duracion" | "distinto";
 export const ANGLES: Record<AngleId, { tagline: string; intro: string }> = {
   raza: {
     tagline: "Tu raza, retratada como un personaje de época.",
-    intro:
-      "Ambientadores aromáticos con retratos de estilo antiguo de tu raza de perro o de tu gato, vestidos de personaje. Para el coche, el armario o el recibidor. Hechos a mano bajo pedido.",
+    intro: "Tarjetas aromáticas con el retrato de época de tu perro o de tu gato. Hechas a mano bajo pedido.",
   },
   regalo: {
     tagline: "El regalo para quien adora a su perro o a su gato.",
-    intro:
-      "Su raza, retratada como un personaje de época, en tarjetas aromáticas para el coche, el armario o el recibidor. Hechas a mano bajo pedido y en un sobre listo para regalar.",
+    intro: "Tarjetas aromáticas con el retrato de época de su perro o de su gato. Hechas a mano bajo pedido.",
   },
   olor: {
     tagline: "Que tu coche huela a algodón limpio, también los días de perro mojado.",
-    intro:
-      "Tarjetas aromáticas con el retrato de época de tu raza de perro o de tu gato. Perfuman el coche, el armario o el recibidor con un aroma suave a algodón limpio. Hechas a mano bajo pedido.",
+    intro: "Tarjetas aromáticas con aroma a algodón limpio y el retrato de época de tu perro o de tu gato. Hechas a mano bajo pedido.",
   },
   // Objeción "los ambientadores de papel no duran nada". Cada tarjeta dura
   // ~1 semana (ver FAQ): nunca decir que una tarjeta dura semanas. Lo que dura
   // es el pack, y el cambio semanal es parte del producto.
   duracion: {
     tagline: "Un pack, unas 8 semanas de aroma. Y cada semana, un personaje nuevo.",
-    intro: "Cada tarjeta perfuma alrededor de una semana y el Pack 8 trae ocho: cuando una se apaga, cuelgas la siguiente, con otro personaje de época de tu raza de perro o de tu gato. Para el coche, el armario o el recibidor. Hechas a mano bajo pedido.",
+    intro: "Tarjetas aromáticas con el retrato de época de tu perro o de tu gato: cuando una se apaga, cuelgas la siguiente. Hechas a mano bajo pedido.",
   },
   // Vaca morada: no parecernos a ningún ambientador.
   distinto: {
     tagline: "Se acabaron los ambientadores aburridos.",
-    intro: "Esto no es otro ambientador de papel: es el retrato de época de tu perro o de tu gato, vestido de personaje, y perfuma a algodón limpio. Para quien adora a su mascota y quiere verla también en el coche, el armario o el recibidor. Hechas a mano bajo pedido.",
+    intro: "Tarjetas aromáticas con el retrato de época de tu perro o de tu gato, vestido de personaje. Hechas a mano bajo pedido.",
   },
 };
 
@@ -141,6 +138,17 @@ export function eurES(cents: number): string {
 // Mockups generados con IA (scripts/retrato/fal-generate.mjs), siempre con el
 // aviso "Imagen ilustrativa". La página solo muestra los archivos que ya
 // existen en public/retrato/fotos/.
+// Los cinco ángulos en una lista arriba de la página, para que cualquier
+// anuncio lleve a todos (el test usa pocos anuncios). Mismas reglas de copy.
+// {porTarjeta} = precio por tarjeta del Pack 8.
+export const HERO_BULLETS = [
+  "Tu raza, retratada como un personaje de época: nada que ver con un ambientador aburrido",
+  "Huele a algodón limpio en el coche, el armario o el recibidor, también si tienes perro",
+  "Unas 8 semanas de aroma con el Pack 8: cada semana, un personaje nuevo",
+  "El regalo para quien adora a su perro o a su gato, en un sobre listo para regalar",
+  "{porTarjeta} la tarjeta, con envío gratis",
+] as const;
+
 // benefit: el beneficio que se lee sobre cada foto de la galería (estilo
 // texto sobre vídeo, como los anuncios de Drift). Regla de copy: perfuma,
 // nunca "elimina" ni "quita" olores. {porTarjeta} se sustituye por el precio
