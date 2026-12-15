@@ -86,6 +86,52 @@ export function illustrationFor(design: string, style: CardStyleId): string | nu
   return ILLUSTRATIONS[design]?.[style] ?? null;
 }
 
+// ─── Ángulos de los anuncios ───────────────────────────────
+// Cada anuncio enlaza con ?angulo=… para que el titular repita su mensaje
+// (sin parámetro: "raza"). Salen de la investigación del 15 dic 2026
+// (docs/marketing/diversificacion-las-tarjetas-de-don-chucho-2026-12-15.html).
+// Regla de copy: el producto perfuma, nunca "elimina" ni "quita" olores.
+
+export type AngleId = "raza" | "regalo" | "olor" | "duracion" | "distinto";
+
+export const ANGLES: Record<AngleId, { tagline: string; intro: string }> = {
+  raza: {
+    tagline: "Tu raza, retratada como un personaje de época.",
+    intro:
+      "Ambientadores aromáticos con retratos de estilo antiguo de tu raza de perro o de tu gato, vestidos de personaje. Para el coche, el armario o el recibidor. Hechos a mano bajo pedido.",
+  },
+  regalo: {
+    tagline: "El regalo para quien adora a su perro o a su gato.",
+    intro:
+      "Su raza, retratada como un personaje de época, en tarjetas aromáticas para el coche, el armario o el recibidor. Hechas a mano bajo pedido y en un sobre listo para regalar.",
+  },
+  olor: {
+    tagline: "Que tu coche huela a algodón limpio, también los días de perro mojado.",
+    intro:
+      "Tarjetas aromáticas con el retrato de época de tu raza de perro o de tu gato. Perfuman el coche, el armario o el recibidor con un aroma suave a algodón limpio. Hechas a mano bajo pedido.",
+  },
+  // Objeción "los ambientadores de papel no duran nada". Cada tarjeta dura
+  // ~1 semana (ver FAQ): nunca decir que una tarjeta dura semanas. Lo que dura
+  // es el pack, y el cambio semanal es parte del producto.
+  duracion: {
+    tagline: "Un pack, unas 8 semanas de aroma. Y cada semana, un personaje nuevo.",
+    intro: "Cada tarjeta perfuma alrededor de una semana y el Pack 8 trae ocho: cuando una se apaga, cuelgas la siguiente, con otro personaje de época de tu raza de perro o de tu gato. Para el coche, el armario o el recibidor. Hechas a mano bajo pedido.",
+  },
+  // Vaca morada: no parecernos a ningún ambientador.
+  distinto: {
+    tagline: "Se acabaron los ambientadores aburridos.",
+    intro: "Esto no es otro ambientador de papel: es el retrato de época de tu perro o de tu gato, vestido de personaje, y perfuma a algodón limpio. Para quien adora a su mascota y quiere verla también en el coche, el armario o el recibidor. Hechas a mano bajo pedido.",
+  },
+};
+
+export function isAngleId(v: unknown): v is AngleId {
+  return v === "raza" || v === "regalo" || v === "olor" || v === "duracion" || v === "distinto";
+}
+
+export function isDesignId(v: unknown): v is DesignId {
+  return typeof v === "string" && (DESIGN_IDS as readonly string[]).includes(v);
+}
+
 // Precio en formato español: "39,95 €".
 export function eurES(cents: number): string {
   return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(cents / 100);
@@ -95,12 +141,17 @@ export function eurES(cents: number): string {
 // Mockups generados con IA (scripts/retrato/fal-generate.mjs), siempre con el
 // aviso "Imagen ilustrativa". La página solo muestra los archivos que ya
 // existen en public/retrato/fotos/.
+// benefit: el beneficio que se lee sobre cada foto de la galería (estilo
+// texto sobre vídeo, como los anuncios de Drift). Regla de copy: perfuma,
+// nunca "elimina" ni "quita" olores. {porTarjeta} se sustituye por el precio
+// por tarjeta del Pack 8, leído de la base de datos.
+export const PREVIEW_BENEFIT = "4 personajes de tu raza: uno nuevo cada semana";
 export const PHOTOS = [
-  { file: "pack.webp", alt: "Las cuatro tarjetas del Labrador (El Alpino, Tarde de invierno, El Capitán y Boina y café) junto al sobre", where: null },
-  { file: "coche.webp", alt: "Tarjeta del Teckel «Boina y café» colgada del retrovisor de un coche", where: "coche" },
-  { file: "armario.webp", alt: "Tarjeta del gato atigrado «Tarde de invierno» colgada en la barra de un armario entre la ropa", where: "armario" },
-  { file: "recibidor.webp", alt: "Tarjeta del Labrador «El Alpino» colgada de un perchero en el recibidor", where: "recibidor" },
-  { file: "regalo.webp", alt: "Tarjetas de varios diseños asomando de un sobre de papel kraft atado con cordel, listas para regalar", where: null },
+  { file: "pack.webp", alt: "Las cuatro tarjetas del Labrador (El Alpino, Tarde de invierno, El Capitán y Boina y café) junto al sobre", where: null, benefit: "8 tarjetas, unas 8 semanas de aroma, a {porTarjeta} cada una" },
+  { file: "coche.webp", alt: "Tarjeta del Teckel «Boina y café» colgada del retrovisor de un coche", where: "coche", benefit: "Tu coche huele a algodón limpio, también los días de perro mojado" },
+  { file: "armario.webp", alt: "Tarjeta del gato atigrado «Tarde de invierno» colgada en la barra de un armario entre la ropa", where: "armario", benefit: "Tu ropa huele a algodón limpio, aunque tu perro duerma en el sofá" },
+  { file: "recibidor.webp", alt: "Tarjeta del Labrador «El Alpino» colgada de un perchero en el recibidor", where: "recibidor", benefit: "Se acabaron los ambientadores aburridos: este lleva a tu perro" },
+  { file: "regalo.webp", alt: "Tarjetas de varios diseños asomando de un sobre de papel kraft atado con cordel, listas para regalar", where: null, benefit: "El regalo para quien adora a su perro o a su gato, listo en su sobre" },
 ] as const;
 
 // Qué incluye cada pack (sección "Qué incluye"). Confirmar el cordón.

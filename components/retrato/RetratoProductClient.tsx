@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import RetratoCard from "@/components/retrato/RetratoCard";
 import { trackMetaPixelEvent } from "@/lib/metaPixel";
 import {
+  ANGLES,
   BRAND_NAME,
   CARD_STYLES,
   DESIGNS,
@@ -15,6 +16,8 @@ import {
   INCLUDES_COMMON,
   PACKS,
   PREORDER,
+  PREVIEW_BENEFIT,
+  type AngleId,
   type CardStyleId,
   type DesignId,
   type RetratoSku,
@@ -25,12 +28,15 @@ interface Photo {
   src: string;
   alt: string;
   where: string | null;
+  benefit: string;
 }
 
 interface Props {
   product: ProductRow;
   variants: ProductVariantRow[]; // las dos variantes con sku RETRATO-8 / RETRATO-4
   photos: Photo[]; // solo las fotos que ya existen en /public
+  angle: AngleId; // titular según el anuncio (?angulo=)
+  initialDesign: DesignId | null; // diseño ya elegido (?raza=)
 }
 
 type Field = "design" | "preorder";
@@ -49,13 +55,13 @@ function validate(s: { design: DesignId | null; preorder: boolean }): Errors {
 
 const FIELD_ORDER: Field[] = ["design", "preorder"];
 
-export default function RetratoProductClient({ product, variants, photos }: Props) {
+export default function RetratoProductClient({ product, variants, photos, angle, initialDesign }: Props) {
   const packs = (["RETRATO-8", "RETRATO-4"] as RetratoSku[])
     .map((sku) => ({ sku, variant: variants.find((v) => v.sku === sku) }))
     .filter((p): p is { sku: RetratoSku; variant: ProductVariantRow } => Boolean(p.variant));
 
   const [sku, setSku] = useState<RetratoSku>(packs.find((p) => PACKS[p.sku].isDefault)?.sku ?? packs[0].sku);
-  const [design, setDesign] = useState<DesignId | null>(null);
+  const [design, setDesign] = useState<DesignId | null>(initialDesign);
   const [preorder, setPreorder] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -147,6 +153,10 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
 
   const buttonLabel = submitting ? "Abriendo el pago…" : `Reservar mi pack · ${eurES(price)}`;
   const activePhoto = photoIndex === null ? null : photos[photoIndex];
+  // Precio por tarjeta del pack más grande, para el beneficio "asequible".
+  const bestPack = packs.reduce((a, b) => (PACKS[b.sku].cards > PACKS[a.sku].cards ? b : a));
+  const perCard = eurES(Math.round(bestPack.variant.price_cents / PACKS[bestPack.sku].cards));
+  const benefit = (activePhoto ? activePhoto.benefit : PREVIEW_BENEFIT).replace("{porTarjeta}", perCard);
   const errorText = (f: Field) =>
     errors[f] ? (
       <p role="alert" className="mt-2 text-sm" style={{ color: C.red }}>
@@ -189,7 +199,7 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
             {activePhoto ? (
               <Image src={activePhoto.src} alt={activePhoto.alt} fill priority sizes="(max-width: 768px) 100vw, 560px" className="object-cover" />
             ) : (
-              <div className="absolute inset-0 flex items-center justify-center p-8">
+              <div className="absolute inset-0 flex items-center justify-center px-8 pb-6 pt-20">
                 <div className="w-[56%] max-w-[300px] -rotate-2">
                   <RetratoCard
                     style={previewStyle}
@@ -202,6 +212,14 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
                 </div>
               </div>
             )}
+            {/* Beneficio de la imagen: caja blanca arriba, como el texto sobre los vídeos. */}
+            <p
+              key={benefit}
+              className="absolute top-3 left-1/2 -translate-x-1/2 w-[86%] text-center text-[15px] sm:text-lg leading-snug px-3 py-1.5 rounded-md shadow-sm"
+              style={{ background: "rgba(255,255,255,0.93)", color: C.ink, fontWeight: 600 }}
+            >
+              {benefit}
+            </p>
             <span className="absolute bottom-2 right-3 text-[11px] opacity-60">Imagen ilustrativa</span>
           </div>
 
@@ -252,10 +270,10 @@ export default function RetratoProductClient({ product, variants, photos }: Prop
           <h1 className="mt-2 text-4xl sm:text-5xl leading-[1.05]" style={{ ...serif, fontWeight: 600 }}>
             {BRAND_NAME}
           </h1>
-          <p className="mt-3 leading-relaxed opacity-85">
-            Ambientadores aromáticos con retratos de estilo antiguo de tu raza de perro o de tu gato, vestidos de
-            personaje. Para el coche, el armario o el recibidor. Hechos a mano bajo pedido.
+          <p className="mt-3 text-xl sm:text-2xl leading-snug" style={{ ...serif, color: C.teal }}>
+            {ANGLES[angle].tagline}
           </p>
+          <p className="mt-3 leading-relaxed opacity-85">{ANGLES[angle].intro}</p>
           <p className="mt-4 flex items-baseline gap-3">
             <span className="text-3xl" style={serif}>
               {eurES(price)}
@@ -405,6 +423,10 @@ const FAQ: { q: string; a: string }[] = [
     a: "Escríbenos antes de reservar y te contamos la composición de la fragancia. Mantén las tarjetas fuera del alcance de niños y mascotas, que no toquen plásticos ni tapicerías, y en el coche cuélgala donde no te quite visibilidad.",
   },
   {
+    q: "¿Puedo colgarlas si tengo perro o gato en casa?",
+    a: "Cuélgalas fuera de su alcance, donde no puedan morderlas ni lamerlas, como cualquier ambientador. Si tu mascota es sensible a los olores, escríbenos a info@velle.es y te contamos la composición de la fragancia.",
+  },
+  {
     q: "¿Llevan el nombre de mi mascota?",
     a: "No. Son diseños ya preparados, uno por raza (o color, en los gatos), con 4 personajes de estilo antiguo: El Alpino, Tarde de invierno, El Capitán y Boina y café.",
   },
@@ -416,6 +438,7 @@ const FAQ: { q: string; a: string }[] = [
 
 function Sections({ photos }: { photos: Photo[] }) {
   const photoFor = (where: string) => photos.find((p) => p.where === where);
+  const giftPhoto = photos.find((p) => p.src.endsWith("/regalo.webp"));
   const h2 = "text-3xl sm:text-4xl leading-tight";
 
   return (
@@ -450,7 +473,7 @@ function Sections({ photos }: { photos: Photo[] }) {
           </h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {[
-              ["coche", "En el coche", "Del retrovisor o del reposacabezas, donde no te quite visibilidad."],
+              ["coche", "En el coche", "Del retrovisor o del reposacabezas, donde no te quite visibilidad. Algodón limpio también después de llevar al perro al campo."],
               ["armario", "En el armario", "En la barra, entre la ropa, para que huela a limpio."],
               ["recibidor", "En el recibidor", "En el perchero de la entrada: lo primero que ves al llegar."],
             ].map(([key, t, d]) => {
@@ -469,6 +492,32 @@ function Sections({ photos }: { photos: Photo[] }) {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Para regalar */}
+      <section className="mx-auto max-w-5xl px-4 sm:px-6 py-12 grid gap-8 sm:grid-cols-2 items-center">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-xl" style={{ background: "#efe3cc" }}>
+          {giftPhoto ? (
+            <>
+              <Image src={giftPhoto.src} alt={giftPhoto.alt} fill sizes="(max-width: 640px) 100vw, 480px" className="object-cover" />
+              <span className="absolute bottom-1.5 right-2 text-[10px] text-white/90 drop-shadow">Imagen ilustrativa</span>
+            </>
+          ) : null}
+        </div>
+        <div>
+          <h2 className={h2} style={serif}>
+            Un regalo que no se parece a los demás
+          </h2>
+          <p className="mt-4 leading-relaxed opacity-85">
+            Regalar un ambientador «por el olor del perro» puede sentar mal. Regalar su raza retratada como un personaje
+            de época, no: el aroma a algodón limpio viene de regalo.
+          </p>
+          <ul className="mt-4 space-y-1.5 text-sm">
+            <li>✓ Llega en un sobre, listo para regalar</li>
+            <li>✓ 4 personajes de su raza: uno nuevo cada semana</li>
+            <li>✓ Envío gratis y cancelación gratuita antes del envío</li>
+          </ul>
         </div>
       </section>
 
