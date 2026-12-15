@@ -15,9 +15,11 @@ import {
   eurES,
   illustrationFor,
   INCLUDES_COMMON,
+  PACK_ORDER,
   PACKS,
   PREORDER,
   PREVIEW_BENEFIT,
+  shippingText,
   type AngleId,
   type CardStyleId,
   type DesignId,
@@ -57,7 +59,7 @@ function validate(s: { design: DesignId | null; preorder: boolean }): Errors {
 const FIELD_ORDER: Field[] = ["design", "preorder"];
 
 export default function RetratoProductClient({ product, variants, photos, angle, initialDesign }: Props) {
-  const packs = (["RETRATO-8", "RETRATO-4"] as RetratoSku[])
+  const packs = PACK_ORDER
     .map((sku) => ({ sku, variant: variants.find((v) => v.sku === sku) }))
     .filter((p): p is { sku: RetratoSku; variant: ProductVariantRow } => Boolean(p.variant));
 
@@ -289,7 +291,9 @@ export default function RetratoProductClient({ product, variants, photos, angle,
             <span className="text-3xl" style={serif}>
               {eurES(price)}
             </span>
-            <span className="text-sm opacity-70">Precio final · Envío gratis</span>
+            <span className="text-sm opacity-70">
+              Precio final · {PACKS[sku].shippingCents === 0 ? "Envío gratis" : `+ ${eurES(PACKS[sku].shippingCents)} de envío`}
+            </span>
           </p>
 
           {/* Pack */}
@@ -326,6 +330,9 @@ export default function RetratoProductClient({ product, variants, photos, angle,
                     <span className="text-right flex-shrink-0">
                       <span className="block font-medium">{eurES(variant.price_cents)}</span>
                       <span className="block text-xs opacity-70">{eurES(Math.round(variant.price_cents / pack.cards))} por tarjeta</span>
+                      <span className="block text-xs mt-0.5" style={{ color: pack.shippingCents === 0 ? C.teal : undefined, opacity: pack.shippingCents === 0 ? 1 : 0.7, fontWeight: pack.shippingCents === 0 ? 600 : undefined }}>
+                        {shippingText(s)}
+                      </span>
                     </span>
                   </button>
                 );
@@ -527,7 +534,7 @@ function Sections({ photos }: { photos: Photo[] }) {
           <ul className="mt-4 space-y-1.5 text-sm">
             <li>✓ Llega en un sobre, listo para regalar</li>
             <li>✓ 4 personajes de su raza: uno nuevo cada semana</li>
-            <li>✓ Envío gratis y cancelación gratuita antes del envío</li>
+            <li>✓ Envío gratis con el Pack 8 y cancelación gratuita antes del envío</li>
           </ul>
         </div>
       </section>
@@ -538,7 +545,7 @@ function Sections({ photos }: { photos: Photo[] }) {
           Qué incluye
         </h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {(["RETRATO-8", "RETRATO-4"] as RetratoSku[]).map((s) => {
+          {PACK_ORDER.map((s) => {
             const pack = PACKS[s];
             return (
               <div key={s} className="rounded-xl bg-white p-6" style={{ border: `1px solid ${C.line}` }}>
@@ -558,6 +565,7 @@ function Sections({ photos }: { photos: Photo[] }) {
                     <li key={x}>✓ {x}</li>
                   ))}
                   <li>✓ Unas {pack.cards} semanas de aroma, usando una tarjeta cada vez</li>
+                  <li>✓ {shippingText(s)}</li>
                 </ul>
               </div>
             );
@@ -610,7 +618,9 @@ function Sections({ photos }: { photos: Photo[] }) {
             Información de envío
           </p>
           <ul className="mt-3 space-y-1.5">
-            <li>✓ Envío gratis a España peninsular y Baleares.</li>
+            <li>
+              ✓ Envío a España peninsular y Baleares: {eurES(PACKS["RETRATO-4"].shippingCents)} con el Pack 4, gratis con el Pack 8.
+            </li>
             <li>✓ Por correo con seguimiento (PostNL) desde Países Bajos, en un sobre.</li>
             <li>
               ✓ Envío a partir del {PREORDER.shipFrom}; suele tardar {PREORDER.transitTime}.

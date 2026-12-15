@@ -35,10 +35,23 @@ export const PREORDER = {
 
 export type RetratoSku = "RETRATO-8" | "RETRATO-4";
 
-export const PACKS: Record<RetratoSku, { cards: number; styles: string; badge?: string; isDefault?: boolean }> = {
-  "RETRATO-8": { cards: 8, styles: "4 personajes × 2", badge: "Mejor valor", isDefault: true },
-  "RETRATO-4": { cards: 4, styles: "4 personajes" },
+// shippingCents: lo que paga el cliente por el envío, cobrado en el pago de
+// Stripe (15 dic, decisión del dueño: 4,95 € en el Pack 4, gratis en el Pack 8).
+export const PACKS: Record<RetratoSku, { cards: number; styles: string; shippingCents: number; badge?: string; isDefault?: boolean }> = {
+  "RETRATO-8": { cards: 8, styles: "4 personajes × 2", shippingCents: 0, badge: "Mejor valor" },
+  "RETRATO-4": { cards: 4, styles: "4 personajes", shippingCents: 495, isDefault: true },
 };
+
+// "Envío gratis" o "Envío 4,95 €" para un pack.
+export function shippingText(sku: RetratoSku): string {
+  const c = PACKS[sku].shippingCents;
+  return c === 0 ? "Envío gratis" : `Envío ${eurES(c)}`;
+}
+
+// Orden en la página. Test de enero (15 dic, decisión del dueño): el Pack 4 va
+// primero y elegido por defecto. Menos margen en el primer pedido, a cambio de
+// un precio de entrada más bajo; la apuesta es la recompra.
+export const PACK_ORDER: readonly RetratoSku[] = ["RETRATO-4", "RETRATO-8"];
 
 // ─── Diseños ───────────────────────────────────────────────
 // Uno por raza o color. Para añadir uno: una línea aquí, su descripción en
@@ -146,7 +159,7 @@ export const HERO_BULLETS = [
   "Huele a algodón limpio en el coche, el armario o el recibidor, también si tienes perro",
   "Unas 8 semanas de aroma con el Pack 8: cada semana, un personaje nuevo",
   "El regalo para quien adora a su perro o a su gato, en un sobre listo para regalar",
-  "{porTarjeta} la tarjeta, con envío gratis",
+  "Desde {porTarjeta} la tarjeta, con envío gratis en el Pack 8",
 ] as const;
 
 // benefit: el beneficio que se lee sobre cada foto de la galería (estilo

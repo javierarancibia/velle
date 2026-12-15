@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { attachStripeSession, createPendingOrder, getProductBySlug, getVariantById } from "@/lib/db";
 import { SHIP_COUNTRIES, SHIP_COUNTRIES_CUADRO_JESUS, stripe } from "@/lib/stripe";
 import { checkoutRequestSchema } from "@/lib/validation";
-import { designById, PREORDER } from "@/lib/retrato";
+import { designById, PACKS, PREORDER } from "@/lib/retrato";
 
 export async function POST(req: Request) {
   const body = await req.json();
@@ -71,6 +71,20 @@ export async function POST(req: Request) {
     },
     // The Spanish pages keep Stripe's own page in the same language.
     locale: spanish ? "es" : undefined,
+    // Tarjetas aromáticas: el envío depende del pack (lib/retrato.ts) y se
+    // cobra aquí, como línea aparte en la página de pago.
+    shipping_options: retrato
+      ? [
+          {
+            shipping_rate_data: {
+              type: "fixed_amount",
+              fixed_amount: { amount: PACKS[retrato.sku].shippingCents, currency: "eur" },
+              display_name:
+                PACKS[retrato.sku].shippingCents === 0 ? "Envío gratis con seguimiento (PostNL)" : "Envío con seguimiento (PostNL)",
+            },
+          },
+        ]
+      : undefined,
     // Tarjetas aromáticas: recordatorio de la preventa junto al botón de pagar.
     custom_text: retrato
       ? {
