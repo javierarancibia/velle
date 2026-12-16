@@ -48,14 +48,16 @@ export type PersonalizationCuadroJesus = {
   kind: "cuadro-jesus";
 };
 
-// Preventa de tarjetas aromáticas (lib/retrato.ts). Son las "propiedades del
-// artículo": se ven en el panel, en el email y en la línea de Stripe.
-// Diseños hechos de antemano (sin nombre): solo pack + diseño + casilla.
+// Tarjetas aromáticas (lib/retrato.ts). Son las "propiedades del artículo":
+// se ven en el panel y en el email al operador. Diseños hechos de antemano
+// (sin nombre): solo pack + diseño.
 export type PersonalizationRetratoMascota = {
   kind: "tarjetas-aromaticas";
   sku: "RETRATO-8" | "RETRATO-4";
   design: string; // id de DESIGNS, p. ej. "teckel" o "gato-negro"
-  preorderAccepted: true; // casilla "Entiendo que es una preventa..."
+  // Solo en los pedidos de la preventa (hasta el 16 dic 2026), que tenían la
+  // casilla "Entiendo que es una preventa...".
+  preorderAccepted?: true;
 };
 
 export type Personalization =

@@ -1,7 +1,12 @@
-// Preventa de tarjetas aromáticas: configuración única del producto.
-// Todo lo que haya que cambiar (diseños, packs, fechas, textos de la preventa)
-// se cambia aquí; la landing, la validación del servidor y el pago leen de
-// este archivo.
+// Tarjetas aromáticas: configuración única del producto.
+// Todo lo que haya que cambiar (diseños, packs, fechas, textos) se cambia
+// aquí; la landing, la validación del servidor y el pedido leen de este
+// archivo.
+//
+// Test de enero 2027 (decisión del dueño, 16 dic 2026): ya no es preventa.
+// Solo pago al recibir (contrareembolso): los pedidos son la métrica para
+// decidir una importación pequeña. Sin pago con tarjeta, sin mínimo de
+// pedidos ni reembolsos, y sin "hecho a mano en Países Bajos".
 //
 // Los diseños están hechos de antemano, uno por raza de perro o color de gato.
 // No llevan el nombre de la mascota: el producto no es personalizado.
@@ -14,19 +19,15 @@ import illustrations from "./retratoIllustrations.json";
 export const RETRATO_SLUG = "tarjetas-aromaticas";
 export const BRAND_NAME = "Las Tarjetas de Don Chucho";
 
-// ─── Preventa ──────────────────────────────────────────────
+// ─── Primera edición ───────────────────────────────────────
 
-export const PREORDER = {
+export const EDITION = {
+  // Fecha real de envío, a la vista en la página, el formulario y el email al
+  // operador: el producto aún no existe, así que nadie debe esperar 24–72 h.
   shipFrom: "9 de febrero de 2027",
   shipFromShort: "9 de febrero",
-  minOrders: 20,
-  deadline: "17 de enero de 2027",
-  refundDays: 5,
-  conditionsPath: "/condiciones-preventa",
   // Aroma único del test: se muestra como información, no como opción.
   scent: "Algodón limpio",
-  // Estimación de PostNL desde Países Bajos a España (pendiente de confirmar).
-  transitTime: "3–7 días hábiles",
 } as const;
 
 // ─── Packs ─────────────────────────────────────────────────
@@ -35,8 +36,9 @@ export const PREORDER = {
 
 export type RetratoSku = "RETRATO-8" | "RETRATO-4";
 
-// shippingCents: lo que paga el cliente por el envío, cobrado en el pago de
-// Stripe (15 dic, decisión del dueño: 4,95 € en el Pack 4, gratis en el Pack 8).
+// shippingCents: lo que paga el cliente por el envío, sumado al importe a
+// pagar al recibir (15 dic, decisión del dueño: 4,95 € en el Pack 4, gratis
+// en el Pack 8).
 // perk: lo que da el pack más allá del precio (duración real: ~1 semana por
 // tarjeta, ver FAQ). El del Pack 8 empuja a elegirlo por algo más que el
 // precio por tarjeta.
@@ -113,27 +115,27 @@ export type AngleId = "raza" | "regalo" | "olor" | "duracion" | "distinto";
 export const ANGLES: Record<AngleId, { tagline: string; intro: string }> = {
   raza: {
     tagline: "Tu raza, retratada como un personaje de época.",
-    intro: "Tarjetas aromáticas con el retrato de época de tu perro o de tu gato. Hechas a mano bajo pedido.",
+    intro: "Tarjetas aromáticas con el retrato de época de tu perro o de tu gato.",
   },
   regalo: {
     tagline: "El regalo para quien adora a su perro o a su gato.",
-    intro: "Tarjetas aromáticas con el retrato de época de su perro o de su gato. Hechas a mano bajo pedido.",
+    intro: "Tarjetas aromáticas con el retrato de época de su perro o de su gato.",
   },
   olor: {
     tagline: "Que tu coche huela a algodón limpio, también los días de perro mojado.",
-    intro: "Tarjetas aromáticas con aroma a algodón limpio y el retrato de época de tu perro o de tu gato. Hechas a mano bajo pedido.",
+    intro: "Tarjetas aromáticas con aroma a algodón limpio y el retrato de época de tu perro o de tu gato.",
   },
   // Objeción "los ambientadores de papel no duran nada". Cada tarjeta dura
   // ~1 semana (ver FAQ): nunca decir que una tarjeta dura semanas. Lo que dura
   // es el pack, y el cambio semanal es parte del producto.
   duracion: {
     tagline: "Un pack, unas 8 semanas de aroma. Y cada semana, un personaje nuevo.",
-    intro: "Tarjetas aromáticas con el retrato de época de tu perro o de tu gato: cuando una se apaga, cuelgas la siguiente. Hechas a mano bajo pedido.",
+    intro: "Tarjetas aromáticas con el retrato de época de tu perro o de tu gato: cuando una se apaga, cuelgas la siguiente.",
   },
   // Vaca morada: no parecernos a ningún ambientador.
   distinto: {
     tagline: "Se acabaron los ambientadores aburridos.",
-    intro: "Tarjetas aromáticas con el retrato de época de tu perro o de tu gato, vestido de personaje. Hechas a mano bajo pedido.",
+    intro: "Tarjetas aromáticas con el retrato de época de tu perro o de tu gato, vestido de personaje.",
   },
 };
 
@@ -181,7 +183,7 @@ export const PHOTOS = [
 // Qué incluye cada pack (sección "Qué incluye"). Confirmar el cordón.
 export const INCLUDES_COMMON = [
   "Retratos de estilo antiguo de la raza o el gato que elijas",
-  `Aroma ${PREORDER.scent}`,
+  `Aroma ${EDITION.scent}`,
   "Cordón para colgar cada tarjeta",
   "Todo en un sobre, listo para regalar",
 ];

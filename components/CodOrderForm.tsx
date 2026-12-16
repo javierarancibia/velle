@@ -12,12 +12,23 @@ interface Props {
   // buyer so far chose 1 cuadro and went straight here). Omit to hide it.
   upgrade?: ProductVariantRow;
   onClose: () => void;
-  // Card payment for whichever pack is chosen in the form.
-  onPayByCard: (variant: ProductVariantRow) => void;
+  // Card payment for whichever pack is chosen in the form. Omit to hide the
+  // link (tarjetas aromáticas: pay on delivery only).
+  onPayByCard?: (variant: ProductVariantRow) => void;
+  // Shipping added to what the courier collects (default 0: "Envío gratis").
+  shippingCents?: number;
+  // Product-specific fields sent with the order, e.g. { productSlug, design }.
+  extra?: Record<string, unknown>;
+  // Line under the pack in the header, e.g. "Diseño: Teckel".
+  detail?: string;
+  // Extra sentence in the "No pagas nada ahora" box, e.g. the shipping date.
+  note?: string;
+  // No shipping to Canarias (tarjetas aromáticas).
+  noCanarias?: boolean;
 }
 
-// Pack size from the variant label ("1 cuadro", "3 cuadros").
-const qtyOf = (v: ProductVariantRow) => parseInt(v.label, 10) || 1;
+// Pack size from the variant label ("1 cuadro", "3 cuadros", "Pack 4").
+const qtyOf = (v: ProductVariantRow) => parseInt(v.label.replace(/^\D+/, ""), 10) || 1;
 
 const FIELDS = [
   { name: "name", label: "Nombre y apellidos", autoComplete: "name", required: true },
@@ -57,10 +68,21 @@ function sendFormEvent(body: Record<string, unknown>) {
 
 // The server refuses 51xxx/52xxx too (lib/validation.ts); this gives the reason.
 const NO_SHIPPING_MSG = "Lo sentimos, de momento no enviamos a Ceuta ni Melilla.";
+const NO_SHIPPING_MSG_CANARIAS = "Lo sentimos, de momento no enviamos a Canarias, Ceuta ni Melilla.";
 
 // Cash-on-delivery order form (bottom sheet on phones, dialog on desktop).
 // Spain only. Card payment stays available through the link at the bottom.
-export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayByCard }: Props) {
+export default function CodOrderForm({
+  variant: opened,
+  upgrade,
+  onClose,
+  onPayByCard,
+  shippingCents = 0,
+  extra,
+  detail,
+  note,
+  noCanarias = false,
+}: Props) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
@@ -70,7 +92,8 @@ export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayB
   const canUpgrade = !!upgrade && qtyOf(upgrade) > qtyOf(opened);
   const variant = upgraded && upgrade ? upgrade : opened;
   const fmt = (cents: number) => formatPrice(cents, variant.currency, "es-ES");
-  const price = fmt(variant.price_cents);
+  // What the courier collects: pack price plus shipping.
+  const price = fmt(variant.price_cents + shippingCents);
 
   // Form counter state. Refs, so the page-hidden listener reads current values.
   const formRef = useRef<HTMLFormElement>(null);
@@ -139,9 +162,10 @@ export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayB
     setSubmitting(true);
     setErrors([]);
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    if (/^5[12]/.test((data.postalCode ?? "").trim())) {
+    const postalCode = (data.postalCode ?? "").trim();
+    if (/^5[12]/.test(postalCode) || (noCanarias && /^(35|38)/.test(postalCode))) {
       track("invalid", ["postalCode"]);
-      setErrors([NO_SHIPPING_MSG]);
+      setErrors([noCanarias ? NO_SHIPPING_MSG_CANARIAS : NO_SHIPPING_MSG]);
       setSubmitting(false);
       return;
     }
@@ -149,7 +173,7 @@ export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayB
       const res = await fetch("/api/cod", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...data, variantId: variant.id, upgraded }),
+        body: JSON.stringify({ ...data, ...extra, variantId: variant.id, upgraded }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -187,8 +211,10 @@ export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayB
               Paga al recibir
             </h2>
             <p className="mt-1 text-sm text-muted">
-              {variant.label} · <span className="font-medium text-foreground">{price}</span> · Envío gratis
+              {variant.label} · <span className="font-medium text-foreground">{price}</span> ·{" "}
+              {shippingCents ? `envío de ${fmt(shippingCents)} incluido` : "Envío gratis"}
             </p>
+            {detail ? <p className="mt-0.5 text-sm text-muted">{detail}</p> : null}
           </div>
           <button type="button" onClick={close} aria-label="Cerrar" className="-mr-1 p-1 text-2xl leading-none text-muted">
             ×
@@ -197,7 +223,7 @@ export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayB
 
         <p className="mt-4 rounded-lg bg-[#f3ece1] px-4 py-3 text-sm leading-relaxed">
           No pagas nada ahora. Te escribimos por WhatsApp para confirmar y pagas <strong>{price}</strong> al repartidor
-          cuando lo recibas.
+          cuando lo recibas.{note ? ` ${note}` : null}
         </p>
 
         <form
@@ -252,19 +278,22 @@ export default function CodOrderForm({ variant: opened, upgrade, onClose, onPayB
             {submitting ? "Enviando…" : `Hacer pedido • ${price}`}
           </button>
           <p className="col-span-2 text-center text-xs text-muted">
-            Envíos a la Península, Baleares y Canarias. Al pedir aceptas las{" "}
+            {noCanarias ? "Envíos a la Península y Baleares." : "Envíos a la Península, Baleares y Canarias."} Al pedir
+            aceptas las{" "}
             <Link href="/condiciones" className="underline underline-offset-2">
               condiciones de venta
             </Link>
             .
           </p>
-          <button
-            type="button"
-            onClick={() => onPayByCard(variant)}
-            className="col-span-2 text-center text-sm text-muted underline underline-offset-2"
-          >
-            Prefiero pagar ahora con tarjeta o Bizum
-          </button>
+          {onPayByCard ? (
+            <button
+              type="button"
+              onClick={() => onPayByCard(variant)}
+              className="col-span-2 text-center text-sm text-muted underline underline-offset-2"
+            >
+              Prefiero pagar ahora con tarjeta o Bizum
+            </button>
+          ) : null}
         </form>
       </div>
     </div>

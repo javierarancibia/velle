@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { attachStripeSession, createPendingOrder, getProductBySlug, getVariantById } from "@/lib/db";
 import { SHIP_COUNTRIES, SHIP_COUNTRIES_CUADRO_JESUS, stripe } from "@/lib/stripe";
 import { checkoutRequestSchema } from "@/lib/validation";
-import { designById, PACKS, PREORDER } from "@/lib/retrato";
+import { designById, EDITION, PACKS } from "@/lib/retrato";
 
 export async function POST(req: Request) {
   const body = await req.json();
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
   // en la página de pago y en el pago dentro del panel de Stripe.
   const retrato = personalization.kind === "tarjetas-aromaticas" ? personalization : null;
   const lineDescription = retrato
-    ? `Diseño: ${designById(retrato.design)?.label ?? retrato.design} · Preventa: envío a partir del ${PREORDER.shipFrom}`
+    ? `Diseño: ${designById(retrato.design)?.label ?? retrato.design} · Envío a partir del ${EDITION.shipFrom}`
     : undefined;
 
   const lineItem = variant.stripe_price_id
@@ -85,11 +85,11 @@ export async function POST(req: Request) {
           },
         ]
       : undefined,
-    // Tarjetas aromáticas: recordatorio de la preventa junto al botón de pagar.
+    // Tarjetas aromáticas: fecha de envío junto al botón de pagar.
     custom_text: retrato
       ? {
           submit: {
-            message: `Preventa de la primera edición: envío a partir del ${PREORDER.shipFrom}. Si no se alcanzan ${PREORDER.minOrders} pedidos antes del ${PREORDER.deadline}, te devolvemos el importe completo. Solo enviamos a España peninsular y Baleares.`,
+            message: `Primera edición: envío a partir del ${EDITION.shipFrom}. Solo enviamos a España peninsular y Baleares.`,
           },
         }
       : undefined,

@@ -55,13 +55,13 @@ export default async function AdminOrderDetailPage({
         ) : order.personalization.kind === "cuadro-jesus" ? (
           <p className="text-sm text-muted">Cuadro de Jesús — not personalized, ship from stock.</p>
         ) : order.personalization.kind === "tarjetas-aromaticas" ? (
-          // Propiedades del artículo de la preventa de tarjetas aromáticas.
+          // Propiedades del artículo de las tarjetas aromáticas.
           <ul className="text-sm space-y-1">
             <li>Pack: {order.personalization.sku}</li>
             <li>
               Diseño: <strong>{designById(order.personalization.design)?.label ?? order.personalization.design}</strong>
             </li>
-            <li>Preventa aceptada: {order.personalization.preorderAccepted ? "Sí" : "No"}</li>
+            {order.personalization.preorderAccepted ? <li>Preventa aceptada: Sí</li> : null}
           </ul>
         ) : (
           <div className="text-sm space-y-2">

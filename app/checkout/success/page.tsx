@@ -2,6 +2,7 @@ import { getOrderByOrderNumber, getVariantById } from "@/lib/db";
 import { displayPhone, whatsAppLink } from "@/lib/emails/codOrder";
 import { euros } from "@/lib/emails/shared";
 import TrackPurchase from "@/components/TrackPurchase";
+import { EDITION } from "@/lib/retrato";
 
 export const dynamic = "force-dynamic";
 
@@ -43,6 +44,8 @@ export default async function CheckoutSuccessPage({
   if (isCod && order) {
     const variant = await getVariantById(order.variant_id);
     const total = euros(order.amount_total_cents, order.currency);
+    // Tarjetas aromáticas: not made yet, they ship from a set date (not 24–72 h).
+    const isTarjetas = order.personalization.kind === "tarjetas-aromaticas";
     const confirmLink = VELLE_WHATSAPP
       ? whatsAppLink(
           VELLE_WHATSAPP,
@@ -54,8 +57,11 @@ export default async function CheckoutSuccessPage({
         <h1 className="text-3xl font-medium">¡Pedido recibido!</h1>
         <p className="mt-4 text-lg leading-relaxed">
           Te escribiremos por WhatsApp al <strong>{displayPhone(order.customer_phone)}</strong> para confirmar tu
-          pedido. En cuanto nos respondas, lo enviamos y llega en 24–72 h. Pagas <strong>{total}</strong> al
-          recibirlo.
+          pedido.{" "}
+          {isTarjetas
+            ? `Enviamos la primera edición a partir del ${EDITION.shipFrom}.`
+            : "En cuanto nos respondas, lo enviamos y llega en 24–72 h."}{" "}
+          Pagas <strong>{total}</strong> al recibirlo.
         </p>
         {confirmLink ? (
           <>
@@ -68,12 +74,16 @@ export default async function CheckoutSuccessPage({
               </svg>
               Confirmar ahora por WhatsApp
             </a>
-            <p className="mt-3 text-sm text-muted">Si lo confirmas tú ahora, lo enviamos antes.</p>
+            {isTarjetas ? null : <p className="mt-3 text-sm text-muted">Si lo confirmas tú ahora, lo enviamos antes.</p>}
           </>
         ) : null}
         <p className="mt-8 text-sm text-muted">
-          Te hemos enviado el resumen a <span className="text-foreground">{order.customer_email}</span>. ¿Alguna duda?
-          Escríbenos a <span className="font-medium text-foreground">info@velle.es</span>.
+          {order.customer_email && !isTarjetas ? (
+            <>
+              Te hemos enviado el resumen a <span className="text-foreground">{order.customer_email}</span>.{" "}
+            </>
+          ) : null}
+          ¿Alguna duda? Escríbenos a <span className="font-medium text-foreground">info@velle.es</span>.
         </p>
         {track}
       </div>

@@ -1,3 +1,4 @@
+import { designById, EDITION } from "../retrato";
 import type { OrderRow } from "../types";
 import { addressLines, emailLayout, esc, euros, firstName, H1, LABEL, P, signOff, SITE, spanishDate } from "./shared";
 
@@ -105,6 +106,16 @@ export function codConfirmationWhatsAppText(order: OrderRow, variantLabel: strin
   const name = firstName(order);
   const total = euros(order.amount_total_cents, order.currency);
   const address = addressLines(order).slice(1, 3).join(", ");
+  const p = order.personalization;
+  if (p.kind === "tarjetas-aromaticas") {
+    const design = designById(p.design)?.label ?? p.design;
+    return [
+      `¡Hola${name ? ` ${name}` : ""}! Te escribimos de Las Tarjetas de Don Chucho 😊`,
+      `Hemos recibido tu pedido ${order.order_number}: ${variantLabel} de tarjetas aromáticas, diseño ${design}, ${total} a pagar al recibir (envío incluido).`,
+      `Lo enviamos a partir del ${EDITION.shipFrom} a: ${address}.`,
+      "¿Nos confirmas que está todo bien?",
+    ].join("\n");
+  }
   return [
     `¡Hola${name ? ` ${name}` : ""}! Te escribimos de Velle 😊`,
     `Hemos recibido tu pedido ${order.order_number}: ${variantLabel} de "La Luz de Jesús", ${total} a pagar al recibir.`,

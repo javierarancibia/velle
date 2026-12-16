@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import CodOrderForm from "@/components/CodOrderForm";
 import RetratoCard from "@/components/retrato/RetratoCard";
 import { trackMetaPixelEvent } from "@/lib/metaPixel";
 import {
@@ -12,13 +12,14 @@ import {
   HERO_BULLETS,
   DESIGNS,
   designById,
+  EDITION,
   eurES,
   illustrationFor,
   INCLUDES_COMMON,
   PACK_ORDER,
   PACKS,
-  PREORDER,
   PREVIEW_BENEFIT,
+  RETRATO_SLUG,
   shippingText,
   type AngleId,
   type CardStyleId,
@@ -42,21 +43,18 @@ interface Props {
   initialDesign: DesignId | null; // diseño ya elegido (?raza=)
 }
 
-type Field = "design" | "preorder";
+type Field = "design";
 type Errors = Partial<Record<Field, string>>;
 
 const serif = { fontFamily: "var(--font-retrato-serif), Georgia, serif" };
 const C = { cream: "#f6efe3", paper: "#fbf7ef", ink: "#2b2420", red: "#b5432c", mustard: "#e0a33a", teal: "#2f5d62", line: "#e3d6c0" };
 
 // Comprueba lo obligatorio; devuelve un mensaje por campo con problema.
-function validate(s: { design: DesignId | null; preorder: boolean }): Errors {
+function validate(s: { design: DesignId | null }): Errors {
   const e: Errors = {};
   if (!s.design) e.design = "Elige el diseño de tu perro o gato.";
-  if (!s.preorder) e.preorder = "Marca la casilla para confirmar que entiendes que es una preventa.";
   return e;
 }
-
-const FIELD_ORDER: Field[] = ["design", "preorder"];
 
 export default function RetratoProductClient({ product, variants, photos, angle, initialDesign }: Props) {
   const packs = PACK_ORDER
@@ -65,10 +63,9 @@ export default function RetratoProductClient({ product, variants, photos, angle,
 
   const [sku, setSku] = useState<RetratoSku>(packs.find((p) => PACKS[p.sku].isDefault)?.sku ?? packs[0].sku);
   const [design, setDesign] = useState<DesignId | null>(initialDesign);
-  const [preorder, setPreorder] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [serverError, setServerError] = useState<string | null>(null);
+  // Formulario de pago al recibir abierto (16 dic 2026: único modo de pedir).
+  const [codOpen, setCodOpen] = useState(false);
   const [previewStyle, setPreviewStyle] = useState<CardStyleId>("alpino");
   const [photoIndex, setPhotoIndex] = useState<number | null>(null); // null = vista previa
 
@@ -76,7 +73,7 @@ export default function RetratoProductClient({ product, variants, photos, angle,
   const price = selected.variant.price_cents;
   // Los errores solo se muestran tras el primer intento, y se actualizan
   // mientras se corrige.
-  const errors: Errors = submitted ? validate({ design, preorder }) : {};
+  const errors: Errors = submitted ? validate({ design }) : {};
 
   // Diseño de la vista previa: el elegido o, hasta entonces, el primero.
   const shown = designById(design ?? DESIGNS[0].id) ?? DESIGNS[0];
@@ -117,41 +114,23 @@ export default function RetratoProductClient({ product, variants, photos, angle,
     setPhotoIndex(null);
   }
 
-  async function handleReserve() {
+  // Abre el formulario de pago al recibir (el mismo del cuadro). El pedido
+  // lo crea /api/cod; la compra se cuenta en Meta en la página de gracias.
+  function handleOrder() {
     setSubmitted(true);
-    const e = validate({ design, preorder });
-    const first = FIELD_ORDER.find((f) => e[f]);
-    if (first) {
-      document.getElementById(`campo-${first}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (validate({ design }).design) {
+      document.getElementById("campo-design")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-    setSubmitting(true);
-    setServerError(null);
-    try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          productSlug: "tarjetas-aromaticas",
-          variantId: selected.variant.id,
-          personalization: { kind: "tarjetas-aromaticas", sku: selected.sku, design, preorderAccepted: true },
-        }),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.url) throw new Error();
-      trackMetaPixelEvent("InitiateCheckout", {
-        content_ids: [selected.sku],
-        content_name: product.name,
-        content_type: "product",
-        value: price / 100,
-        currency: "EUR",
-        num_items: 1,
-      });
-      window.location.href = json.url;
-    } catch {
-      setServerError("No hemos podido abrir el pago. Inténtalo de nuevo en unos segundos.");
-      setSubmitting(false);
-    }
+    trackMetaPixelEvent("InitiateCheckout", {
+      content_ids: [selected.sku],
+      content_name: product.name,
+      content_type: "product",
+      value: (price + PACKS[selected.sku].shippingCents) / 100,
+      currency: "EUR",
+      num_items: 1,
+    });
+    setCodOpen(true);
   }
 
   // Diferencia real (con envío) entre el pack elegido y el Pack 8, si el
@@ -165,7 +144,7 @@ export default function RetratoProductClient({ product, variants, photos, angle,
             big.variant.price_cents + PACKS[big.sku].shippingCents - (selected.variant.price_cents + PACKS[selected.sku].shippingCents),
         }
       : null;
-  const buttonLabel = submitting ? "Abriendo el pago…" : `Reservar mi pack · ${eurES(price)}`;
+  const buttonLabel = `Pedir · pago al recibir · ${eurES(price)}`;
   const activePhoto = photoIndex === null ? null : photos[photoIndex];
   // Precio por tarjeta del pack más grande, para el beneficio "asequible".
   const bestPack = packs.reduce((a, b) => (PACKS[b.sku].cards > PACKS[a.sku].cards ? b : a));
@@ -279,7 +258,7 @@ export default function RetratoProductClient({ product, variants, photos, angle,
 
         <div id="reservar" className="scroll-mt-6">
           <p className="text-xs uppercase tracking-[0.2em]" style={{ color: C.red }}>
-            Primera edición · Preventa
+            Primera edición · Pago al recibir
           </p>
           <h1 className="mt-2 text-4xl sm:text-5xl leading-[1.05]" style={{ ...serif, fontWeight: 600 }}>
             {BRAND_NAME}
@@ -375,41 +354,25 @@ export default function RetratoProductClient({ product, variants, photos, angle,
           </fieldset>
 
           <p className="mt-6 text-sm opacity-80">
-            Aroma: <strong>{PREORDER.scent}</strong>
+            Aroma: <strong>{EDITION.scent}</strong>
           </p>
 
-          {/* Aviso de preventa + casilla obligatoria + botón */}
+          {/* Fecha de envío real, a la vista antes de pedir. */}
           <div className="mt-5 rounded-lg px-4 py-3 text-sm leading-relaxed" style={{ background: "#efe3cc" }}>
-            <strong>Primera edición · Preventa</strong> · Envío a partir del {PREORDER.shipFromShort} · Reembolso completo si no sale adelante.{" "}
-            <Link href={PREORDER.conditionsPath} className="underline underline-offset-2">
-              Ver condiciones
-            </Link>
-          </div>
-
-          <div id="campo-preorder" className="mt-4">
-            <label className="flex items-start gap-3 text-sm cursor-pointer">
-              <input type="checkbox" checked={preorder} onChange={(e) => setPreorder(e.target.checked)} className="mt-0.5 h-5 w-5 flex-shrink-0 accent-[#2f5d62]" />
-              <span>Entiendo que es una preventa con envío a partir del {PREORDER.shipFromShort}.</span>
-            </label>
-            {errorText("preorder")}
+            <strong>Primera edición</strong> · Envío a partir del {EDITION.shipFromShort} · No pagas nada ahora: pagas al repartidor
+            cuando lo recibes.
           </div>
 
           <button
             ref={buyRef}
             type="button"
-            onClick={handleReserve}
-            disabled={submitting}
-            className="mt-5 w-full rounded-full py-4 text-base font-medium text-white disabled:opacity-60"
+            onClick={handleOrder}
+            className="mt-5 w-full rounded-full py-4 text-base font-medium text-white"
             style={{ background: C.red }}
           >
             {buttonLabel}
           </button>
-          {serverError ? (
-            <p role="alert" className="mt-3 text-sm" style={{ color: C.red }}>
-              {serverError}
-            </p>
-          ) : null}
-          <p className="mt-3 text-center text-xs opacity-70">Pago seguro con tarjeta, Bizum y otros métodos · Cancelación gratuita antes del envío</p>
+          <p className="mt-3 text-center text-xs opacity-70">No pagas nada ahora: pagas al repartidor al recibirlo · Cancelación gratuita antes del envío</p>
         </div>
       </section>
 
@@ -424,13 +387,25 @@ export default function RetratoProductClient({ product, variants, photos, angle,
         <button
           type="button"
           tabIndex={mainBuyVisible ? -1 : 0}
-          onClick={handleReserve}
+          onClick={handleOrder}
           className="w-full rounded-full py-3.5 font-medium text-white"
           style={{ background: C.red }}
         >
           {buttonLabel}
         </button>
       </div>
+
+      {codOpen && design ? (
+        <CodOrderForm
+          variant={selected.variant}
+          onClose={() => setCodOpen(false)}
+          shippingCents={PACKS[selected.sku].shippingCents}
+          extra={{ productSlug: RETRATO_SLUG, design }}
+          detail={`Diseño: ${designById(design)?.label ?? design} · ${PACKS[selected.sku].cards} tarjetas`}
+          note={`Enviamos la primera edición a partir del ${EDITION.shipFromShort}.`}
+          noCanarias
+        />
+      ) : null}
     </div>
   );
 }
@@ -440,7 +415,11 @@ export default function RetratoProductClient({ product, variants, photos, angle,
 const FAQ: { q: string; a: string }[] = [
   {
     q: "¿Cuándo lo recibo?",
-    a: `Es una preventa: enviamos la primera edición a partir del ${PREORDER.shipFrom}, por correo con seguimiento (PostNL) desde Países Bajos. El envío suele tardar ${PREORDER.transitTime}. Si hubiera cualquier retraso, te avisamos y puedes cancelar sin coste.`,
+    a: `Enviamos la primera edición a partir del ${EDITION.shipFrom}, con seguimiento. Antes te escribimos por WhatsApp para confirmar tu pedido. Si hubiera cualquier retraso, te avisamos y puedes cancelar sin coste.`,
+  },
+  {
+    q: "¿Cómo se paga?",
+    a: "Al recibirlo: pagas al repartidor cuando te llega. No pagas nada al hacer el pedido.",
   },
   {
     q: "¿Cuánto dura el aroma?",
@@ -452,11 +431,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "¿Puedo cancelar?",
-    a: "Sí. Puedes cancelar gratis en cualquier momento antes del envío y te devolvemos el importe completo. Escríbenos a info@velle.es con tu número de pedido.",
-  },
-  {
-    q: "¿Y si la primera edición no sale adelante?",
-    a: `Si no recibimos al menos ${PREORDER.minOrders} pedidos antes del ${PREORDER.deadline}, cancelamos todos los pedidos y te devolvemos el importe completo en ${PREORDER.refundDays} días hábiles, al mismo método de pago.`,
+    a: "Sí, gratis y en cualquier momento antes del envío: como no has pagado nada, no hay nada que devolver. Escríbenos a info@velle.es o por WhatsApp con tu número de pedido.",
   },
   {
     q: "¿Se puede devolver?",
@@ -464,7 +439,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "¿Y si tengo alergias o sensibilidad a los perfumes?",
-    a: "Escríbenos antes de reservar y te contamos la composición de la fragancia. Mantén las tarjetas fuera del alcance de niños y mascotas, que no toquen plásticos ni tapicerías, y en el coche cuélgala donde no te quite visibilidad.",
+    a: "Escríbenos antes de pedir y te contamos la composición de la fragancia. Mantén las tarjetas fuera del alcance de niños y mascotas, que no toquen plásticos ni tapicerías, y en el coche cuélgala donde no te quite visibilidad.",
   },
   {
     q: "¿Puedo colgarlas si tengo perro o gato en casa?",
@@ -495,8 +470,8 @@ function Sections({ photos }: { photos: Photo[] }) {
         <ol className="mt-8 grid gap-6 sm:grid-cols-3">
           {[
             ["Eliges", "El diseño de tu raza de perro o de tu gato, y el pack."],
-            ["Lo preparamos", "Imprimimos y cortamos tus tarjetas a mano en nuestro taller de Países Bajos."],
-            ["Lo cuelgas", "Te llega por correo en un sobre. Cuélgalo en el coche, el armario o la entrada."],
+            ["Lo recibes", "Te llega en un sobre y pagas al repartidor. Sin pagar nada por adelantado."],
+            ["Lo cuelgas", "En el coche, el armario o la entrada. Cuando una tarjeta se apaga, cuelgas la siguiente."],
           ].map(([t, d], i) => (
             <li key={t} className="rounded-xl bg-white/70 p-6 text-center">
               <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full text-white" style={{ background: C.teal, ...serif }}>
@@ -560,7 +535,7 @@ function Sections({ photos }: { photos: Photo[] }) {
           <ul className="mt-4 space-y-1.5 text-sm">
             <li>✓ Llega en un sobre, listo para regalar</li>
             <li>✓ 4 personajes de su raza: uno nuevo cada semana</li>
-            <li>✓ Envío gratis con el Pack 8 y cancelación gratuita antes del envío</li>
+            <li>✓ Envío gratis con el Pack 8 y pago al recibir</li>
           </ul>
         </div>
       </section>
@@ -599,24 +574,6 @@ function Sections({ photos }: { photos: Photo[] }) {
         </div>
       </section>
 
-      {/* Por qué preventa */}
-      <section className="py-12 text-white" style={{ background: C.teal }}>
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 text-center">
-          <h2 className={h2} style={serif}>
-            ¿Por qué en preventa?
-          </h2>
-          <p className="mt-4 leading-relaxed opacity-95">
-            Cada pack se hace a mano y bajo pedido. Esta es nuestra primera edición: en vez de fabricar a ciegas, abrimos
-            reservas. Si llegamos a {PREORDER.minOrders} pedidos antes del {PREORDER.deadline}, la producimos y la enviamos a
-            partir del {PREORDER.shipFrom}. Si no, te devolvemos el importe completo en {PREORDER.refundDays} días hábiles. Y
-            puedes cancelar gratis en cualquier momento antes del envío.
-          </p>
-          <Link href={PREORDER.conditionsPath} className="mt-5 inline-block underline underline-offset-4">
-            Leer las condiciones de la preventa
-          </Link>
-        </div>
-      </section>
-
       {/* Preguntas frecuentes */}
       <section className="mx-auto max-w-3xl px-4 sm:px-6 py-12">
         <h2 className={`${h2} text-center`} style={serif}>
@@ -647,11 +604,9 @@ function Sections({ photos }: { photos: Photo[] }) {
             <li>
               ✓ Envío a España peninsular y Baleares: {eurES(PACKS["RETRATO-4"].shippingCents)} con el Pack 4, gratis con el Pack 8.
             </li>
-            <li>✓ Por correo con seguimiento (PostNL) desde Países Bajos, en un sobre.</li>
-            <li>
-              ✓ Envío a partir del {PREORDER.shipFrom}; suele tardar {PREORDER.transitTime}.
-            </li>
-            <li>✗ No enviamos a Canarias, Ceuta ni Melilla. Si un pedido llega con una de esas direcciones, lo cancelamos y te devolvemos el importe.</li>
+            <li>✓ Con seguimiento, en un sobre. Pagas al repartidor al recibirlo.</li>
+            <li>✓ Envío a partir del {EDITION.shipFrom}.</li>
+            <li>✗ De momento no enviamos a Canarias, Ceuta ni Melilla.</li>
           </ul>
         </div>
       </section>

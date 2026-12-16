@@ -34,7 +34,7 @@ export const retratoMascotaPersonalizationSchema = z.object({
   kind: z.literal("tarjetas-aromaticas"),
   sku: z.enum(["RETRATO-8", "RETRATO-4"]),
   design: z.enum(DESIGN_IDS),
-  preorderAccepted: z.literal(true),
+  preorderAccepted: z.literal(true).optional(),
 });
 
 export const personalizationSchema = z.discriminatedUnion("kind", [
@@ -80,5 +80,9 @@ export const codOrderRequestSchema = z.object({
   // The buyer took the pack offered inside the form (20 Nov 2026), so we can
   // count how often the upgrade works.
   upgraded: z.boolean().optional(),
+  // Tarjetas aromáticas (16 dic 2026): el formulario también vale para ellas.
+  // Sin productSlug es el cuadro, como siempre.
+  productSlug: z.enum(["cuadro-jesus", "tarjetas-aromaticas"]).optional(),
+  design: z.enum(DESIGN_IDS).optional(),
 });
 export type CodOrderRequest = z.infer<typeof codOrderRequestSchema>;

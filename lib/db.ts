@@ -102,6 +102,7 @@ export async function createCodOrder(input: {
   amountTotalCents: number;
   currency: string;
   upgradedInForm?: boolean;
+  personalization?: Personalization; // por defecto el cuadro
 }): Promise<OrderRow> {
   const notes = input.upgradedInForm
     ? "Contrareembolso: confirmar por WhatsApp · Pack elegido en el formulario"
@@ -113,7 +114,7 @@ export async function createCodOrder(input: {
         order_number: generateOrderNumber(),
         product_id: input.productId,
         variant_id: input.variantId,
-        personalization: { kind: "cuadro-jesus" },
+        personalization: input.personalization ?? { kind: "cuadro-jesus" },
         status: "cod_pending",
         payment_method: "cod",
         customer_name: input.customerName,

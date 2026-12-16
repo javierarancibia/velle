@@ -4,14 +4,13 @@ import { notFound } from "next/navigation";
 import RetratoProductClient from "@/components/retrato/RetratoProductClient";
 import { getActiveVariantsByProduct, getProductBySlug } from "@/lib/db";
 import { alfaSlab, fraunces, yellowtail } from "@/lib/fonts";
-import { BRAND_NAME, isAngleId, isDesignId, PHOTOS, RETRATO_SLUG } from "@/lib/retrato";
+import { BRAND_NAME, EDITION, isAngleId, isDesignId, PHOTOS, RETRATO_SLUG } from "@/lib/retrato";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: `${BRAND_NAME} · Primera edición en preventa — Velle`,
-  description:
-    "Ambientadores aromáticos con retratos de época de tu raza de perro o de tu gato, vestidos de personaje. Hechos a mano bajo pedido. Preventa: envío a partir del 9 de febrero.",
+  title: `${BRAND_NAME} · Primera edición — Velle`,
+  description: `Ambientadores aromáticos con retratos de época de tu raza de perro o de tu gato, vestidos de personaje. Pago al recibir. Envío a partir del ${EDITION.shipFromShort}.`,
 };
 
 export default async function TarjetasAromaticasPage({

@@ -14,7 +14,8 @@ const schema = z.object({
   lastField: field.nullable().optional(),
   fieldsFilled: z.number().int().min(0).max(FIELD_NAMES.length).nullable().optional(),
   invalidFields: z.array(field).max(FIELD_NAMES.length).optional(),
-  pack: z.number().int().min(1).max(3).nullable().optional(),
+  // 1–3 = cuadros; 4 or 8 = tarjetas aromáticas (Pack 4 / Pack 8, 16 Dec 2026).
+  pack: z.number().int().min(1).max(8).nullable().optional(),
   fromAd: z.boolean().optional(),
 });
 
