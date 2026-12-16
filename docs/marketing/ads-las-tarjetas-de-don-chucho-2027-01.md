@@ -33,7 +33,7 @@ Test de 100 € con 3 ángulos. Cada anuncio enlaza a su versión de la página,
 | C · Olor + precio | C1 | `C1-coche` (foto del coche) | Tu coche huele a algodón limpio |
 | C · Olor + precio | C2 | `C2-pack` (foto del pack) | Algodón limpio desde 4,99 € la tarjeta |
 
-Abajo, en todas: «Desde 4,99 € la tarjeta · envío gratis · pagas al recibir» (C2: «Pack 8: unas 8 semanas de aroma · pagas al recibir»). Las fotos llevan «Imagen ilustrativa», como en la página.
+En todas, encima del precio, los beneficios del aroma: «✓ Ambientador con aroma a algodón limpio ✓ Cada tarjeta perfuma alrededor de 1 semana ✓ Para el coche, el armario o la entrada». Abajo: «Desde 4,99 € la tarjeta · envío gratis · pagas al recibir» (C2: «Pack 8: unas 8 semanas de aroma · pagas al recibir»). Las fotos llevan «Imagen ilustrativa», como en la página.
 
 **Formato de los vídeos de la 2.ª ronda** (copiado de Drift):
 - Vídeo vertical 9:16 de 8–12 s.
