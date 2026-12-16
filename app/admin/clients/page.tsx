@@ -123,6 +123,11 @@ export default async function AdminClientsPage({
                     ) : (
                       <p className="text-muted">Sin email</p>
                     )}
+                    {o.marketing_consent_at ? (
+                      <p className="text-xs font-medium text-green-700" title={o.marketing_consent_text ?? undefined}>
+                        ✓ Acepta ofertas por email
+                      </p>
+                    ) : null}
                     {phone ? <p className="text-muted">{phone}</p> : null}
                     {o.payment_method === "cod" ? (
                       <p className="mt-1 flex flex-wrap items-center gap-2 text-xs">

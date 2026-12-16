@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { Fragment, useEffect, useEffectEvent, useRef, useState } from "react";
 import { formatPrice } from "@/lib/format";
 import type { ProductVariantRow } from "@/lib/types";
 
@@ -27,6 +27,9 @@ interface Props {
   noCanarias?: boolean;
   // Picture of what's being ordered, above the "No pagas nada ahora" box.
   preview?: React.ReactNode;
+  // Wording of an unticked "ofertas por email" box, shown once an email is
+  // typed (it only counts with one). Omit to hide it.
+  marketingConsentLabel?: string;
 }
 
 // Pack size from the variant label ("1 cuadro", "3 cuadros", "Pack 4").
@@ -85,12 +88,15 @@ export default function CodOrderForm({
   note,
   noCanarias = false,
   preview,
+  marketingConsentLabel,
 }: Props) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
   // The fields are uncontrolled, so switching pack keeps what's been typed.
   const [upgraded, setUpgraded] = useState(false);
+  const [hasEmail, setHasEmail] = useState(false);
+  const [marketingConsent, setMarketingConsent] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const canUpgrade = !!upgrade && qtyOf(upgrade) > qtyOf(opened);
   const variant = upgraded && upgrade ? upgrade : opened;
@@ -176,7 +182,13 @@ export default function CodOrderForm({
       const res = await fetch("/api/cod", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...data, ...extra, variantId: variant.id, upgraded }),
+        body: JSON.stringify({
+          ...data,
+          ...extra,
+          variantId: variant.id,
+          upgraded,
+          ...(marketingConsentLabel ? { marketingConsent: hasEmail && marketingConsent } : {}),
+        }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -236,24 +248,40 @@ export default function CodOrderForm({
           onSubmit={submit}
           onInvalidCapture={onInvalidField}
           onInput={(e) => {
-            const name = (e.target as HTMLInputElement).name;
+            const input = e.target as HTMLInputElement;
+            const name = input.name;
             if (isFieldName(name)) lastFieldRef.current = name;
+            if (name === "email") setHasEmail(input.value.trim() !== "");
           }}
           className="mt-5 grid grid-cols-2 gap-3"
           noValidate={false}
         >
           {FIELDS.map((f) => (
-            <label key={f.name} className={`${"half" in f && f.half ? "col-span-1" : "col-span-2"} block text-sm`}>
-              <span className="text-muted">{f.label}</span>
-              <input
-                name={f.name}
-                required={f.required}
-                autoComplete={f.autoComplete}
-                type={"type" in f ? f.type : "text"}
-                inputMode={"inputMode" in f ? f.inputMode : undefined}
-                className="mt-1 w-full rounded-lg border border-border bg-white px-3 py-2.5 text-base"
-              />
-            </label>
+            <Fragment key={f.name}>
+              <label className={`${"half" in f && f.half ? "col-span-1" : "col-span-2"} block text-sm`}>
+                <span className="text-muted">{f.label}</span>
+                <input
+                  name={f.name}
+                  required={f.required}
+                  autoComplete={f.autoComplete}
+                  type={"type" in f ? f.type : "text"}
+                  inputMode={"inputMode" in f ? f.inputMode : undefined}
+                  className="mt-1 w-full rounded-lg border border-border bg-white px-3 py-2.5 text-base"
+                />
+              </label>
+              {/* Offers by email: right under the email, only once one is typed. Unticked. */}
+              {f.name === "email" && marketingConsentLabel && hasEmail ? (
+                <label className="col-span-2 -mt-1 flex items-start gap-2.5 text-sm text-muted">
+                  <input
+                    type="checkbox"
+                    checked={marketingConsent}
+                    onChange={(e) => setMarketingConsent(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 flex-shrink-0"
+                  />
+                  <span>{marketingConsentLabel}</span>
+                </label>
+              ) : null}
+            </Fragment>
           ))}
           {/* Honeypot: hidden from people, bots fill it. */}
           <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />

@@ -16,6 +16,7 @@ import {
   eurES,
   illustrationFor,
   INCLUDES_COMMON,
+  MARKETING_CONSENT_TEXT,
   PACK_ORDER,
   PACKS,
   PREVIEW_BENEFIT,
@@ -400,6 +401,7 @@ export default function RetratoProductClient({ product, variants, photos, angle,
           note={`Enviamos la primera edición a partir del ${EDITION.shipFromShort}.`}
           noCanarias
           preview={<PackPreview design={design} sku={selected.sku} />}
+          marketingConsentLabel={MARKETING_CONSENT_TEXT}
         />
       ) : null}
     </div>

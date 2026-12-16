@@ -84,5 +84,7 @@ export const codOrderRequestSchema = z.object({
   // Sin productSlug es el cuadro, como siempre.
   productSlug: z.enum(["cuadro-jesus", "tarjetas-aromaticas"]).optional(),
   design: z.enum(DESIGN_IDS).optional(),
+  // Unticked-by-default "ofertas por email" box (16 Dec 2026, migration 0013).
+  marketingConsent: z.boolean().optional(),
 });
 export type CodOrderRequest = z.infer<typeof codOrderRequestSchema>;

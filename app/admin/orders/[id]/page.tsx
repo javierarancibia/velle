@@ -39,6 +39,11 @@ export default async function AdminOrderDetailPage({
           </p>
           <p className="text-muted">Created {new Date(order.created_at).toLocaleString()}</p>
           {order.paid_at ? <p className="text-muted">Paid {new Date(order.paid_at).toLocaleString()}</p> : null}
+          {order.marketing_consent_at ? (
+            <p className="text-muted" title={order.marketing_consent_text ?? undefined}>
+              ✓ Acepta ofertas por email ({new Date(order.marketing_consent_at).toLocaleString("es-ES")})
+            </p>
+          ) : null}
         </div>
       </div>
 

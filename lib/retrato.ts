@@ -30,6 +30,12 @@ export const EDITION = {
   scent: "Algodón limpio",
 } as const;
 
+// Casilla de ofertas por email en el formulario de pedido (16 dic 2026). Sin
+// marcar por defecto. Este texto exacto se guarda con el pedido como prueba
+// del consentimiento: si lo cambias, los pedidos nuevos guardan el nuevo.
+export const MARKETING_CONSENT_TEXT =
+  "Quiero recibir por email ofertas y novedades de Las Tarjetas de Don Chucho (Velle). Puedo darme de baja cuando quiera.";
+
 // ─── Packs ─────────────────────────────────────────────────
 // La clave es el SKU de product_variants.sku (migración 0009). El precio sale
 // siempre de la base de datos; aquí solo va lo que se muestra alrededor.

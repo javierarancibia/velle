@@ -49,19 +49,26 @@ export default function PrivacidadPage() {
           responderte. Base legal: tu solicitud y nuestro interés legítimo en atenderte.
         </li>
         <li>
+          <span className="text-foreground">Ofertas y novedades por email:</span> solo si marcas la casilla al
+          hacer tu pedido y nos dejas tu email. Guardamos tu email, la fecha y el texto que aceptaste. Base legal:
+          tu consentimiento. Puedes darte de baja cuando quieras con el enlace que va en cada email o
+          escribiéndonos, y dejaremos de enviártelos.
+        </li>
+        <li>
           <span className="text-foreground">Medición de anuncios:</span> solo si aceptas las cookies de Meta, el
           píxel de Meta registra qué páginas visitas y si compras, para saber qué anuncios funcionan. Base legal:
           tu consentimiento, que puedes retirar cuando quieras. Más detalles en la{" "}
           <A href="/cookies">política de cookies</A>.
         </li>
       </UL>
-      <P>No te enviamos publicidad por email ni vendemos tus datos a nadie.</P>
+      <P>No te enviamos publicidad por email si no lo has aceptado, y no vendemos tus datos a nadie.</P>
 
       <H2>Cuánto tiempo los guardamos</H2>
       <P>
         Los datos del pedido, mientras dure la garantía legal del producto (3 años desde la entrega). Los datos
         de facturación y contabilidad, hasta 6 años, como exige el Código de Comercio. Los mensajes que nos
-        envías, el tiempo necesario para resolver tu consulta. Pasados esos plazos, los borramos.
+        envías, el tiempo necesario para resolver tu consulta. Tu email para ofertas, hasta que te des de baja.
+        Pasados esos plazos, los borramos.
       </P>
 
       <H2>Con quién los compartimos</H2>
@@ -70,7 +77,7 @@ export default function PrivacidadPage() {
         <li>Stripe: procesa el pago con tarjeta o Bizum.</li>
         <li>Supabase: base de datos donde guardamos los pedidos.</li>
         <li>Vercel: alojamiento de la web.</li>
-        <li>Resend: envío de los emails relacionados con tu pedido.</li>
+        <li>Resend: envío de los emails de tu pedido y, si los has aceptado, de las ofertas.</li>
         <li>La empresa de transporte que te entrega el paquete: nombre, dirección y teléfono.</li>
         <li>Meta Platforms Ireland: solo si aceptas sus cookies de medición.</li>
       </UL>

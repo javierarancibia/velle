@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createCodOrder, getProductBySlug, getVariantById } from "@/lib/db";
 import { notifyOperatorOfCodOrder, sendCustomerEmail } from "@/lib/notify";
 import { customerEmailBlocker } from "@/lib/customerEmails";
-import { PACKS, RETRATO_SLUG, type RetratoSku } from "@/lib/retrato";
+import { MARKETING_CONSENT_TEXT, PACKS, RETRATO_SLUG, type RetratoSku } from "@/lib/retrato";
 import type { Personalization } from "@/lib/types";
 import { codOrderRequestSchema, normalizeSpanishPhone } from "@/lib/validation";
 
@@ -65,6 +65,9 @@ export async function POST(req: Request) {
     currency: variant.currency,
     upgradedInForm: input.upgraded === true,
     personalization,
+    // Only counts with an email to write to; the wording is the server's own.
+    marketingConsentText:
+      isTarjetas && input.marketingConsent === true && input.email?.trim() ? MARKETING_CONSENT_TEXT : null,
   });
 
   // The order is saved either way; a failed email must not lose the sale.

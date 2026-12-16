@@ -103,6 +103,8 @@ export async function createCodOrder(input: {
   currency: string;
   upgradedInForm?: boolean;
   personalization?: Personalization; // por defecto el cuadro
+  // Wording of the offers-by-email box the customer ticked; omit if not.
+  marketingConsentText?: string | null;
 }): Promise<OrderRow> {
   const notes = input.upgradedInForm
     ? "Contrareembolso: confirmar por WhatsApp · Pack elegido en el formulario"
@@ -124,6 +126,9 @@ export async function createCodOrder(input: {
         amount_total_cents: input.amountTotalCents,
         currency: input.currency,
         notes,
+        ...(input.marketingConsentText
+          ? { marketing_consent_at: new Date().toISOString(), marketing_consent_text: input.marketingConsentText }
+          : {}),
       })
       .select("*")
       .single();

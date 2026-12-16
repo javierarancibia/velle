@@ -114,6 +114,10 @@ export interface OrderRow {
   confirmation_email_sent_at: string | null;
   processing_email_sent_at: string | null;
   shipped_email_sent_at: string | null;
+  // Accepted offers by email in the order form (migration 0013): when, and
+  // the exact wording shown. Null = no consent.
+  marketing_consent_at?: string | null;
+  marketing_consent_text?: string | null;
   // Migration 0006.
   payment_method: "card" | "cod";
   customer_phone: string | null;
