@@ -19,7 +19,7 @@ export default function CustomerEmailButton({ order, kind }: { order: OrderRow; 
   const router = useRouter();
   const email = CUSTOMER_EMAILS.find((e) => e.kind === kind)!;
   const sentAt = order[email.column] as string | null;
-  const blocker = customerEmailBlocker(order);
+  const blocker = customerEmailBlocker(order, kind);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ tone: "error" | "warning"; text: string } | null>(null);
 

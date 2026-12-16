@@ -137,7 +137,7 @@ export async function sendCustomerEmail(
   kind: CustomerEmailKind,
   options?: { idempotencyKey?: string }
 ): Promise<{ sentAt: string | null }> {
-  const blocker = customerEmailBlocker(order);
+  const blocker = customerEmailBlocker(order, kind);
   if (blocker) throw new Error(blocker);
   const resend = resendClient();
   if (!resend) throw new Error("RESEND_API_KEY no está configurada");

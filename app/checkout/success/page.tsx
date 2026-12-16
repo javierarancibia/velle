@@ -78,7 +78,7 @@ export default async function CheckoutSuccessPage({
           </>
         ) : null}
         <p className="mt-8 text-sm text-muted">
-          {order.customer_email && !isTarjetas ? (
+          {order.customer_email ? (
             <>
               Te hemos enviado el resumen a <span className="text-foreground">{order.customer_email}</span>.{" "}
             </>

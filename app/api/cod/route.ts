@@ -70,7 +70,7 @@ export async function POST(req: Request) {
   // The order is saved either way; a failed email must not lose the sale.
   // Email is optional: without one the customer only hears from us by WhatsApp.
   await Promise.all([
-    order.customer_email && !customerEmailBlocker(order)
+    order.customer_email && !customerEmailBlocker(order, "confirmation")
       ? sendCustomerEmail(order, "confirmation", { idempotencyKey: `order-confirmation/${order.id}` }).catch((err) =>
           console.error(`COD confirmation email failed for ${order.order_number}`, err)
         )

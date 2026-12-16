@@ -1,4 +1,4 @@
-import { designById, EDITION } from "../retrato";
+import { BRAND_NAME, designById, EDITION, PACKS } from "../retrato";
 import type { OrderRow } from "../types";
 import { addressLines, emailLayout, esc, euros, firstName, H1, LABEL, P, signOff, SITE, spanishDate } from "./shared";
 
@@ -10,7 +10,8 @@ export function displayPhone(phone: string | null): string {
 
 // Customer email for a cash-on-delivery order. Wording approved by the
 // owner on 17 Nov 2026: we confirm by WhatsApp, then ship; they pay the
-// courier on delivery.
+// courier on delivery. Tarjetas aromáticas (16 Dec 2026): same email, with
+// their own photo, design, shipping line, real ship date and guarantee.
 export function buildCodOrderEmail(
   order: OrderRow,
   item: { productName: string; variantLabel: string }
@@ -20,8 +21,27 @@ export function buildCodOrderEmail(
   const date = spanishDate(order.created_at);
   const address = addressLines(order);
   const phone = displayPhone(order.customer_phone);
-  const itemLine = `${item.productName} — ${item.variantLabel}`;
   const greeting = name ? `Hola ${name}, ¡gracias por tu pedido!` : "¡Gracias por tu pedido!";
+
+  const p = order.personalization;
+  const tarjetas = p.kind === "tarjetas-aromaticas" ? p : null;
+  // The order total already includes shipping; the item line shows the rest.
+  const shippingCents = tarjetas ? (PACKS[tarjetas.sku]?.shippingCents ?? 0) : 0;
+  const itemCents = (order.amount_total_cents ?? 0) - shippingCents;
+  const itemAmount = euros(itemCents, order.currency);
+  const shippingAmount = shippingCents ? euros(shippingCents, order.currency) : "Gratis";
+  const itemLine = tarjetas
+    ? `${BRAND_NAME} — ${item.variantLabel} · Diseño ${designById(tarjetas.design)?.label ?? tarjetas.design}`
+    : `${item.productName} — ${item.variantLabel}`;
+  const whenText = tarjetas
+    ? `En las próximas horas te escribiremos por WhatsApp al ${phone} para confirmarlo. Enviamos la primera edición a partir del ${EDITION.shipFrom}.`
+    : `En las próximas horas te escribiremos por WhatsApp al ${phone} para confirmarlo. Cuando lo confirmes, lo enviamos y te llega en 24–72 h.`;
+  const hero = tarjetas
+    ? { src: `${SITE}/retrato/email-hero.jpg`, alt: `${BRAND_NAME}: tarjetas aromáticas con retratos de época de tu perro o tu gato` }
+    : { src: `${SITE}/products/jesus-frame/email-hero.jpg`, alt: "La luz que da paz a tu hogar. La Luz de Cristo" };
+  const guarantee = tarjetas
+    ? "si una tarjeta llega dañada, mándanos una foto respondiendo a este email y te la reponemos sin coste. Además tienes 14 días desde la entrega para devolverlo."
+    : "si tu cuadro llega dañado, mándanos una foto respondiendo a este email y te enviamos otro sin coste. Además tienes 14 días desde la entrega para devolverlo.";
 
   const subject = `Tu pedido ${order.order_number} — pago al recibir`;
 
@@ -30,11 +50,11 @@ export function buildCodOrderEmail(
     `
   <tr><td style="padding:16px 32px 0;">
     <h1 style="${H1}">${esc(greeting)}</h1>
-    <p style="margin:14px 0 0;font-size:16px;line-height:1.6;color:#201d1a;">En las próximas horas te escribiremos por WhatsApp al <strong>${esc(phone)}</strong> para confirmarlo. Cuando lo confirmes, lo enviamos y te llega en 24–72 h.</p>
+    <p style="margin:14px 0 0;font-size:16px;line-height:1.6;color:#201d1a;">${esc(whenText).replace(esc(phone), `<strong>${esc(phone)}</strong>`)}</p>
     <p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#201d1a;">Pagarás <strong>${esc(total)}</strong> al repartidor cuando lo recibas.</p>
   </td></tr>
   <tr><td style="padding:24px 32px 0;">
-    <img src="${SITE}/products/jesus-frame/email-hero.jpg" alt="La luz que da paz a tu hogar. La Luz de Cristo" width="496" style="display:block;width:100%;max-width:496px;height:auto;border:0;border-radius:8px;">
+    <img src="${hero.src}" alt="${esc(hero.alt)}" width="496" style="display:block;width:100%;max-width:496px;height:auto;border:0;border-radius:8px;">
   </td></tr>
   <tr><td style="padding:24px 32px 0;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#faf7f2;border:1px solid #e4ddd2;border-radius:8px;">
@@ -43,11 +63,11 @@ export function buildCodOrderEmail(
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:15px;line-height:1.5;color:#201d1a;">
           <tr>
             <td style="padding:6px 0;">${esc(itemLine)}</td>
-            <td align="right" style="padding:6px 0;white-space:nowrap;">${esc(total)}</td>
+            <td align="right" style="padding:6px 0;white-space:nowrap;">${esc(itemAmount)}</td>
           </tr>
           <tr>
             <td style="padding:6px 0;color:#7a746b;">Envío</td>
-            <td align="right" style="padding:6px 0;color:#7a746b;white-space:nowrap;">Gratis</td>
+            <td align="right" style="padding:6px 0;color:#7a746b;white-space:nowrap;">${esc(shippingAmount)}</td>
           </tr>
           <tr>
             <td style="padding:10px 0 0;border-top:1px solid #e4ddd2;font-weight:bold;">A pagar al recibir</td>
@@ -66,7 +86,7 @@ export function buildCodOrderEmail(
       : ""
   }
   <tr><td style="padding:24px 32px 0;">
-    <p style="${P}"><strong>Compras con tranquilidad:</strong> si tu cuadro llega dañado, mándanos una foto respondiendo a este email y te enviamos otro sin coste. Además tienes 14 días desde la entrega para devolverlo. <a href="${SITE}/devoluciones" style="color:#c98b4f;">Ver garantía y devoluciones</a>.</p>
+    <p style="${P}"><strong>Compras con tranquilidad:</strong> ${esc(guarantee)} <a href="${SITE}/devoluciones" style="color:#c98b4f;">Ver garantía y devoluciones</a>.</p>
   </td></tr>
   <tr><td style="padding:24px 32px 32px;">
     <p style="${P}">¿Tienes alguna pregunta o quieres cambiar algo del pedido? Responde a este email o a nuestro WhatsApp y te ayudamos encantados.</p>
@@ -77,17 +97,16 @@ export function buildCodOrderEmail(
   const text = [
     greeting,
     "",
-    `En las próximas horas te escribiremos por WhatsApp al ${phone} para confirmarlo. Cuando lo confirmes, lo enviamos y te llega en 24–72 h.`,
+    whenText,
     `Pagarás ${total} al repartidor cuando lo recibas.`,
     "",
     `Pedido ${order.order_number} · ${date}`,
-    `${itemLine}: ${total}`,
-    "Envío: Gratis",
+    `${itemLine}: ${itemAmount}`,
+    `Envío: ${shippingAmount}`,
     `A pagar al recibir: ${total}`,
     ...(address.length ? ["", "Lo enviamos a:", ...address] : []),
     "",
-    "Si tu cuadro llega dañado, mándanos una foto respondiendo a este email y te enviamos otro sin coste. Tienes 14 días desde la entrega para devolverlo: " +
-      `${SITE}/devoluciones`,
+    `${guarantee.charAt(0).toUpperCase()}${guarantee.slice(1)} ${SITE}/devoluciones`,
     "",
     "¿Alguna pregunta? Responde a este email y te ayudamos encantados.",
     "",

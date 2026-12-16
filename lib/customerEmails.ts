@@ -13,10 +13,14 @@ export function isCustomerEmailKind(value: unknown): value is CustomerEmailKind 
   return CUSTOMER_EMAILS.some((e) => e.kind === value);
 }
 
-// Why an order can't get customer emails, or null if it can. Only the cuadro
-// has customer emails so far (Spanish, cuadro photo).
-export function customerEmailBlocker(order: OrderRow): string | null {
-  if (order.personalization.kind !== "cuadro-jesus") return "Solo hay emails para el cuadro";
+// Why an order can't get a customer email, or null if it can. The cuadro has
+// all three; the tarjetas aromáticas (16 Dec 2026) only the pay-on-delivery
+// confirmation, since "en preparación" and "enviado" still talk about a cuadro.
+export function customerEmailBlocker(order: OrderRow, kind: CustomerEmailKind = "confirmation"): string | null {
+  const kindOk =
+    order.personalization.kind === "cuadro-jesus" ||
+    (order.personalization.kind === "tarjetas-aromaticas" && order.payment_method === "cod" && kind === "confirmation");
+  if (!kindOk) return "Este email solo existe para el cuadro";
   // Cash-on-delivery orders get emails before they are paid (they pay the
   // courier), unless canceled.
   if (order.payment_method === "cod") {
