@@ -20,7 +20,22 @@ Test de 100 € con 3 ángulos. Cada anuncio enlaza a su versión de la página,
 - Decir siempre la fecha de envío (9 de febrero) y que se paga al recibir.
 - No prometer Reyes ni San Valentín: llega después del 9 feb (San Valentín, 14 feb, no está garantizado).
 
-**Formato** (copiado de Drift):
+**Formato del test (decidido el 16 dic 2026): solo imágenes fijas.** Así la única diferencia entre conjuntos es el ángulo, y no hace falta grabar. Los vídeos de abajo quedan para la 2.ª ronda, solo para el ángulo que gane.
+
+**Las 6 imágenes**, cada una en 4:5 (feed) y 9:16 (stories/reels), en `Apps/Las Tarjetas de Don Chucho/Ads/Test enero 2027/`:
+
+| Conjunto | Anuncio | Imagen | Frase |
+|---|---|---|---|
+| A · Regalo | A1 | `A1-regalo` (foto del sobre kraft) | El regalo para quien adora a su perro |
+| A · Regalo | A2 | `A2-razas` (las 6 razas en tarjetas) | ¿Cuál es la suya? |
+| B · Distinto | B1 | `B1-aburridos` (foto del recibidor) | Se acabaron los ambientadores aburridos |
+| B · Distinto | B2 | `B2-capitan` (Bulldog «El Capitán» de cerca) | El ambientador más raro que vas a ver hoy |
+| C · Olor + precio | C1 | `C1-coche` (foto del coche) | Tu coche huele a algodón limpio |
+| C · Olor + precio | C2 | `C2-pack` (foto del pack) | Algodón limpio desde 4,99 € la tarjeta |
+
+Abajo, en todas: «Desde 4,99 € la tarjeta · envío gratis · pagas al recibir» (C2: «Pack 8: unas 8 semanas de aroma · pagas al recibir»). Las fotos llevan «Imagen ilustrativa», como en la página.
+
+**Formato de los vídeos de la 2.ª ronda** (copiado de Drift):
 - Vídeo vertical 9:16 de 8–12 s.
 - Frase en caja blanca arriba, grande, cambia en cada toma.
 - Sin voz, con música suave.
@@ -168,7 +183,7 @@ Test de 100 € con 3 ángulos. Cada anuncio enlaza a su versión de la página,
 - **Campaña y presupuesto:** 1 campaña de ventas con 3 conjuntos de anuncios, uno por ángulo. Presupuesto en cada conjunto (no de campaña), 3 €/día cada uno durante 11 días: ≈ 99 €. Así cada ángulo gasta lo mismo y la comparación es justa.
 - **Conjuntos:**
   - Público: España, 25–60 años, amplio (Advantage+), sin intereses.
-  - Anuncios: 1 vídeo + 1 imagen fija por conjunto.
+  - Anuncios: 2 imágenes fijas por conjunto (tabla de arriba), cada una con su versión 4:5 y 9:16 en el mismo anuncio.
 - **Parámetros de URL:** `utm_source=meta&utm_campaign=donchucho_test&utm_content={{ad.name}}`.
 - **Evento a optimizar:** Compra. Con contrareembolso, Meta cuenta la compra al enviar el formulario. «Pago iniciado» = abrir el formulario.
 - **Cómo leerlo:**
