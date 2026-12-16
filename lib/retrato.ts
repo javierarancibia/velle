@@ -43,8 +43,8 @@ export type RetratoSku = "RETRATO-8" | "RETRATO-4";
 // tarjeta, ver FAQ). El del Pack 8 empuja a elegirlo por algo más que el
 // precio por tarjeta.
 export const PACKS: Record<RetratoSku, { cards: number; styles: string; shippingCents: number; perk: string; badge?: string; isDefault?: boolean }> = {
-  "RETRATO-8": { cards: 8, styles: "4 personajes × 2", shippingCents: 0, perk: "Casi 2 meses de aroma, o coche y casa a la vez", badge: "Mejor valor" },
-  "RETRATO-4": { cards: 4, styles: "4 personajes", shippingCents: 0, perk: "Alrededor de 1 mes de aroma", isDefault: true },
+  "RETRATO-8": { cards: 8, styles: "4 personajes × 2", shippingCents: 0, perk: "Casi 2 meses de aroma, o coche y casa a la vez", badge: "Mejor valor", isDefault: true },
+  "RETRATO-4": { cards: 4, styles: "4 personajes", shippingCents: 0, perk: "Alrededor de 1 mes de aroma" },
 };
 
 // "Envío gratis" o "Envío 4,95 €" para un pack.
@@ -53,10 +53,10 @@ export function shippingText(sku: RetratoSku): string {
   return c === 0 ? "Envío gratis" : `Envío ${eurES(c)}`;
 }
 
-// Orden en la página. Test de enero (15 dic, decisión del dueño): el Pack 4 va
-// primero y elegido por defecto. Menos margen en el primer pedido, a cambio de
-// un precio de entrada más bajo; la apuesta es la recompra.
-export const PACK_ORDER: readonly RetratoSku[] = ["RETRATO-4", "RETRATO-8"];
+// Orden en la página. 16 dic 2026 (decisión del dueño): el Pack 8 va primero y
+// elegido por defecto, por margen (≈16,70 € frente a ≈11,60 € por pedido
+// contrareembolso entregado). Sustituye al Pack 4 por defecto del 15 dic.
+export const PACK_ORDER: readonly RetratoSku[] = ["RETRATO-8", "RETRATO-4"];
 
 // ─── Diseños ───────────────────────────────────────────────
 // Uno por raza o color. Para añadir uno: una línea aquí, su descripción en
