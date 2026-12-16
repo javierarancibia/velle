@@ -411,8 +411,18 @@ export default function RetratoProductClient({ product, variants, photos, angle,
 function PackPreview({ design, sku }: { design: DesignId; sku: RetratoSku }) {
   const d = designById(design) ?? DESIGNS[0];
   const pack = PACKS[sku];
+  // Pack 8 = el mismo juego de 4 personajes, dos veces.
+  const sets = Math.max(1, Math.round(pack.cards / CARD_STYLES.length));
   return (
-    <div className="rounded-lg px-3 pt-4 pb-3" style={{ background: C.cream }}>
+    <div className="relative rounded-lg px-3 pt-4 pb-3" style={{ background: C.cream }}>
+      {sets > 1 ? (
+        <span
+          className="absolute -top-2.5 right-3 z-10 rounded-full px-2.5 py-0.5 text-xs font-semibold text-white"
+          style={{ background: C.red }}
+        >
+          × {sets}
+        </span>
+      ) : null}
       <div className="grid grid-cols-4 gap-2.5 px-1">
         {CARD_STYLES.map((s, i) => (
           <RetratoCard
@@ -427,7 +437,8 @@ function PackPreview({ design, sku }: { design: DesignId; sku: RetratoSku }) {
         ))}
       </div>
       <p className="mt-3 text-center text-sm" style={{ color: C.ink }}>
-        Tu pack: <strong>{d.label}</strong> · {pack.cards} tarjetas ({pack.styles})
+        Tu pack: <strong>{d.label}</strong> ·{" "}
+        {sets > 1 ? `${pack.cards} tarjetas: estas 4, ${sets} veces` : `${pack.cards} tarjetas, una de cada personaje`}
       </p>
     </div>
   );
