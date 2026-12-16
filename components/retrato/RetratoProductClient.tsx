@@ -133,16 +133,14 @@ export default function RetratoProductClient({ product, variants, photos, angle,
     setCodOpen(true);
   }
 
-  // Diferencia real (con envío) entre el pack elegido y el Pack 8, si el
-  // elegido es el pequeño.
+  // Lo que cuesta de más el Pack 8 frente al Pack 4, con envío. Va dentro de
+  // la tarjeta del Pack 8 (16 dic 2026: el recuadro "¿Te pasas al Pack 8?"
+  // ocupaba demasiado).
   const big = packs.find((p) => p.sku === "RETRATO-8");
-  const upgrade =
-    big && selected.sku !== big.sku
-      ? {
-          sku: big.sku,
-          extraCents:
-            big.variant.price_cents + PACKS[big.sku].shippingCents - (selected.variant.price_cents + PACKS[selected.sku].shippingCents),
-        }
+  const small = packs.find((p) => p.sku === "RETRATO-4");
+  const bigExtraCents =
+    big && small
+      ? big.variant.price_cents + PACKS[big.sku].shippingCents - (small.variant.price_cents + PACKS[small.sku].shippingCents)
       : null;
   const buttonLabel = `Pedir · pago al recibir · ${eurES(price)}`;
   const activePhoto = photoIndex === null ? null : photos[photoIndex];
@@ -293,6 +291,8 @@ export default function RetratoProductClient({ product, variants, photos, angle,
               {packs.map(({ sku: s, variant }) => {
                 const pack = PACKS[s];
                 const isSel = s === sku;
+                // El pack con insignia (Pack 8) resalta aunque no esté elegido.
+                const featured = Boolean(pack.badge);
                 return (
                   <button
                     key={s}
@@ -301,7 +301,10 @@ export default function RetratoProductClient({ product, variants, photos, angle,
                     aria-checked={isSel}
                     onClick={() => setSku(s)}
                     className="relative w-full rounded-lg px-4 py-4 flex items-center gap-3 text-left"
-                    style={{ border: `${isSel ? 2 : 1}px solid ${isSel ? C.teal : C.line}`, background: isSel ? "#eef3f1" : "white" }}
+                    style={{
+                      border: `${isSel || featured ? 2 : 1}px solid ${isSel ? C.teal : featured ? C.mustard : C.line}`,
+                      background: isSel ? "#eef3f1" : featured ? "#fbf3e2" : "white",
+                    }}
                   >
                     {pack.badge ? (
                       <span className="absolute -top-2.5 right-4 rounded-full px-2 py-0.5 text-[10px] uppercase tracking-wide text-white" style={{ background: C.red }}>
@@ -319,6 +322,11 @@ export default function RetratoProductClient({ product, variants, photos, angle,
                       <span className="block text-xs mt-1" style={{ color: pack.shippingCents === 0 ? C.teal : undefined, fontWeight: pack.shippingCents === 0 ? 600 : undefined, opacity: pack.shippingCents === 0 ? 1 : 0.7 }}>
                         {pack.perk}
                       </span>
+                      {featured && bigExtraCents !== null && bigExtraCents > 0 ? (
+                        <span className="block text-xs mt-1 font-semibold" style={{ color: C.red }}>
+                          El doble de tarjetas por solo {eurES(bigExtraCents)} más
+                        </span>
+                      ) : null}
                     </span>
                     <span className="text-right flex-shrink-0">
                       <span className="block font-medium">{eurES(variant.price_cents)}</span>
@@ -331,18 +339,6 @@ export default function RetratoProductClient({ product, variants, photos, angle,
                 );
               })}
             </div>
-            {/* Empujón al Pack 8 por lo que da, no solo por el precio por tarjeta. */}
-            {upgrade ? (
-              <div className="mt-3 rounded-lg px-4 py-3 text-sm leading-snug" style={{ background: "#fbf3e2", border: `1px dashed ${C.mustard}` }}>
-                <p>
-                  <strong>¿Te pasas al Pack 8?</strong> Por {eurES(upgrade.extraCents)} más tienes el doble de tarjetas: casi 2 meses de aroma, o una para
-                  el coche y otra para casa a la vez. Y el envío es gratis.
-                </p>
-                <button type="button" onClick={() => setSku(upgrade.sku)} className="mt-2 font-semibold underline underline-offset-2" style={{ color: C.teal }}>
-                  Cambiar al Pack 8
-                </button>
-              </div>
-            ) : null}
           </fieldset>
 
           {/* Diseño */}
@@ -401,11 +397,38 @@ export default function RetratoProductClient({ product, variants, photos, angle,
           onClose={() => setCodOpen(false)}
           shippingCents={PACKS[selected.sku].shippingCents}
           extra={{ productSlug: RETRATO_SLUG, design }}
-          detail={`Diseño: ${designById(design)?.label ?? design} · ${PACKS[selected.sku].cards} tarjetas`}
           note={`Enviamos la primera edición a partir del ${EDITION.shipFromShort}.`}
           noCanarias
+          preview={<PackPreview design={design} sku={selected.sku} />}
         />
       ) : null}
+    </div>
+  );
+}
+
+// Las 4 tarjetas del diseño elegido, arriba del formulario de pedido, para
+// que se vea qué llega (16 dic 2026).
+function PackPreview({ design, sku }: { design: DesignId; sku: RetratoSku }) {
+  const d = designById(design) ?? DESIGNS[0];
+  const pack = PACKS[sku];
+  return (
+    <div className="rounded-lg px-3 pt-4 pb-3" style={{ background: C.cream }}>
+      <div className="grid grid-cols-4 gap-2.5 px-1">
+        {CARD_STYLES.map((s, i) => (
+          <RetratoCard
+            key={s.id}
+            style={s.id}
+            title={d.title}
+            illustration={illustrationFor(d.id, s.id)}
+            alt={`${d.label}, ${s.label}`}
+            sizes="90px"
+            className={i % 2 ? "rotate-2" : "-rotate-2"}
+          />
+        ))}
+      </div>
+      <p className="mt-3 text-center text-sm" style={{ color: C.ink }}>
+        Tu pack: <strong>{d.label}</strong> · {pack.cards} tarjetas ({pack.styles})
+      </p>
     </div>
   );
 }

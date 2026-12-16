@@ -25,6 +25,8 @@ interface Props {
   note?: string;
   // No shipping to Canarias (tarjetas aromáticas).
   noCanarias?: boolean;
+  // Picture of what's being ordered, above the "No pagas nada ahora" box.
+  preview?: React.ReactNode;
 }
 
 // Pack size from the variant label ("1 cuadro", "3 cuadros", "Pack 4").
@@ -82,6 +84,7 @@ export default function CodOrderForm({
   detail,
   note,
   noCanarias = false,
+  preview,
 }: Props) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
@@ -220,6 +223,8 @@ export default function CodOrderForm({
             ×
           </button>
         </div>
+
+        {preview ? <div className="mt-4">{preview}</div> : null}
 
         <p className="mt-4 rounded-lg bg-[#f3ece1] px-4 py-3 text-sm leading-relaxed">
           No pagas nada ahora. Te escribimos por WhatsApp para confirmar y pagas <strong>{price}</strong> al repartidor
