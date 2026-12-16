@@ -1,5 +1,19 @@
 # Velle — TODO
 
+## Las Tarjetas de Don Chucho — test de enero (6–16 ene 2027)
+
+Estado al 16 dic 2026: la página vende solo con pago al recibir (Pack 8 por defecto, 39,95 €; Pack 4 29,95 €; envío gratis), con correo de confirmación y la casilla de ofertas por email. Los 4 anuncios estáticos (2 avatares) están en `Apps/Las Tarjetas de Don Chucho/Ads/Test enero 2027/`. El plan completo está en `docs/marketing/ads-las-tarjetas-de-don-chucho-2027-01.md`.
+
+- [ ] Foto del labrador en el coche para el anuncio 1b. fal.ai se quedó sin saldo el 16 dic. Recargar y lanzar la escena `coche-labrador` (`node --env-file=.env.local scripts/retrato/fal-generate.mjs fotos --escena coche-labrador --tarjetas scripts/retrato/out/card-labrador-alpino.png --n 2`, ≈0,13 $), o generarla en Gemini. Después rehacer la imagen 1b.
+- [ ] Montar la campaña en Meta, a mano (el dueño): 1 campaña de ventas, 2 conjuntos a 4,50 €/día, del 6 al 16 de enero, con 2 anuncios cada uno. Los pasos están en el plan.
+- [ ] Revisar la campaña por la API (solo lectura) antes del 6 de enero: enlaces, textos, presupuestos y fechas.
+- [ ] Durante el test: confirmar por WhatsApp cada pedido contrareembolso y comparar con las compras que cuenta Meta.
+- [ ] Al terminar (17 ene): leer CTR, CPM, coste por clic, coste por formulario abierto y coste por pedido de cada avatar. Después, el correo de "confirmar o cancelar" a los que pidieron.
+- [ ] Antes de mandar la primera oferta por email: enlace para darse de baja que funcione.
+- [ ] Si hay envíos: adaptar a las tarjetas los correos "en preparación" y "enviado" (hoy solo existen para el cuadro).
+- [ ] Guardar en git los informes de investigación del 15 dic (`docs/marketing/*-2026-12-15.html`, `marca-cliente.json`).
+- [ ] 2.ª ronda: el avatar "Quien regala" y los vídeos del ángulo que gane (guiones en el anexo del plan).
+
 ## Cash on delivery (contrareembolso) — live 17 Nov 2026
 
 Built a day early (user's call, 17 Nov). "Pagar al recibir" is the main button; card/Bizum is the white button under it. No surcharge (same price as card). Orders are confirmed by WhatsApp and entered by hand on the warehouse page.
