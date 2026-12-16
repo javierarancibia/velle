@@ -319,7 +319,7 @@ export default function RetratoProductClient({ product, variants, photos, angle,
                       <span className="block text-xs opacity-70 mt-0.5">
                         {pack.cards} tarjetas · {pack.styles}
                       </span>
-                      <span className="block text-xs mt-1" style={{ color: pack.shippingCents === 0 ? C.teal : undefined, fontWeight: pack.shippingCents === 0 ? 600 : undefined, opacity: pack.shippingCents === 0 ? 1 : 0.7 }}>
+                      <span className="block text-xs mt-1" style={{ color: featured ? C.teal : undefined, fontWeight: featured ? 600 : undefined, opacity: featured ? 1 : 0.7 }}>
                         {pack.perk}
                       </span>
                       {featured && bigExtraCents !== null && bigExtraCents > 0 ? (
@@ -569,7 +569,7 @@ function Sections({ photos }: { photos: Photo[] }) {
           <ul className="mt-4 space-y-1.5 text-sm">
             <li>✓ Llega en un sobre, listo para regalar</li>
             <li>✓ 4 personajes de su raza: uno nuevo cada semana</li>
-            <li>✓ Envío gratis con el Pack 8 y pago al recibir</li>
+            <li>✓ Envío gratis y pago al recibir</li>
           </ul>
         </div>
       </section>
@@ -636,7 +636,7 @@ function Sections({ photos }: { photos: Photo[] }) {
           </p>
           <ul className="mt-3 space-y-1.5">
             <li>
-              ✓ Envío a España peninsular y Baleares: {eurES(PACKS["RETRATO-4"].shippingCents)} con el Pack 4, gratis con el Pack 8.
+              ✓ Envío gratis a España peninsular y Baleares.
             </li>
             <li>✓ Con seguimiento, en un sobre. Pagas al repartidor al recibirlo.</li>
             <li>✓ Envío a partir del {EDITION.shipFrom}.</li>

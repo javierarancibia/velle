@@ -37,14 +37,14 @@ export const EDITION = {
 export type RetratoSku = "RETRATO-8" | "RETRATO-4";
 
 // shippingCents: lo que paga el cliente por el envío, sumado al importe a
-// pagar al recibir (15 dic, decisión del dueño: 4,95 € en el Pack 4, gratis
-// en el Pack 8).
+// pagar al recibir. 16 dic 2026 (decisión del dueño): envío gratis en los dos
+// packs; el Pack 4 pasa de 24,95 € + 4,95 € de envío a 29,95 € (migración 0012).
 // perk: lo que da el pack más allá del precio (duración real: ~1 semana por
 // tarjeta, ver FAQ). El del Pack 8 empuja a elegirlo por algo más que el
 // precio por tarjeta.
 export const PACKS: Record<RetratoSku, { cards: number; styles: string; shippingCents: number; perk: string; badge?: string; isDefault?: boolean }> = {
   "RETRATO-8": { cards: 8, styles: "4 personajes × 2", shippingCents: 0, perk: "Casi 2 meses de aroma, o coche y casa a la vez", badge: "Mejor valor" },
-  "RETRATO-4": { cards: 4, styles: "4 personajes", shippingCents: 495, perk: "Alrededor de 1 mes de aroma", isDefault: true },
+  "RETRATO-4": { cards: 4, styles: "4 personajes", shippingCents: 0, perk: "Alrededor de 1 mes de aroma", isDefault: true },
 };
 
 // "Envío gratis" o "Envío 4,95 €" para un pack.
@@ -164,7 +164,7 @@ export const HERO_BULLETS = [
   "Huele a algodón limpio en el coche, el armario o el recibidor, también si tienes perro",
   "Unas 8 semanas de aroma con el Pack 8: cada semana, un personaje nuevo",
   "El regalo para quien adora a su perro o a su gato, en un sobre listo para regalar",
-  "Desde {porTarjeta} la tarjeta, con envío gratis en el Pack 8",
+  "Desde {porTarjeta} la tarjeta, con envío gratis",
 ] as const;
 
 // benefit: el beneficio que se lee sobre cada foto de la galería (estilo
