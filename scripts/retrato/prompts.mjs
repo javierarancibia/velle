@@ -47,6 +47,8 @@ const KEEP_MANY = KEEP.replace("the provided card image", "the provided card ima
 
 export const SCENES = {
   coche: `A small printed air-freshener card hanging by its cord from a car's rear-view mirror, seen from the passenger seat, sunny Spanish street blurred through the windscreen. ${KEEP}`,
+  // Anuncio 1a del test de enero (avatar "coche con perro", 16 dic 2026).
+  "coche-labrador": `A small printed air-freshener card hanging by its cord from a car's rear-view mirror, in sharp focus in the foreground. In the back seat, softly out of focus, a happy, slightly wet yellow Labrador sits on a seat cover after a walk in the countryside, a few muddy paw prints on the cover. Seen from the front passenger seat. Sunny Spanish countryside through the windows. ${KEEP}`,
   armario: `A small printed scented card hanging from a wooden hanger rail inside an open wardrobe among neatly hung linen shirts and knitwear. ${KEEP}`,
   recibidor: `A small printed scented card hanging from a coat hook in a bright Mediterranean entryway, a dog lead and a straw hat on the next hooks. ${KEEP}`,
   pack: `Flat lay on a warm linen tablecloth: the printed scented cards fanned out next to a kraft paper envelope with a wax seal, a sprig of dried flowers. Top-down view. ${KEEP_MANY}`,

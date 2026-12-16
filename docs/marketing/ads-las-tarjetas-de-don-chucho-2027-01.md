@@ -1,6 +1,6 @@
 # Anuncios · Las Tarjetas de Don Chucho · test 6–16 ene 2027
 
-Test de 100 € con 3 ángulos. Cada anuncio enlaza a su versión de la página, que repite el mismo titular.
+Test de ≈99 € con **2 avatares** (decidido el 16 dic 2026: con tan poco presupuesto, pocos ángulos muy definidos). Cada anuncio enlaza a su versión de la página, que repite su titular.
 
 **Qué mide (decisión del dueño, 16 dic 2026):** si hay interés en el producto. Se pide con pago al recibir (contrareembolso) solo durante el test, para medir CTR, CPM, coste por clic y coste por pedido. El lanzamiento real será con pago por adelantado.
 
@@ -20,28 +20,116 @@ Test de 100 € con 3 ángulos. Cada anuncio enlaza a su versión de la página,
 - Decir siempre la fecha de envío (9 de febrero) y que se paga al recibir.
 - No prometer Reyes ni San Valentín: llega después del 9 feb (San Valentín, 14 feb, no está garantizado).
 
-**Formato del test (decidido el 16 dic 2026): solo imágenes fijas.** Así la única diferencia entre conjuntos es el ángulo, y no hace falta grabar. Los vídeos de abajo quedan para la 2.ª ronda, solo para el ángulo que gane.
+**Formato: solo imágenes fijas**, cada una en 4:5 (feed) y 9:16 (stories/reels), en `Apps/Las Tarjetas de Don Chucho/Ads/Test enero 2027/`. En todas: marca arriba, gancho en caja blanca, 3 beneficios del aroma encima del precio y «Desde 4,99 € la tarjeta · envío gratis · pagas al recibir». La foto lleva «Imagen ilustrativa», como en la página.
 
-**Las 6 imágenes**, cada una en 4:5 (feed) y 9:16 (stories/reels), en `Apps/Las Tarjetas de Don Chucho/Ads/Test enero 2027/`:
-
-| Conjunto | Anuncio | Imagen | Frase |
-|---|---|---|---|
-| A · Regalo | A1 | `A1-regalo` (foto del sobre kraft) | El regalo para quien adora a su perro |
-| A · Regalo | A2 | `A2-razas` (las 6 razas en tarjetas) | ¿Cuál es la suya? |
-| B · Distinto | B1 | `B1-aburridos` (foto del recibidor) | Se acabaron los ambientadores aburridos |
-| B · Distinto | B2 | `B2-capitan` (Bulldog «El Capitán» de cerca) | El ambientador más raro que vas a ver hoy |
-| C · Olor + precio | C1 | `C1-coche` (foto del coche) | Tu coche huele a algodón limpio |
-| C · Olor + precio | C2 | `C2-pack` (foto del pack) | Algodón limpio desde 4,99 € la tarjeta |
-
-En todas, encima del precio, los beneficios del aroma: «✓ Ambientador con aroma a algodón limpio ✓ Cada tarjeta perfuma alrededor de 1 semana ✓ Para el coche, el armario o la entrada». Abajo: «Desde 4,99 € la tarjeta · envío gratis · pagas al recibir» (C2: «Pack 8: unas 8 semanas de aroma · pagas al recibir»). Las fotos llevan «Imagen ilustrativa», como en la página.
-
-**Formato de los vídeos de la 2.ª ronda** (copiado de Drift):
-- Vídeo vertical 9:16 de 8–12 s.
-- Frase en caja blanca arriba, grande, cambia en cada toma.
-- Sin voz, con música suave.
-- El retrato muy de cerca en algún momento: es lo que nadie más tiene.
+**«Quien regala» queda fuera:** el test empieza justo después de Reyes y el producto llega desde el 9 de febrero; no hay fecha de regalo que empuje. 2.ª ronda.
 
 ---
+
+## Avatar 1 · «La del coche con perro»
+
+**Quién:** mujer de 30–55 años con un perro mediano o grande (tipo labrador) que lleva en el coche al campo, la playa o el veterinario.
+**Dolor:** el coche huele a perro mojado y ella ya ni lo nota («te acostumbras tanto al olor que ya no sabes si se nota», reseña de Amazon); los ambientadores de pino huelen poco y duran nada (queja n.º 1 de la categoría).
+**Deseo:** subir a alguien al coche sin apuro, y que además quede bonito.
+**Cómo hablarle:** con sus palabras: «perro mojado», «después del campo», «quien se sube a tu coche». Perfuma; nunca prometer que elimina el olor.
+
+**Enlace:** `https://velle.es/products/tarjetas-aromaticas?angulo=olor`
+
+**Texto principal**
+
+> Tú ya no notas a qué huele tu coche. Quien se sube, sí. 🐾
+>
+> Después del campo, la playa o el veterinario, cuelga una tarjeta del retrovisor: aroma a algodón limpio y tu perro retratado como un personaje de época.
+>
+> ✔️ Cada tarjeta perfuma alrededor de una semana
+> ✔️ Pack 8: unas 8 semanas, con 4 personajes distintos
+> ✔️ Envío gratis · pagas al recibir
+>
+> Primera edición: envíos desde el 9 de febrero.
+
+**Titular:** Tu coche, oliendo a algodón limpio
+**Descripción:** Desde 4,99 € la tarjeta · pagas al recibir
+**Botón:** Comprar
+
+| Anuncio | Imagen | Gancho en la imagen |
+|---|---|---|
+| 1a | `1a-coche-quien-se-sube` (foto del coche con la tarjeta del teckel en el retrovisor) | Tú ya no notas a qué huele tu coche. Quien se sube, sí. |
+| 1b | `1b-coche-perro-mojado` (Labrador «El Alpino» de cerca, fondo verde) | Algodón limpio en el coche, también los días de perro mojado |
+
+Beneficios en la imagen: «Aroma a algodón limpio para tu coche · Cada tarjeta perfuma alrededor de 1 semana · Del retrovisor o del reposacabezas».
+
+Pendiente: foto de un coche con un labrador detrás y la tarjeta colgada, para el 1b (escena `coche-labrador` en scripts/retrato/prompts.mjs; fal.ai sin saldo el 16 dic).
+
+---
+
+## Avatar 2 · «La fan de su raza»
+
+**Quién:** dueña de un teckel o un bulldog francés, las razas con más «orgullo de raza». Compra tazas, calcetines y cosas de su raza; en Google se busca «ambientador coche perro salchicha».
+**Dolor:** lo que venden para perros es genérico (huellas, siluetas); nada se parece a *su* raza.
+**Deseo:** presumir de su raza con algo que nadie más tiene, y que le pregunten.
+**Cómo hablarle:** como alguien de su grupo, con humor suave y jerga de raza («salchicha», «frenchie», «en casa manda él»). El retrato muy de cerca: es lo que nadie más tiene.
+
+**Público del conjunto:** España, 25–60, amplio, con sugerencias de intereses en Teckel y Bulldog francés.
+
+### 2a · Teckel
+
+**Enlace:** `https://velle.es/products/tarjetas-aromaticas?angulo=raza&raza=teckel` (la página abre con el teckel elegido)
+
+> Si tienes un teckel, ya sabes quién manda en casa. Y en el coche. 🐶
+>
+> Tu teckel retratado como un personaje de época, en un ambientador con aroma a algodón limpio. Nada de huellas ni siluetas de siempre.
+>
+> ✔️ 4 personajes de tu raza en cada pack: El Alpino, Tarde de invierno, El Capitán y Boina y café
+> ✔️ Cada tarjeta perfuma alrededor de una semana
+> ✔️ Envío gratis · pagas al recibir
+>
+> Primera edición: envíos desde el 9 de febrero.
+
+**Titular:** Tu teckel, vestido de personaje · **Descripción:** Desde 4,99 € la tarjeta · pagas al recibir · **Botón:** Comprar
+**Imagen:** `2a-raza-teckel` (Teckel «Boina y café» de cerca, fondo tostado) · Gancho: «Si tienes un teckel, ya sabes quién manda en tu coche».
+
+### 2b · Bulldog francés
+
+**Enlace:** `https://velle.es/products/tarjetas-aromaticas?angulo=raza&raza=bulldog-frances`
+
+> Tu frenchie, de capitán. Y tu coche, oliendo a algodón limpio. ⚓
+>
+> Tu bulldog francés retratado como un personaje de época, en un ambientador que nadie más tiene.
+>
+> ✔️ 4 personajes de tu raza en cada pack: El Alpino, Tarde de invierno, El Capitán y Boina y café
+> ✔️ Cada tarjeta perfuma alrededor de una semana
+> ✔️ Envío gratis · pagas al recibir
+>
+> Primera edición: envíos desde el 9 de febrero.
+
+**Titular:** Tu frenchie, de capitán · **Descripción:** Desde 4,99 € la tarjeta · pagas al recibir · **Botón:** Comprar
+**Imagen:** `2b-raza-frenchie` (Bulldog «El Capitán» de cerca, fondo verde azulado) · Gancho: «Tu frenchie, de capitán. Y tu coche, oliendo a algodón limpio».
+
+Beneficios en las imágenes 2a y 2b: «Los 4 personajes de tu raza en cada pack · Aroma a algodón limpio, 1 semana cada una · Para el coche, el armario o la entrada».
+
+---
+
+## Montaje del test (pasos en Meta cuando toque)
+
+- **Campaña y presupuesto:** 1 campaña de ventas con 2 conjuntos de anuncios, uno por avatar. Presupuesto en cada conjunto (no de campaña), 4,50 €/día cada uno durante 11 días (6–16 ene): ≈ 99 € en total. Así cada avatar gasta lo mismo (≈50 €) y la comparación es justa.
+- **Conjuntos:**
+  - Conjunto 1 (coche con perro): España, 25–60 años, amplio (Advantage+), sin intereses. Anuncios 1a y 1b.
+  - Conjunto 2 (fan de su raza): igual, con sugerencias de intereses Teckel y Bulldog francés. Anuncios 2a y 2b, cada uno con su enlace de raza.
+  - Cada anuncio lleva su versión 4:5 y 9:16.
+- **Parámetros de URL:** `utm_source=meta&utm_campaign=donchucho_test&utm_content={{ad.name}}`.
+- **Evento a optimizar:** Compra. Con contrareembolso, Meta cuenta la compra al enviar el formulario. «Pago iniciado» = abrir el formulario.
+- **Cómo leerlo:**
+  - Con 100 € habrá pocos pedidos. Por eso, para cada avatar, hay que mirar también el CTR de enlace, el CPM, el coste por clic y el coste por formulario abierto.
+  - Gana el avatar con mejor coste por pedido. Si hay muy pocos pedidos para comparar, el de mejor coste por formulario abierto.
+  - Comparar las compras de Meta con los pedidos confirmados por WhatsApp: Meta cuenta también los que luego se rechazan.
+  - **Referencia de margen** (lanzamiento con pago anticipado, antes de anuncios): ≈14,75 € por Pack 4 y ≈19,65 € por Pack 8. El coste por pedido del test sale optimista: con pago anticipado pide menos gente.
+
+
+---
+
+## Anexo · versión anterior (3 ángulos genéricos, descartada el 16 dic 2026)
+
+Se guarda por los guiones de vídeo, útiles para la 2.ª ronda. Sus imágenes están en `_descartado-3-angulos/`.
 
 ## A · Regalo
 
@@ -178,16 +266,3 @@ En todas, encima del precio, los beneficios del aroma: «✓ Ambientador con aro
 - **Lujo barato:** «Huele a tienda bonita. Desde 4,99 € la tarjeta.»
 - **Gatos:** «Tu gato no va a ir en el coche. Pero su retrato sí.»
 
-## Montaje del test (pasos en Meta cuando toque)
-
-- **Campaña y presupuesto:** 1 campaña de ventas con 3 conjuntos de anuncios, uno por ángulo. Presupuesto en cada conjunto (no de campaña), 3 €/día cada uno durante 11 días: ≈ 99 €. Así cada ángulo gasta lo mismo y la comparación es justa.
-- **Conjuntos:**
-  - Público: España, 25–60 años, amplio (Advantage+), sin intereses.
-  - Anuncios: 2 imágenes fijas por conjunto (tabla de arriba), cada una con su versión 4:5 y 9:16 en el mismo anuncio.
-- **Parámetros de URL:** `utm_source=meta&utm_campaign=donchucho_test&utm_content={{ad.name}}`.
-- **Evento a optimizar:** Compra. Con contrareembolso, Meta cuenta la compra al enviar el formulario. «Pago iniciado» = abrir el formulario.
-- **Cómo leerlo:**
-  - Con 100 € habrá pocos pedidos. Por eso, para cada ángulo, hay que mirar también el CTR de enlace, el CPM, el coste por clic y el coste por formulario abierto.
-  - Gana el ángulo con mejor coste por pedido. Si hay muy pocos pedidos para comparar, el de mejor coste por formulario abierto.
-  - Comparar las compras de Meta con los pedidos confirmados por WhatsApp: Meta cuenta también los que luego se rechazan.
-  - **Referencia de margen** (lanzamiento con pago anticipado, antes de anuncios): ≈14,75 € por Pack 4 y ≈19,65 € por Pack 8. El coste por pedido del test sale optimista: con pago anticipado pide menos gente.
