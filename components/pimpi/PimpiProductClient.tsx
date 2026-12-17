@@ -51,8 +51,8 @@ const PHOTOS: { src: string; alt: string; say: string; chips: string[] }[] = [
     chips: [`${PIMPI_PACKS["PIMPI-KIT"].boxes * PIMPI_BOX.stars} estrellas`, PIMPI_PADS.label, "Envío gratis"],
   },
   {
-    src: "/pimpi/telefono.webp",
-    alt: "Chico con bigote y gafas naranjas hablando por un móvil de tapa, con estrellas rosas en la cara",
+    src: "/pimpi/chico.webp",
+    alt: "Chico riendo con los ojos cerrados y camisa estampada, con tres estrellas rosas en la cara",
     say: "Un grano no es para tanto",
     chips: ["Absorbe", "Protege", "Manos fuera"],
   },
@@ -61,6 +61,12 @@ const PHOTOS: { src: string; alt: string; say: string; chips: string[] }[] = [
     alt: "Caja rosa de Pimpi junto a una lámina de estrellas rosas",
     say: `${PIMPI_BOX.stars} estrellas en cada caja`,
     chips: ["Hidrocoloide", "Sin perfume", "Para todo tipo de piel"],
+  },
+  {
+    src: "/pimpi/chicle.webp",
+    alt: "Chica con pelo corto, gafas blancas de gato y un globo de chicle, con estrellas rosas en la frente y la mejilla",
+    say: "Póntela y sigue con tu día",
+    chips: ["Fina", "Se queda puesta", "Sin perfume"],
   },
   {
     src: "/pimpi/barcelona.webp",

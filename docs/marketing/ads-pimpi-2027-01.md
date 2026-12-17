@@ -16,7 +16,7 @@ Test de demanda de ≈25 € (decidido el 17 dic 2026): ¿hay gente en España q
 
 **Imágenes** (4:5 y 9:16), en `Apps/Pimpi/Ads/Test enero 2027/`. En todas: foto arriba, logo Pimpi, pegatina lima «Kit Pimpi · 24,95 € · 84 estrellas + 40 discos», gancho grande, botón «Resérvalo sin pagar» y «Envío gratis». En 9:16, lo importante queda fuera de las franjas que tapan los Reels.
 
-**Enlace (los tres anuncios):**
+**Enlace (los cuatro anuncios):**
 `https://velle.es/products/parches-pimpi?utm_source=meta&utm_campaign=pimpi_test&utm_content={{ad.name}}`
 Cada reserva guarda los utm: el email de aviso dice qué anuncio la trajo.
 
@@ -34,7 +34,7 @@ Cada reserva guarda los utm: el email de aviso dice qué anuncio la trajo.
 
 **Titular:** Parches de estrella para granos · **Descripción:** Resérvalo sin pagar · envío gratis · **Botón:** Más información
 
-## P2 · «Un grano no es para tanto.» (foto: chico al teléfono con estrellas, logo azul sobre gris, fondo rosa)
+## P2 · «Un grano no es para tanto.» (foto: chico riendo con estrellas sobre fondo naranja, franja rosa)
 
 > Un grano no es para tanto. 💫
 >
@@ -58,13 +58,25 @@ Cada reserva guarda los utm: el email de aviso dice qué anuncio la trajo.
 
 **Titular:** El Kit Pimpi · **Descripción:** 84 estrellas + 40 discos · resérvalo sin pagar · **Botón:** Más información
 
+## P4 · «Póntela y sigue con tu día.» (foto: chica con gafas blancas y chicle, fondo rosa, franja azul)
+
+> Póntela y sigue con tu día. ⭐
+>
+> Pimpi son estrellas de hidrocoloide con ácido salicílico y árbol de té, finas y sin perfume. Absorben, protegen el grano y te ayudan a no tocarlo.
+>
+> ✔️ Kit Pimpi: 84 estrellas + 40 discos limpiadores, 24,95 €
+> ✔️ Envío gratis
+> ✔️ Resérvalo sin pagar
+
+**Titular:** Estrellas para granos · **Descripción:** Resérvalo sin pagar · envío gratis · **Botón:** Más información
+
 ---
 
 ## Montaje del test (pasos en Meta; el dueño hace los cambios a mano)
 
 - **Campaña:** objetivo Clientes potenciales (leads), con conversiones en el sitio web y el evento **Lead** del píxel (se envía al guardar la reserva).
 - **Conjunto:** 1 solo, 5 €/día del 7 al 11 ene (≈25 €). España, **18–34 años**, amplio (Advantage+), sin intereses. Ubicaciones automáticas.
-- **Anuncios:** P1, P2 y P3, cada uno con su versión 4:5 y 9:16.
+- **Anuncios:** P1, P2, P3 y P4, cada uno con su versión 4:5 y 9:16.
 - **Parámetros de URL:** los del enlace de arriba.
 - **Cómo leerlo (~12 ene):** coste por reserva.
   - ≤ 2–3 €: sigue, y se prepara un lote pequeño.
