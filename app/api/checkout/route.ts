@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Variant not found for this product" }, { status: 404 });
   }
   if (saleVariantClosed(variant)) {
-    return NextResponse.json({ error: "La rebaja de Navidad ha terminado" }, { status: 410 });
+    return NextResponse.json({ error: "La rebaja de Reyes ha terminado" }, { status: 410 });
   }
 
   if (personalization.kind !== productSlug) {

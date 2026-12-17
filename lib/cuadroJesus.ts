@@ -15,8 +15,8 @@ export const SIZE_LABEL = "17,5 × 23,5 cm";
 export const COMPARE_AT_CENTS = 5990;
 export const HAPPY_CUSTOMERS = "+500";
 
-// ─── Rebaja de Navidad (17 dic 2026) ───────────────────────
-// Solo en /navidad, para los antiguos clientes (WhatsApp uno a uno). Las
+// ─── Rebaja de Reyes (17 dic 2026) ─────────────────────────
+// Solo en /reyes, para los antiguos clientes (WhatsApp uno a uno). Las
 // variantes con este prefijo de SKU (migración 0014) no salen en la página
 // normal ni en la home, y /api/cod y /api/checkout las rechazan después de
 // endsAt. `regularCents`: el precio normal de cada pack, el que se tacha
@@ -24,9 +24,12 @@ export const HAPPY_CUSTOMERS = "+500";
 // sin cambios desde noviembre).
 export const SALE = {
   skuPrefix: "CUADRO-REBAJA-",
-  path: "/navidad",
+  path: "/reyes",
   endsAt: "2027-01-06T23:59:59+01:00",
   endsLabel: "6 de enero",
+  // Último día para pedir y que llegue antes de Reyes (entrega 24–72 h desde
+  // Valencia). Provisional: confirmar con Beeping.
+  orderByLabel: "2 de enero",
   regularCents: { 1: 4490, 2: 7990, 3: 8980 } as Record<number, number>,
 };
 

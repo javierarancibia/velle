@@ -10,8 +10,8 @@ const BANNERS: Record<string, { text: string; cta: string; href: string }> = {
     cta: "COMPRAR AHORA",
     href: "/products/cuadro-jesus#comprar",
   },
-  "/navidad": {
-    text: "REBAJA DE NAVIDAD PARA CLIENTES · HASTA EL 6 DE ENERO · ENVÍO GRATIS",
+  "/reyes": {
+    text: "REBAJA DE REYES PARA CLIENTES · HASTA EL 6 DE ENERO · ENVÍO GRATIS",
     cta: "VER PACKS",
     href: "#comprar",
   },

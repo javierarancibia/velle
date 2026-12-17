@@ -11,7 +11,7 @@ import type { ProductRow, ProductVariantRow } from "@/lib/types";
 interface Props {
   product: ProductRow;
   variants: ProductVariantRow[]; // ordered by price_cents ascending
-  // /navidad (17 Dec 2026): the variants are the sale ones, and every
+  // /reyes (17 Dec 2026): the variants are the sale ones, and every
   // struck-through price is that pack's regular price (SALE.regularCents).
   sale?: boolean;
 }
@@ -470,13 +470,13 @@ export default function CuadroJesusProductClient({ product, variants, sale = fal
             <span className="text-lg text-muted line-through">{eur(sale ? SALE.regularCents[1] : COMPARE_AT_CENTS)}</span>
             <span className="text-2xl text-[#9b2c1f]">{price(single)}</span>
             <span className="rounded px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-white bg-[#c98b4f]">
-              {sale ? "Rebaja de Navidad" : "Más vendido"}
+              {sale ? "Rebaja de Reyes" : "Más vendido"}
             </span>
           </div>
           {sale ? (
             <p className="mt-3 rounded-lg bg-[#fbf0e4] px-4 py-3 text-sm leading-relaxed">
-              <strong>Rebaja de Navidad para nuestros clientes</strong>, hasta el {SALE.endsLabel}. Un regalo con
-              mucho significado para alguien de tu familia.
+              <strong>Rebaja de Reyes para nuestros clientes</strong>, hasta el {SALE.endsLabel}. Pidiendo hasta el{" "}
+              {SALE.orderByLabel}, te llega antes de Reyes: un regalo con mucho significado para alguien de tu familia.
             </p>
           ) : null}
 

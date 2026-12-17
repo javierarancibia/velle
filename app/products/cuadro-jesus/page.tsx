@@ -15,7 +15,7 @@ export const metadata = {
 export default async function CuadroJesusPage() {
   const product = await getProductBySlug("cuadro-jesus");
   if (!product) notFound();
-  // The Christmas sale variants only show on /navidad.
+  // The Reyes sale variants only show on /reyes.
   const variants = (await getActiveVariantsByProduct(product.id)).filter((v) => !isSaleVariant(v));
   if (!variants.length) notFound();
 
