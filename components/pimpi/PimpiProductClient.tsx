@@ -87,7 +87,7 @@ function Gallery() {
   const photo = PHOTOS[i];
   return (
     <div className="mx-auto w-full max-w-md">
-      <div className="relative aspect-square md:aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_20px_60px_rgba(11,15,58,0.35)]" style={{ border: `4px solid ${C.ink}` }}>
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_20px_60px_rgba(11,15,58,0.35)]" style={{ border: `4px solid ${C.ink}` }}>
         <Image src={photo.src} alt={photo.alt} fill priority={i === 0} sizes="(max-width: 768px) 92vw, 448px" className="object-cover" />
         {/* Benefit on top */}
         <p
@@ -259,7 +259,7 @@ export default function PimpiProductClient() {
           <div className="md:order-1">
             {/* On mobile the logo goes first: there is no site header here. */}
             <div className="md:hidden mb-6 text-center">
-              <Logo size="text-6xl" />
+              <Logo size="text-5xl" />
             </div>
             <Gallery />
           </div>
