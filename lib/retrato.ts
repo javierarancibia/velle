@@ -26,6 +26,10 @@ export const EDITION = {
   // operador: el producto aún no existe, así que nadie debe esperar 24–72 h.
   shipFrom: "9 de febrero de 2027",
   shipFromShort: "9 de febrero",
+  // Plazo de entrega que dicen los correos "en preparación" y "enviado".
+  // Provisional (17 dic 2026): el dueño lo fija cuando sepa desde dónde y con
+  // qué transportista se envía.
+  deliveryTime: "3–5 días laborables",
   // Aroma único del test: se muestra como información, no como opción.
   scent: "Algodón limpio",
 } as const;
