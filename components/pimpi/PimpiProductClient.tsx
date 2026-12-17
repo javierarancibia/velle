@@ -23,8 +23,8 @@ import {
   type PimpiSku,
 } from "@/lib/pimpi";
 
-// Pimpi landing (17 Dec 2026): reservation without payment. No photos yet:
-// the product is drawn (stars, box), marked "Imagen ilustrativa".
+// Pimpi landing (17 Dec 2026): reservation without payment. AI photos, marked
+// "Imagen ilustrativa".
 
 const display = { fontFamily: "var(--font-pimpi-display), system-ui, sans-serif" };
 const eur = (cents: number) =>
@@ -32,23 +32,80 @@ const eur = (cents: number) =>
 const DEFAULT_SKU = PIMPI_PACK_ORDER.find((s) => PIMPI_PACKS[s].isDefault) ?? PIMPI_PACK_ORDER[0];
 
 // Photos generated with AI (scripts/pimpi/fal-pimpi.mjs, 17 Dec 2026), always
-// marked "Imagen ilustrativa" until there is real product.
-const PHOTOS = [
-  { src: "/pimpi/cara.webp", alt: "Chica sonriendo con tres estrellas rosas en la mejilla y el mentón" },
-  { src: "/pimpi/kit.webp", alt: "Kit Pimpi: caja rosa de estrellas y bolsa de discos limpiadores" },
-  { src: "/pimpi/caja.webp", alt: "Caja rosa de Pimpi junto a una lámina de estrellas rosas" },
-  { src: "/pimpi/cara-chico.webp", alt: "Chico sonriendo con estrellas rosas en la frente y la mandíbula" },
-  { src: "/pimpi/espejo.webp", alt: "Selfie en el espejo del baño con estrellas rosas en la cara" },
-  { src: "/pimpi/mano.webp", alt: "Mano con uñas verde lima despegando una estrella de la lámina" },
-] as const;
+// marked "Imagen ilustrativa" until there is real product. Each one carries a
+// short benefit on top and facts below (17 Dec, the owner: explain it from
+// the first photo). Same copy rules: absorbs, protects, hands off; never
+// cures or treats acne.
+const PHOTOS: { src: string; alt: string; say: string; chips: string[] }[] = [
+  {
+    src: "/pimpi/cara.webp",
+    alt: "Chica sonriendo con tres estrellas rosas en la mejilla y el mentón",
+    say: "Absorbe, protege y evita que lo toques",
+    chips: [...PIMPI_BOX.ingredients],
+  },
+  {
+    src: "/pimpi/kit.webp",
+    alt: "Kit Pimpi: caja rosa de estrellas y bolsa de discos limpiadores",
+    say: "El Kit: limpia la piel y ponle una estrella",
+    chips: [`${PIMPI_PACKS["PIMPI-KIT"].boxes * PIMPI_BOX.stars} estrellas`, PIMPI_PADS.label, "Envío gratis"],
+  },
+  {
+    src: "/pimpi/caja.webp",
+    alt: "Caja rosa de Pimpi junto a una lámina de estrellas rosas",
+    say: `${PIMPI_BOX.stars} estrellas en cada caja`,
+    chips: ["Hidrocoloide", "Sin perfume", "Para todo tipo de piel"],
+  },
+  {
+    src: "/pimpi/cara-chico.webp",
+    alt: "Chico sonriendo con estrellas rosas en la frente y la mandíbula",
+    say: "Para el día o mientras duermes",
+    chips: ["Absorbe", "Protege", "Manos fuera"],
+  },
+  {
+    src: "/pimpi/espejo.webp",
+    alt: "Selfie en el espejo del baño con estrellas rosas en la cara",
+    say: "Un grano no es para tanto",
+    chips: ["A la vista, sin esconderte"],
+  },
+  {
+    src: "/pimpi/mano.webp",
+    alt: "Mano con uñas verde lima despegando una estrella de la lámina",
+    say: "Despegas, pegas y listo",
+    chips: ["1 · Limpia y seca", "2 · Pega la estrella", "3 · Cámbiala cuando esté blanca"],
+  },
+];
 
 function Gallery() {
   const [i, setI] = useState(0);
+  const photo = PHOTOS[i];
   return (
     <div className="mx-auto w-full max-w-md">
       <div className="relative aspect-square md:aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_20px_60px_rgba(11,15,58,0.35)]" style={{ border: `4px solid ${C.ink}` }}>
-        <Image src={PHOTOS[i].src} alt={PHOTOS[i].alt} fill priority={i === 0} sizes="(max-width: 768px) 92vw, 448px" className="object-cover" />
-        <span className="absolute bottom-2 right-3 text-[11px] text-white drop-shadow">Imagen ilustrativa</span>
+        <Image src={photo.src} alt={photo.alt} fill priority={i === 0} sizes="(max-width: 768px) 92vw, 448px" className="object-cover" />
+        {/* Benefit on top */}
+        <p
+          key={photo.say}
+          className="absolute top-3 left-1/2 -translate-x-1/2 -rotate-1 w-[88%] rounded-2xl bg-white px-3 py-2 text-center text-lg sm:text-xl leading-tight"
+          style={{ ...display, color: C.ink, boxShadow: `4px 4px 0 ${C.ink}` }}
+        >
+          {photo.say}
+        </p>
+        {/* Facts below, on a dark fade so they read on any photo */}
+        <div className="absolute inset-x-0 bottom-0 px-3 pb-2.5 pt-10" style={{ background: `linear-gradient(to top, ${C.ink}cc, transparent)` }}>
+          <ul className="flex flex-wrap gap-1.5">
+            {photo.chips.map((c, k) => (
+              <li
+                key={c}
+                className="flex items-center gap-1 rounded-full px-2.5 py-1 text-xs sm:text-[13px] font-bold"
+                style={{ background: k === 0 ? C.lime : "white", color: C.ink }}
+              >
+                <Star size={11} color={C.pink} />
+                {c}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1.5 text-right text-[10px] text-white/80">Imagen ilustrativa</p>
+        </div>
       </div>
       <div className="mt-3 flex gap-1.5 sm:gap-2 justify-center">
         {PHOTOS.map((p, j) => (
@@ -334,7 +391,7 @@ export default function PimpiProductClient() {
             ))}
           </ol>
           <p className="mt-6 text-center text-sm opacity-70">
-            Cada caja trae {PIMPI_BOX.stars} estrellas en {PIMPI_BOX.sizes}.
+            Cada caja trae {PIMPI_BOX.stars} estrellas de hidrocoloide con ácido salicílico, aceite de árbol de té y centella asiática. Sin perfume.
           </p>
         </div>
       </section>

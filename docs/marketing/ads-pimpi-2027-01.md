@@ -3,8 +3,9 @@
 Test de demanda de ≈25 € (decidido el 17 dic 2026): ¿hay gente en España que reserve parches de estrella para granos a precio de impulso? Reserva sin pagar: nombre y WhatsApp, sin pago.
 
 **Datos que no se tocan** (ver lib/pimpi.ts):
-- **Kit Pimpi: 24,95 €** (3 cajas = 96 estrellas + 40 discos limpiadores), elegido por defecto. 3 cajas solas: 19,95 €. 1 caja: 9,95 € (32 estrellas). Envío gratis. Sin precio «antes» tachado.
+- **Kit Pimpi: 24,95 €** (3 cajas = 84 estrellas + 40 discos limpiadores), elegido por defecto. 3 cajas solas: 19,95 €. 1 caja: 9,95 € (28 estrellas). Envío gratis. Sin precio «antes» tachado.
 - Discos (decisión del dueño, 17 dic 2026): bolsa plana de 40 discos de un proveedor de Alibaba (≈1,06 €, ≈140 g), con nuestra marca. Textos: limpian y preparan la piel para la estrella. Nunca «aclaran manchas», «blanquean» ni «iluminan». Llevan ácido kójico, limitado en la UE al 1 % en cara: pedir fórmula y papeles de cosmético antes de vender.
+- Estrellas (proveedor elegido el 17 dic 2026: Dongguan Chuancheng, CC-AP28, ≈0,17 €/caja, logo propio, CE): 28 por caja, hidrocoloide con ácido salicílico, aceite de árbol de té y centella asiática, sin perfume. Los ingredientes se nombran; nunca «eliminan» ni «tratan» el acné.
 - Reserva sin pagar: cuando salga la primera tirada, escribimos por WhatsApp con el enlace de pago.
 
 **Reglas de copy:**
@@ -13,7 +14,7 @@ Test de demanda de ≈25 € (decidido el 17 dic 2026): ¿hay gente en España q
 - Las fotos son de IA y llevan «Imagen ilustrativa». Todas las personas son adultas.
 - Política de Meta sobre atributos personales: no afirmar que quien lo ve tiene granos o acné («¿Tienes acné?», «tus granos», «deja de tocarte el grano»).
 
-**Imágenes** (4:5 y 9:16), en `Apps/Pimpi/Ads/Test enero 2027/`. En todas: foto arriba, logo Pimpi, pegatina lima «Kit Pimpi · 24,95 € · 96 estrellas + 40 discos», gancho grande, botón «Resérvalo sin pagar» y «Envío gratis». En 9:16, lo importante queda fuera de las franjas que tapan los Reels.
+**Imágenes** (4:5 y 9:16), en `Apps/Pimpi/Ads/Test enero 2027/`. En todas: foto arriba, logo Pimpi, pegatina lima «Kit Pimpi · 24,95 € · 84 estrellas + 40 discos», gancho grande, botón «Resérvalo sin pagar» y «Envío gratis». En 9:16, lo importante queda fuera de las franjas que tapan los Reels.
 
 **Enlace (los tres anuncios):**
 `https://velle.es/products/parches-pimpi?utm_source=meta&utm_campaign=pimpi_test&utm_content={{ad.name}}`
@@ -25,9 +26,9 @@ Cada reserva guarda los utm: el email de aviso dice qué anuncio la trajo.
 
 > ¿Grano? Ponle una estrella. ⭐
 >
-> Pimpi son parches de hidrocoloide con forma de estrella: absorben, protegen el grano y te ayudan a no tocarlo. A la vista o mientras duermes.
+> Pimpi son parches de hidrocoloide con forma de estrella, con ácido salicílico y árbol de té: absorben, protegen el grano y te ayudan a no tocarlo. A la vista o mientras duermes.
 >
-> ✔️ Kit Pimpi: 96 estrellas + 40 discos limpiadores, 24,95 €
+> ✔️ Kit Pimpi: 84 estrellas + 40 discos limpiadores, 24,95 €
 > ✔️ Envío gratis
 > ✔️ Resérvalo sin pagar: te escribimos por WhatsApp cuando salga la primera tirada
 
@@ -39,7 +40,7 @@ Cada reserva guarda los utm: el email de aviso dice qué anuncio la trajo.
 >
 > Ponle una estrella y sigue con tu día. Pimpi son parches de hidrocoloide que absorben y lo protegen, para llevarlos a la vista sin esconderte.
 >
-> ✔️ Kit Pimpi: 96 estrellas + 40 discos limpiadores, 24,95 €
+> ✔️ Kit Pimpi: 84 estrellas + 40 discos limpiadores, 24,95 €
 > ✔️ Envío gratis
 > ✔️ Resérvalo sin pagar
 
@@ -49,13 +50,13 @@ Cada reserva guarda los utm: el email de aviso dice qué anuncio la trajo.
 
 > Limpia. Seca. Estrella. ⭐
 >
-> El Kit Pimpi trae 96 estrellas de hidrocoloide y 40 discos limpiadores con cúrcuma y vitamina C. Con la piel limpia y seca, la estrella se pega mejor y aguanta más.
+> El Kit Pimpi trae 84 estrellas de hidrocoloide y 40 discos limpiadores con cúrcuma y vitamina C. Con la piel limpia y seca, la estrella se pega mejor y aguanta más.
 >
 > ✔️ Kit Pimpi: 24,95 €
 > ✔️ Envío gratis
 > ✔️ Resérvalo sin pagar
 
-**Titular:** El Kit Pimpi · **Descripción:** 96 estrellas + 40 discos · resérvalo sin pagar · **Botón:** Más información
+**Titular:** El Kit Pimpi · **Descripción:** 84 estrellas + 40 discos · resérvalo sin pagar · **Botón:** Más información
 
 ---
 

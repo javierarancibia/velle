@@ -32,11 +32,14 @@ export const PIMPI_COLORS = {
   paper: "#FFF5FA", // blanco rosado: fondo de secciones
 } as const;
 
-// Contenido de la caja. Provisional (17 dic 2026): confirmar con el
-// proveedor antes de vender de verdad.
+// Contenido de la caja (17 dic 2026): el proveedor de Alibaba elegido por el
+// dueño (Dongguan Chuancheng, modelo CC-AP28, ≈0,17 €/caja, logo propio,
+// marcado CE) trae 28 estrellas de hidrocoloide con ácido salicílico, aceite
+// de árbol de té y centella asiática, sin perfume. Los ingredientes se
+// nombran tal cual; nunca prometer que "eliminan" o "tratan" el acné.
 export const PIMPI_BOX = {
-  stars: 32,
-  sizes: "2 tamaños",
+  stars: 28,
+  ingredients: ["Hidrocoloide", "Ácido salicílico", "Árbol de té", "Centella asiática"],
 } as const;
 
 export const PIMPI_PADS = { count: 40, label: "40 discos limpiadores" } as const;
@@ -53,7 +56,7 @@ export const PIMPI_PACKS: Record<PimpiSku, { label: string; boxes: number; pads:
 };
 export const PIMPI_PACK_ORDER: readonly PimpiSku[] = ["PIMPI-KIT", "PIMPI-3", "PIMPI-1"];
 
-// "96 estrellas + 40 discos limpiadores"
+// "84 estrellas + 40 discos limpiadores"
 export function pimpiContents(sku: PimpiSku): string {
   const p = PIMPI_PACKS[sku];
   return `${p.boxes * PIMPI_BOX.stars} estrellas${p.pads ? ` + ${PIMPI_PADS.label}` : ""}`;
@@ -66,7 +69,7 @@ export function isPimpiSku(v: unknown): v is PimpiSku {
 export const PIMPI_HERO = {
   title: "¿Grano? Ponle una estrella.",
   intro:
-    "Parches de hidrocoloide con forma de estrella. Absorben, protegen el grano y te ayudan a no tocarlo. A la vista o mientras duermes.",
+    "Parches de hidrocoloide con forma de estrella, con ácido salicílico y árbol de té. Absorben, protegen el grano y te ayudan a no tocarlo. A la vista o mientras duermes.",
 };
 
 export const PIMPI_BENEFITS = [
@@ -101,7 +104,11 @@ export const PIMPI_FAQ = [
   },
   {
     q: "¿Cuántas estrellas trae cada caja?",
-    a: `${PIMPI_BOX.stars} estrellas en ${PIMPI_BOX.sizes}.`,
+    a: `${PIMPI_BOX.stars} estrellas.`,
+  },
+  {
+    q: "¿Qué llevan las estrellas?",
+    a: "Hidrocoloide, con ácido salicílico, aceite de árbol de té y centella asiática. Sin perfume. Si tienes la piel muy sensible o alergia a alguno de estos ingredientes, pruébala antes en una zona pequeña.",
   },
   {
     q: "¿Qué son los discos limpiadores del Kit?",
