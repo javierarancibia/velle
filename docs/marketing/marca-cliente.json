@@ -1,0 +1,37 @@
+{
+  "nombre_marca": "Las Tarjetas de Don Chucho",
+  "url": "https://velle.es/products/tarjetas-aromaticas",
+  "fecha_escaneo": "2026-12-15",
+  "propuesta_valor": "Ambientadores aromáticos con retratos de estilo antiguo de tu raza de perro o de tu gato, vestidos de personaje. Para el coche, el armario o el recibidor. Hechos a mano bajo pedido.",
+  "producto_principal": "Tarjetas aromáticas colgantes (aroma Algodón limpio), 4 personajes por raza: El Alpino, Tarde de invierno, El Capitán, Boina y café",
+  "precio": "Pack 4: 24,95 € · Pack 8: 39,95 € (Mejor valor) · envío gratis",
+  "tipo_oferta": "Preventa: envío desde el 9 feb 2027; se produce si hay 20 pedidos antes del 17 ene 2027, si no reembolso completo; cancelación gratis antes del envío",
+  "identidad_visual": {
+    "colores": ["#2f5d62", "#2b2420", "#efe3cc", "#fbf7ef", "#f4ead6", "#e3d6c0"],
+    "tipografia": { "heading": "Serif de estilo antiguo (font-retrato)", "body": "Geist (sans-serif)" },
+    "imagery": "Retratos de perros y gatos vestidos de personaje, estilo ilustración antigua / óleo clásico, borde crema y placa con la raza"
+  },
+  "tono_y_voz": {
+    "ejes": { "formal_casual": 6, "serio_divertido": 6, "clasico_moderno": 2, "racional_emocional": 7 },
+    "descriptores": ["cálido", "artesanal", "nostálgico", "con humor suave", "claro y honesto"]
+  },
+  "avatar": {
+    "deseos_reiss": [
+      { "deseo": "Familia", "evidencia": "La mascota tratada como un hijo; regalos para padres y suegros con fotos de la familia (reseñas Amazon de ambientadores con foto)." },
+      { "deseo": "Aceptación", "evidencia": "\"Te acostumbras tanto al olor de casa que ya no sabes si realmente se nota\" (Asevi, Amazon); ~50 anuncios de la competencia sobre lo que notan las visitas." },
+      { "deseo": "Estatus social", "evidencia": "Elogios a ambientadores \"bonitos\" que decoran; Frame & Tail: \"Every guest who walks in says the same thing: 'Wait… is that your dog?'\"." }
+    ],
+    "rango_edad": "No determinado (señales: adultas con pareja o hijos adultos)",
+    "genero": "≈61% mujeres en reseñas con nombre identificable",
+    "profesion": "No determinada",
+    "pain_point": "La casa o el coche huele a perro o a gato y uno deja de notarlo; los ambientadores colgantes huelen poco y duran poco; regalos genéricos para amantes de mascotas",
+    "aspiracion": "Tener a su raza presente en su día a día con estilo, y que su coche o su casa huelan a limpio"
+  },
+  "nivel_consciencia": {
+    "dominante": "Solución",
+    "secundario": "Problema",
+    "evidencia": "Búsquedas de soluciones concretas (\"ambientador coche perro\", \"regalo para dueña de perro\") y de problema (\"olor a perro en casa\", \"como quitar olor a perro del coche\"). El producto es una categoría nueva: nadie lo busca por su nombre."
+  },
+  "redes_sociales": "Sin perfiles todavía",
+  "restricciones_copy": "Nunca decir que elimina o quita el olor: solo \"perfuma\" / \"huele a limpio\". Sin testimonios hasta tener clientes reales. Sin urgencia inventada."
+}

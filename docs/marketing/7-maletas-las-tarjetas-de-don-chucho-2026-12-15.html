@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte 7 Maletas - Las Tarjetas de Don Chucho</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Lato', sans-serif; line-height: 1.7; color: #2e3848; background: #F5F6F7; }
+.container { max-width: 1200px; margin: 0 auto; background: white; }
+.header { background: #2e3848; padding: 48px 80px; border-bottom: 1px solid #d2d2d7; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.header h1 { font-size: 48px; font-weight: 900; color: white; margin-bottom: 12px; letter-spacing: -0.5px; }
+.header p { font-size: 17px; color: #8dd0df; }
+.executive-summary { padding: 64px 80px; background: #fbfbfd; border-bottom: 1px solid #d2d2d7; }
+.summary-title { font-size: 32px; font-weight: 900; color: #2e3848; margin-bottom: 32px; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 40px; }
+.metric-value { font-size: 56px; font-weight: 900; color: #4eaff8; line-height: 1; margin-bottom: 8px; }
+.metric-label { font-size: 14px; color: #6e6e73; font-weight: 700; text-transform: uppercase; }
+.content { padding: 80px; }
+.section { margin-bottom: 96px; }
+.section-number { font-size: 14px; color: #4eaff8; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+.section-title { font-size: 40px; font-weight: 900; color: #2e3848; margin-bottom: 32px; }
+.subsection-title { font-size: 24px; font-weight: 700; color: #2e3848; margin: 48px 0 20px 0; }
+p { font-size: 17px; line-height: 1.7; margin-bottom: 16px; }
+ul, ol { margin: 24px 0; padding-left: 24px; }
+li { font-size: 17px; margin: 12px 0; }
+.data-table { width: 100%; border-collapse: collapse; margin: 32px 0; border: 1px solid #d2d2d7; border-radius: 12px; overflow: hidden; }
+.data-table thead { background: #F5F6F7; }
+.data-table th { padding: 16px 20px; font-size: 14px; font-weight: 700; text-align: left; border-bottom: 1px solid #d2d2d7; }
+.data-table td { padding: 16px 20px; font-size: 15px; border-bottom: 1px solid #d2d2d7; vertical-align: top; }
+.info-box { background: #F5F6F7; padding: 32px; border-radius: 12px; margin: 32px 0; border-left: 4px solid #4eaff8; }
+.warn-box { background: #fff8e6; padding: 24px 32px; border-radius: 12px; margin: 32px 0; border-left: 4px solid #e8a800; }
+.quote-box { background: white; border: 1px solid #d2d2d7; padding: 20px 28px; border-radius: 12px; margin: 16px 0; font-size: 16px; }
+.quote-box small { display: block; color: #6e6e73; margin-top: 6px; font-size: 13px; }
+.item { border-top: 1px solid #eef2f5; padding: 20px 0; }
+.item h4 { font-size: 18px; font-weight: 900; margin-bottom: 8px; }
+.item p, .item li { font-size: 15px; margin: 4px 0; }
+.tag { display:inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 10px; background: #eef2f5; margin-right: 6px; }
+.footer { background: #2e3848; padding: 48px 80px; text-align: center; border-top: 1px solid #d2d2d7; color: #8dd0df; }
+@media (max-width: 768px) {
+  .header, .content, .executive-summary, .footer { padding: 40px 24px; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <div class="fv-marca" style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+    <img src="https://mcp.felipevergara.co/brand/isologo-cyan.png" alt="Felipe Vergara" width="36" height="24" crossorigin="anonymous" style="height:24px;width:auto;display:block" onerror="this.parentNode.style.display='none'">
+    <span style="font-family:'Lato',sans-serif;font-size:17px;line-height:1;color:#74fbfb;white-space:nowrap"><b style="font-weight:900">Felipe</b> Vergara</span>
+  </div>
+  <h1>Reporte 7 Maletas</h1>
+  <p>Las Tarjetas de Don Chucho — 15 de diciembre de 2026 · Investigación automatizada por Claude Code</p>
+</div>
+
+<div class="executive-summary">
+  <h2 class="summary-title">Resumen Ejecutivo</h2>
+  <p>Investigación del mercado, los competidores y los compradores de ambientadores colgantes y productos para dueños de mascotas en España. La marca está en preventa y aún no tiene clientes, reseñas ni redes sociales, así que la voz del cliente sale de reseñas de productos parecidos en Amazon.es, de los anuncios activos de la competencia y de las búsquedas de Google.</p>
+  <div class="metrics">
+    <div class="metric"><div class="metric-value">66</div><div class="metric-label">Reviews analizadas</div></div>
+    <div class="metric"><div class="metric-value">14</div><div class="metric-label">Competidores</div></div>
+    <div class="metric"><div class="metric-value">24</div><div class="metric-label">Búsquedas de Google</div></div>
+    <div class="metric"><div class="metric-value">7</div><div class="metric-label">Maletas completadas</div></div>
+  </div>
+
+  <div class="info-box" style="margin-bottom:0">
+    <p style="margin:0"><strong>Fuentes analizadas</strong></p>
+    <ul style="margin:12px 0 0">
+      <li>✅ Sitio web: velle.es/products/tarjetas-aromaticas</li>
+      <li>❌ Google Business: sin ficha (venta online desde Países Bajos)</li>
+      <li>✅ Amazon.es: 66 reviews de 8 productos de la competencia (la marca no vende en Amazon)</li>
+      <li>✅ Competidores: 14 marcas (9 España, 5 EE. UU./Reino Unido/Etsy)</li>
+      <li>❌ Redes sociales de la marca: aún no existen</li>
+      <li>✅ Anuncios: unos 60 textos de anuncios activos leídos de 10 anunciantes (Biblioteca de Anuncios de Meta, 15 dic 2026)</li>
+      <li>✅ Búsquedas de Google: 20 autocompletados (trucos espacio y asterisco) + 4 búsquedas de competidores</li>
+    </ul>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- 1 PÚBLICO -->
+<div class="section">
+  <div class="section-number">Maleta 1</div>
+  <h2 class="section-title">Público</h2>
+
+  <h3 class="subsection-title">a. Rango de edades</h3>
+  <p><strong>No determinable con los datos disponibles.</strong> Amazon no muestra la edad de quien reseña y la marca no tiene clientes.</p>
+  <div class="quote-box">Señales indirectas en los anuncios de la competencia: hablan a personas con pareja o hijos adultos ("Regalo perfecto para tu madre (la de la casa impecable)", "Mi marido decía que era otra tontería mía" — Luxcary).</div>
+
+  <h3 class="subsection-title">b. Género dominante</h3>
+  <p><strong>Mayoría de mujeres: unas 6 de cada 10 personas con nombre identificable.</strong></p>
+  <ul>
+    <li>De 31 reseñas en español con nombre identificable: 19 mujeres (61%), 12 hombres (39%).</li>
+    <li>En los productos "monos" o decorativos (AREON perrito, Little Joe) y en los de olor a mascota (Asevi, Glade) casi todas las reseñas son de mujeres. En Little Trees predominan los hombres.</li>
+    <li>Los anuncios de la competencia se dirigen sobre todo a mujeres: "Cada vez más <em>dueñas</em> de mascotas se están pasando a la lámpara catalítica" (Maison Calma), "Mi marido decía…" (Luxcary).</li>
+  </ul>
+
+  <h3 class="subsection-title">c. Dónde viven</h3>
+  <p><strong>España peninsular y Baleares</strong> (zona de envío de la marca). Sin datos de ciudad.</p>
+  <ul>
+    <li>La web excluye Canarias, Ceuta y Melilla.</li>
+    <li>Retratos Mascotas y Luxcary también envían a Península y Baleares.</li>
+  </ul>
+
+  <h3 class="subsection-title">d. Situación sentimental</h3>
+  <p><strong>No determinable con certeza.</strong> Las reseñas que lo mencionan hablan de pareja y familia:</p>
+  <div class="quote-box">"I ordered for my boyfriend and he loved it."<small>Ambientador con foto personalizada, Amazon.es</small></div>
+  <div class="quote-box">"It is a small gift for my in-law to have their grandchildren's photo while driving."<small>Ambientador con foto personalizada, Amazon.es</small></div>
+  <div class="quote-box">"Volevo fare un regalo a mio [marito] con qualcosa di nostro figlio…" (regalo para papá)<small>Clip con foto, Amazon.es</small></div>
+
+  <h3 class="subsection-title">e. Poder adquisitivo</h3>
+  <p><strong>Medio.</strong> El precio por tarjeta (4,99–6,24 €) es de 3 a 10 veces el de un ambientador colgante de supermercado o de Amazon, y está en la parte baja de los regalos con retrato de mascota.</p>
+  <table class="data-table">
+    <thead><tr><th>Producto</th><th>Precio</th></tr></thead>
+    <tbody>
+      <tr><td>Dr. Zoo ambientador coche mascotas</td><td>3,50 €</td></tr>
+      <tr><td>AREON perrito colgante (1 ud.)</td><td>5,99 €</td></tr>
+      <tr><td>Little Trees (pack, Amazon)</td><td>11,42 €</td></tr>
+      <tr><td>Ambientador con foto personalizada (Amazon)</td><td>3,99 – 17,99 €</td></tr>
+      <tr><td><strong>Las Tarjetas de Don Chucho</strong></td><td><strong>24,95 € (4) / 39,95 € (8)</strong></td></tr>
+      <tr><td>Rivoir Studio retrato</td><td>20 € digital · 45 € lienzo</td></tr>
+      <tr><td>Retratos Mascotas</td><td>39,90 € lámina · 66,90 € enmarcado</td></tr>
+      <tr><td>Luxcary pistola nebulizadora</td><td>desde 49,95 €</td></tr>
+    </tbody>
+  </table>
+  <div class="quote-box">"Muy caro para la calidad q tiene estaba seco, no tiene aroma, no lo recomiendo"<small>Roberto, 1★, Little Trees, Amazon.es (el precio aparece como queja cuando el aroma falla)</small></div>
+</div>
+
+<!-- 2 PROBLEMA -->
+<div class="section">
+  <div class="section-number">Maleta 2</div>
+  <h2 class="section-title">Problema</h2>
+
+  <h3 class="subsection-title">a. Lista de dolores detectados</h3>
+
+  <div class="item"><h4>1. La casa o el coche huele a perro o a gato, y uno se acostumbra y deja de notarlo</h4>
+    <p><span class="tag">Búsquedas: 15+ variantes</span><span class="tag">Anuncios: ~50 de Luxcary, Maison Calma, CloBombs</span><span class="tag">Reviews: 4</span></p>
+    <ul><li>"Quienes convivimos con perros o gatos sabemos que llega un momento en el que te acostumbras tanto al olor de casa que ya no sabes si realmente se nota o si es solo una obsesión tuya. 😅🐶🐱" — Sandra Martín García, Asevi Mascotas, Amazon.es</li>
+    <li>Google autocompleta: "olor a perro en casa", "olor a perro mojado en casa", "como quitar olor a perro del coche", "del sofa", "de la ropa".</li>
+    <li>"Tú ya no lo hueles, pero tus visitas sí. 👃" — anuncio de Luxcary</li></ul></div>
+
+  <div class="item"><h4>2. Los ambientadores colgantes huelen poco y duran pocos días</h4>
+    <p><span class="tag">Reviews: 11 de 34 en ambientadores colgantes</span></p>
+    <ul><li>"Huele bien pero dura pocos días" — Laura rey, Little Trees</li>
+    <li>"Muy bonitos pero no huelen a penas nada los compré para el coche y han acabado en el armario" — vanessa aliseda, 2★, AREON perrito</li>
+    <li>"No vale para nada el olor dura un día nada más" — Conchi Sánchez, 1★, AREON perrito</li>
+    <li>"Queda muy bonito pero no huele mucho" — Cliente Amazon, 3★, Little Joe perro</li>
+    <li>"Lo que te salga es una lotería… te puede durar hasta un mes, pero si no, ni una semana." — PSU, 3★, Little Trees</li></ul></div>
+
+  <div class="item"><h4>3. Los ambientadores son feos o genéricos: buscan uno que también decore y tenga que ver con su mascota</h4>
+    <p><span class="tag">Reviews: 7</span><span class="tag">Búsquedas: 5</span></p>
+    <ul><li>"il est vraiment sympa et change des désodorisants classiques… ajoute une petite note déco en même temps" — Little Joe perro, Amazon.es</li>
+    <li>"Not just for your car… after smell is all gone - it's a nice toy for kids as well." — Anastasiia, AREON perrito</li>
+    <li>Google autocompleta: "ambientador coche perro salchicha", "ambientador coche forma perro", "ambientador para coche personalizado".</li></ul></div>
+
+  <div class="item"><h4>4. Cuesta encontrar un regalo original para alguien que adora a su perro o gato</h4>
+    <p><span class="tag">Búsquedas: 4</span><span class="tag">Reviews: 4</span><span class="tag">Anuncios: ~25 (Pet Printed, Rivoir, Frame &amp; Tail)</span></p>
+    <ul><li>Google autocompleta: "regalo para amantes de los perros", "regalo para dueña de perro", "regalo para mujer amante de los gatos".</li>
+    <li>"Regalo x papá… ho trovato questa splendida idea 💖" — Clip con foto, Amazon.es</li>
+    <li>"¿Buscas el regalo de Navidad perfecto para alguien que adora a su perro? 🎄🐾" — anuncio de Pet Printed</li></ul></div>
+
+  <div class="item"><h4>5. Tienen cientos de fotos de su mascota y nada que la muestre en su día a día</h4>
+    <p><span class="tag">Anuncios: 3 marcas</span></p>
+    <ul><li>"Tienes 400 fotos de tu mascota en el móvil y ninguna en la pared 🖼️🐾" — anuncio de Retratos Mascotas</li>
+    <li>"Tu mascota en el móvil que tienes en la mano 100 veces al día 🐾📱" — anuncio de Pet Printed</li></ul></div>
+
+  <div class="item"><h4>6. Miedo a que el perfume moleste o haga daño a la mascota</h4>
+    <p><span class="tag">Reviews: 3</span></p>
+    <ul><li>"Lo he regalado a una casa con varios gatos… ha funcionado estupendamente sin hacer daño a los animales que es lo importante" — Fa, Asevi Mascotas</li>
+    <li>"Lo compare más veces. Porque siempre que sea respetuoso con mis mascotas, repito siempre" — Maria Isabel Velasco, Asevi Mascotas</li></ul></div>
+
+  <h3 class="subsection-title">b. Los tres principales</h3>
+  <ol>
+    <li><strong>Olor a mascota en casa o en el coche</strong>: es el tema con más búsquedas y el que más anuncios ocupa.</li>
+    <li><strong>Ambientadores colgantes que huelen poco y duran poco</strong>: es la queja más repetida en las reseñas de la categoría.</li>
+    <li><strong>Ambientadores genéricos o regalo difícil para amantes de mascotas</strong>: aparece en las búsquedas de decoración y regalo, y en reseñas de productos con forma de perro o con foto.</li>
+  </ol>
+
+  <h3 class="subsection-title">c. El problema más importante</h3>
+  <div class="info-box">
+    <p style="font-size:22px;font-weight:900;margin-bottom:12px">"Mi casa (o mi coche) huele a perro y yo ya ni lo noto."</p>
+    <ul style="margin:0">
+      <li>Es el problema con más presencia en 3 fuentes distintas: búsquedas de Google, anuncios activos y reseñas de Amazon.</li>
+      <li>Es el que más dinero de publicidad atrae: Luxcary (~36 anuncios), Maison Calma (~53), CloBombs (~2.600 en EE. UU.).</li>
+    </ul>
+  </div>
+  <div class="warn-box">
+    <p style="margin:0"><strong>Conflicto detectado:</strong> los anunciantes de este problema venden "eliminar" el olor y presentan el ambientador como lo que <em>no</em> funciona: "El ambientador solo lo tapa unas horas" (Luxcary), "No perfuma encima del olor, lo destruye" (Maison Calma), "Sprays and fresheners just mask it" (CloBombs). Las Tarjetas de Don Chucho perfuman; no eliminan el olor (la web lo responde en la FAQ "¿Elimina los olores?"). Los problemas 2 y 3 no tienen este conflicto.</p>
+  </div>
+</div>
+
+<!-- 3 SOLUCIÓN -->
+<div class="section">
+  <div class="section-number">Maleta 3</div>
+  <h2 class="section-title">Solución</h2>
+  <h3 class="subsection-title">a. Cómo el producto resuelve el problema</h3>
+  <div class="quote-box">"Ambientadores aromáticos con retratos de estilo antiguo de tu raza de perro o de tu gato, vestidos de personaje. Para el coche, el armario o el recibidor. Hechos a mano bajo pedido."<small>velle.es/products/tarjetas-aromaticas</small></div>
+  <p><strong>Relación con el problema #1:</strong> la tarjeta aporta un aroma (Algodón limpio) en el coche, el armario o la entrada: "para que huela a limpio" (sección "Dónde colgarlo"). No actúa sobre el origen del olor. Con el problema #3 la relación es directa: es un ambientador decorativo con la raza del comprador, en un sobre "listo para regalar".</p>
+  <p><strong>Lo que dicen los clientes:</strong> sin reseñas propias (producto en preventa). En productos parecidos, lo que más se elogia es el aspecto ("Muy bonitos", "Super mignon", "This came out so cute!!") y el olor cuando dura ("Huele muy bien y dura mucho").</p>
+  <p><strong>Cómo comunican su solución los competidores:</strong></p>
+  <ul>
+    <li><strong>Luxcary:</strong> "No lo tapa: lo neutraliza. La pistola convierte el neutralizador en una niebla finísima que llega al relleno sin empaparlo."</li>
+    <li><strong>Pet Loving Home:</strong> "Si él pudiera elegir el ambientador de casa… probablemente sería este. 🐶💜"</li>
+    <li><strong>Retratos Mascotas:</strong> "Sube una foto cualquiera de tu perro o gato y en 30 segundos ves cómo queda pintado como una obra de museo."</li>
+    <li><strong>Frame &amp; Tail:</strong> "Every guest who walks in says the same thing: 'Wait… is that your dog?'"</li>
+  </ul>
+  <div class="info-box"><p style="margin:0"><strong>Observación:</strong> la web describe bien qué es el producto y dónde se cuelga. Lo que no menciona es ninguno de los dolores 2 a 6, salvo el del olor (en la FAQ) y la duración (en "Qué incluye").</p></div>
+</div>
+
+<!-- 4 DIFERENCIALES -->
+<div class="section">
+  <div class="section-number">Maleta 4</div>
+  <h2 class="section-title">Diferenciales</h2>
+  <h3 class="subsection-title">a. Lo que hace distinto al producto</h3>
+
+  <div class="item"><h4>1. Retrato de estilo antiguo de tu raza, con la mascota vestida de personaje</h4>
+    <p>Dónde: web. Competidores que lo tienen: ninguno de los ambientadores. En retratos, Bloom.and.whimsy (Etsy) hace "a general, an admiral, a queen or a Renaissance gentleman" (por encargo, sin aroma) y Madame Olive tiene estilos "Rococo", "Renaissance" y "Admiral".</p></div>
+  <div class="item"><h4>2. Cuatro personajes por pack (El Alpino, Tarde de invierno, El Capitán, Boina y café)</h4>
+    <p>Dónde: web. Competidores: ninguno vende una colección de varios diseños de la misma raza.</p></div>
+  <div class="item"><h4>3. Hecho a mano y bajo pedido en un taller de Países Bajos</h4>
+    <p>Dónde: web ("Imprimimos y cortamos tus tarjetas a mano"). Competidores: Pet Loving Home dice "Hecho en España"; los demás no hablan de fabricación.</p></div>
+  <div class="item"><h4>4. Para tres sitios: coche, armario y recibidor</h4>
+    <p>Dónde: web. Competidores: Pet Loving Home ("sofá, mantas, cama, alfombras o incluso el coche") y Luxcary ("Sofá, alfombras, su cama y el coche"), pero para pulverizar, no para colgar.</p></div>
+  <div class="item"><h4>5. Llega en un sobre, listo para regalar, con envío gratis</h4>
+    <p>Dónde: web. Competidores: el envío gratis es común (Luxcary, Retratos Mascotas, Madame Olive); el "listo para regalar" no aparece en ninguno.</p></div>
+  <div class="item"><h4>6. Preventa con reembolso completo si no se llega a 20 pedidos</h4>
+    <p>Dónde: web. Competidores: ninguno.</p></div>
+
+  <table class="data-table">
+    <thead><tr><th>Diferencial</th><th>Tú</th><th>Luxcary</th><th>Retratos Mascotas</th><th>Pet Printed</th><th>Little Trees / AREON</th><th>Saturación</th></tr></thead>
+    <tbody>
+      <tr><td>Retrato de raza de época, vestido de personaje</td><td>✅</td><td>❌</td><td>⚠️ estilos de museo</td><td>❌</td><td>❌</td><td>🔥 Único</td></tr>
+      <tr><td>Colección de 4 diseños</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>⚠️ varios aromas</td><td>🔥 Único</td></tr>
+      <tr><td>Ambientador con imagen de mascota</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>⚠️ forma de perro</td><td>Media</td></tr>
+      <tr><td>Hecho a mano</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>Baja</td></tr>
+      <tr><td>Listo para regalar</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>Baja</td></tr>
+      <tr><td>Envío gratis</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>—</td><td>Alta</td></tr>
+      <tr><td>Personalizado con tu foto</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>❌</td><td>Alta (retratos)</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">b. El diferencial menos mencionado en el mercado</h3>
+  <div class="info-box">
+    <p style="font-size:22px;font-weight:900;margin-bottom:12px">"Un ambientador con el retrato de tu raza vestido de personaje."</p>
+    <ul style="margin:0">
+      <li>Lo tienes: sí.</li>
+      <li>De 14 competidores analizados, 0 lo ofrecen en un ambientador. El más cercano (Bloom.and.whimsy) vende láminas por encargo y tiene 2 anuncios.</li>
+      <li>Conecta con dos dolores: ambientadores genéricos (#3) y el regalo para amantes de mascotas (#4). La búsqueda "ambientador coche perro salchicha" indica demanda de raza concreta (teckel).</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 5 TESTIMONIOS -->
+<div class="section">
+  <div class="section-number">Maleta 5</div>
+  <h2 class="section-title">Testimonios</h2>
+  <h3 class="subsection-title">a. Testimonios disponibles</h3>
+  <div class="warn-box"><p style="margin:0"><strong>No hay testimonios.</strong> El producto está en preventa: no se ha fabricado ni entregado ninguna unidad. Sin ficha de Google Business, sin reseñas, sin redes sociales. Las imágenes de la página se marcan como "Imagen ilustrativa".</p></div>
+  <p><strong>Lo que valoran los compradores de productos parecidos</strong> (Amazon.es, como referencia de la categoría):</p>
+  <ul>
+    <li>Aspecto bonito o gracioso: 9 de 34 reseñas de ambientadores colgantes.</li>
+    <li>Que huela bien y dure: 8 de 34.</li>
+    <li>Que sirva como regalo personal: 4 de 12 en los ambientadores con foto.</li>
+    <li>Calidad de la imagen: "good picture quality", "foto riuscite benissimo" (3 de 6, ambientador con foto).</li>
+  </ul>
+  <p><strong>Testimonios visuales:</strong> no se encontraron.</p>
+
+  <h3 class="subsection-title">b. Cómo recoger testimonios</h3>
+  <p><strong>Tipo de negocio:</strong> ecommerce (producto físico, envío por correo).</p>
+  <ul>
+    <li><strong>Email post-entrega:</strong> 5–7 días después de la entrega (a partir del ~16 feb 2027), con enlace para dejar opinión y foto de la tarjeta colgada.</li>
+    <li><strong>WhatsApp:</strong> mensaje personal a cada comprador de la primera edición (son pocos, máximo unas decenas).</li>
+    <li><strong>Inserto en el sobre:</strong> tarjeta con QR a la página de opiniones.</li>
+  </ul>
+  <p><strong>Lo que hacen los competidores:</strong> Luxcary usa citas de clientes como titular ("«¡Por fin algo que de verdad quita el olor a mascotas!»"); Maison Calma muestra "la reseña que nos llegó ayer"; Frame &amp; Tail usa el volumen ("Over 150,000 portraits sold"); Rivoir Studio muestra la reacción de quien recibe el regalo.</p>
+</div>
+
+<!-- 6 OBJECIONES -->
+<div class="section">
+  <div class="section-number">Maleta 6</div>
+  <h2 class="section-title">Objeciones</h2>
+  <h3 class="subsection-title">a. Los "peros" detectados</h3>
+
+  <div class="item"><h4>1. "¿Cuánto dura el aroma?"</h4>
+    <p>Detectada en: reviews de Amazon (Little Trees, AREON, Little Joe) · Frecuencia: 9</p>
+    <p>Evidencia: "Cute but weak fragrance doesnt last more than week or two" — angie leeks, Little Joe perro</p>
+    <p>Cómo la resuelves: FAQ "¿Cuánto dura el aroma?" y "Unas 8 semanas de aroma, usando una tarjeta cada vez" (Pack 8) / "Unas 4 semanas" (Pack 4).</p></div>
+  <div class="item"><h4>2. "¿Huele lo suficiente?"</h4>
+    <p>Detectada en: reviews de Amazon · Frecuencia: 6</p>
+    <p>Evidencia: "Casi sin aroma… han acabado en el armario a ver si se concentra mas el aroma" — vanessa aliseda, AREON</p>
+    <p>Cómo la resuelves: no se menciona la intensidad.</p></div>
+  <div class="item"><h4>3. "Un ambientador solo tapa el olor"</h4>
+    <p>Detectada en: anuncios de competidores (Luxcary, Maison Calma, CloBombs, SCQ Tienda) y reviews · Frecuencia: ~40 anuncios</p>
+    <p>Evidencia: "El ambientador solo lo tapa unas horas: el pis se queda en el sofá, la alfombra y su cama." — anuncio de Luxcary · "Enmascara el olor de mascota perfectamente." — Juan José, Glade Mascotas</p>
+    <p>Cómo la resuelves: FAQ "¿Elimina los olores?".</p></div>
+  <div class="item"><h4>4. "¿Es seguro para mi perro o mi gato?"</h4>
+    <p>Detectada en: reviews de Amazon (Asevi) · Frecuencia: 3</p>
+    <p>Evidencia: "siempre que sea respetuoso con mis mascotas, repito siempre" — Maria Isabel Velasco</p>
+    <p>Cómo la resuelves: hay una FAQ sobre alergias o sensibilidad a los perfumes de las personas; no se menciona a las mascotas.</p></div>
+  <div class="item"><h4>5. "Es caro para ser un ambientador"</h4>
+    <p>Detectada en: comparación de precios + review · Frecuencia: 1 explícita</p>
+    <p>Evidencia: 4,99 €/tarjeta frente a 3,50 € (Dr. Zoo) o 5,99 € (AREON). "Muy caro para la calidad q tiene" — Roberto, Little Trees</p>
+    <p>Cómo la resuelves: precio por tarjeta visible ("4,99 € por tarjeta"), Pack 8 marcado "Mejor valor".</p></div>
+  <div class="item"><h4>6. "Tengo que esperar hasta febrero"</h4>
+    <p>Detectada en: modelo de preventa (sin evidencia de clientes todavía)</p>
+    <p>Cómo la resuelves: "¿Por qué en preventa?", casilla "Entiendo que es una preventa con envío a partir del 9 de febrero", cancelación gratuita.</p></div>
+  <div class="item"><h4>7. "¿Y si la edición no sale y pierdo mi dinero?"</h4>
+    <p>Detectada en: modelo de preventa</p>
+    <p>Cómo la resuelves: "Si no, te devolvemos el importe completo en 5 días hábiles."</p></div>
+  <div class="item"><h4>8. "¿Me pueden multar por colgarlo del retrovisor?"</h4>
+    <p>Detectada en: Google autocompletado ("ambientador colgante coche multa")</p>
+    <p>Cómo la resuelves: parcialmente: "Del retrovisor o del reposacabezas, donde no te quite visibilidad."</p></div>
+  <div class="item"><h4>9. "No es mi mascota, es solo su raza"</h4>
+    <p>Detectada en: competidores (todos los de retrato personalizan con la foto: "Su foto. Su nombre." — Pet Printed)</p>
+    <p>Cómo la resuelves: FAQ "¿Llevan el nombre de mi mascota?".</p></div>
+  <div class="item"><h4>10. "Mi raza no está"</h4>
+    <p>Detectada en: catálogo (3 razas de perro + 3 gatos)</p>
+    <p>Cómo la resuelves: FAQ "Mi raza no está".</p></div>
+  <div class="item"><h4>11. "¿Se verá como en las fotos?"</h4>
+    <p>Detectada en: la web marca las imágenes como "Imagen ilustrativa"; en los competidores la calidad de imagen es tema de reseña ("Oft wird hier die Helligkeit des Fotos kritisiert" — Clip con foto)</p>
+    <p>Cómo la resuelves: no se menciona.</p></div>
+  <div class="item"><h4>12. "¿Me gustará el olor?"</h4>
+    <p>Detectada en: reviews · Frecuencia: 4</p>
+    <p>Evidencia: "demasiado dulce para mi gusto" — Rosa, Little Trees · "el olor no es agradable" — Marina, AREON</p>
+    <p>Cómo la resuelves: un solo aroma ("Algodón limpio"), nombrado en la página.</p></div>
+  <div class="item"><h4>13. "Marca desconocida que envía desde Países Bajos"</h4>
+    <p>Detectada en: ausencia de reseñas y de redes</p>
+    <p>Cómo la resuelves: pago seguro (tarjeta, Bizum), envío con seguimiento PostNL, enlaces a garantía y condiciones.</p></div>
+
+  <h3 class="subsection-title">Objeciones que los competidores abordan</h3>
+  <table class="data-table">
+    <thead><tr><th>Objeción</th><th>Competidor</th><th>Cómo la abordan</th><th>¿La abordas?</th><th>Riesgo</th></tr></thead>
+    <tbody>
+      <tr><td>"¿Funcionará? Quiero probarlo sin riesgo"</td><td>Luxcary</td><td>"30 días para probarla" + "Prueba ampliada 90 días"</td><td>⚠️ Parcialmente (cancelación antes del envío, reembolso si no sale)</td><td>🟡 Medio</td></tr>
+      <tr><td>"¿Cómo quedará?"</td><td>Retratos Mascotas, Frame &amp; Tail, Madame Olive, Pet Printed</td><td>Vista previa gratis antes de pagar</td><td>⚠️ Parcialmente (fotos de los 4 personajes por raza, marcadas como ilustrativas)</td><td>🟡 Medio</td></tr>
+      <tr><td>"¿Es seguro para mis animales?"</td><td>Luxcary, Asevi</td><td>"Sin lejía ni amoníaco", "extracto vegetal"</td><td>❌ No</td><td>🟡 Medio</td></tr>
+      <tr><td>"¿Lo tendré a tiempo?"</td><td>Retratos Mascotas</td><td>"a tiempo para Reyes 👑"</td><td>✅ Sí (fecha de envío clara)</td><td>🟢 Bajo</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">b. La objeción más importante</h3>
+  <div class="info-box">
+    <p style="font-size:22px;font-weight:900;margin-bottom:12px">"Los ambientadores colgantes huelen poco y duran nada."</p>
+    <ul style="margin:0">
+      <li>Es la queja más repetida en la categoría: 15 de 34 reseñas de ambientadores colgantes (objeciones 1 y 2 juntas).</li>
+      <li>Aparece en las tres marcas de ambientador colgante analizadas, incluida la más vendida (Little Trees, 24.629 valoraciones).</li>
+      <li>Impacto: es la razón de las reseñas de 1 y 2 estrellas y la que convierte el precio en queja ("Muy caro para la calidad q tiene… no tiene aroma").</li>
+      <li>Frente a "un ambientador solo tapa el olor" (objeción 3): esa la plantean los anunciantes de otra categoría (neutralizadores), no los compradores en sus reseñas.</li>
+    </ul>
+  </div>
+  <p><strong>Cómo aparece en el mercado:</strong> Little Joe y AREON anuncian "Long Lasting - Up to 45 Days" en el título del producto; Glade destaca "Puedes cambiar la intensidad del aroma y dura muchos días" en su reseña más visible.</p>
+</div>
+
+<!-- 7 GARANTÍA -->
+<div class="section">
+  <div class="section-number">Maleta 7</div>
+  <h2 class="section-title">Garantía</h2>
+  <h3 class="subsection-title">a. Garantía actual</h3>
+  <div class="quote-box">"Si llegamos a 20 pedidos antes del 17 de enero de 2027, la producimos y la enviamos a partir del 9 de febrero de 2027. Si no, te devolvemos el importe completo en 5 días hábiles. Y puedes cancelar gratis en cualquier momento antes del envío."<small>velle.es, sección "¿Por qué en preventa?"</small></div>
+  <p>Cubre:</p>
+  <ul>
+    <li>Reembolso completo si la edición no se produce.</li>
+    <li>Cancelación gratuita hasta el envío.</li>
+    <li>Devoluciones según la página "Garantía y devoluciones" y la FAQ "¿Se puede devolver?" (producto no personalizado: aplica el derecho de desistimiento de 14 días).</li>
+  </ul>
+
+  <h3 class="subsection-title">b. Comparación con la competencia</h3>
+  <table class="data-table">
+    <thead><tr><th>Aspecto</th><th>Tú</th><th>Luxcary</th><th>Retratos Mascotas</th><th>Rivoir Studio</th><th>CloBombs (EE. UU.)</th></tr></thead>
+    <tbody>
+      <tr><td>Devolución de dinero</td><td>14 días (desistimiento) + reembolso total si no sale la edición</td><td>30 días</td><td>No visible en anuncios</td><td>No visible</td><td>"Guaranteed"</td></tr>
+      <tr><td>Garantía de satisfacción</td><td>No</td><td>Sí (30 días para probarla)</td><td>No visible</td><td>Cambios ilimitados del diseño</td><td>Sí</td></tr>
+      <tr><td>Cambios / reemplazos</td><td>No mencionado</td><td>No mencionado</td><td>No visible</td><td>Sí, "las veces que haga falta"</td><td>No visible</td></tr>
+      <tr><td>Prueba / vista previa</td><td>Cancelación gratis antes del envío</td><td>30 días (90 opcional)</td><td>Vista previa gratis</td><td>Muestra en 24 h</td><td>No</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Superas a la competencia en:</strong> reembolso automático si la preventa no sale y cancelación sin coste hasta el envío (ningún competidor vende en preventa).</p>
+  <p><strong>Donde la competencia ofrece más:</strong> Luxcary da un periodo de prueba con el producto en casa (30–90 días); los de retrato dejan ver el resultado antes de pagar.</p>
+  <p><strong>Posicionamiento:</strong> garantía en la media del set para la compra en sí (devolución legal de 14 días), y por encima en el riesgo de la preventa.</p>
+</div>
+
+<!-- FUENTES -->
+<div class="section" style="margin-bottom:0">
+  <div class="section-number">Anexo</div>
+  <h2 class="section-title">Fuentes analizadas</h2>
+  <p><strong>Sitios web:</strong> velle.es/products/tarjetas-aromaticas · retratosmascotas.es · petprinted.es · maisoncalma.es · petlovinghome.com · frameandtail.com · madameolive.com (estos últimos vía sus anuncios).</p>
+  <p><strong>Reviews analizadas (Amazon.es, 15 dic 2026):</strong></p>
+  <ul>
+    <li>Little Trees (4,4★, 24.629 valoraciones): 10 reviews</li>
+    <li>AREON perrito colgante (4,0★, 838): 10</li>
+    <li>Little Joe perro (3,7★, 58): 8</li>
+    <li>Ambientador con foto personalizada (4,4★, 233): 6</li>
+    <li>Clip con foto y cristales (4,2★, 83): 6</li>
+    <li>Asevi Mascotas hogar y textil (4,6★, 36): 9</li>
+    <li>EOS eliminador de olores mascotas (4,3★, 2.703): 9</li>
+    <li>Glade eléctrico mascotas (4,4★, 60): 8</li>
+    <li><strong>Total: 66 reviews</strong> (las que Amazon muestra en la ficha sin iniciar sesión)</li>
+  </ul>
+  <p><strong>Búsquedas de Google (autocompletado España):</strong> "ambientador coche perro", "ambientador para coche", "ambientador olor a perro", "olor a perro en el coche", "olor a perro en casa", "como quitar olor a perro", "regalo para amantes de los perros", "regalo dueña de perro", "regalo para amante de los gatos", "ambientador colgante", "tarjeta aromatica", "* ambientador coche comprar", "ambientador coche comprar", "labrador regalo", "teckel regalo", "bulldog frances regalo", "ambientador armario", "retrato de mi perro", "mi coche huele a perro", "ambientador seguro para perros". Más 4 búsquedas de Google para encontrar competidores.</p>
+  <p><strong>Anuncios analizados (Biblioteca de Anuncios de Meta, activos a 15 dic 2026):</strong> Luxcary (~36), Maison Calma (~53), Pet Loving Home (~13), Retratos Mascotas (~3), Rivoir Studio (~6), Pet Printed (~150), Frame &amp; Tail (~830), CloBombs (~2.600), Madame Olive (~2), Bloom.and.whimsy (~2). Sin anuncios: Photo Fresh, Dr. Zoo, Funky Dog, Cristalinas, Asevi. Detalle en <em>espiar-competidores-2026-12-15.html</em>.</p>
+  <p><strong>Redes sociales:</strong> la marca no tiene; Instagram y TikTok de competidores no revisados.</p>
+  <p><strong>Total:</strong> 8 fichas de producto, 66 reviews, 24 búsquedas, ~60 textos de anuncios de 10 anunciantes.</p>
+  <div class="warn-box"><p style="margin:0"><strong>Límites:</strong> sin clientes propios, todo lo que se dice del comprador es una inferencia a partir de compradores de productos parecidos. Edad y situación familiar no se pudieron determinar. La investigación cubre el 70%; el resto requiere hablar con 5–10 dueños de perro o gato.</p></div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p>Reporte generado por el sistema 7 Maletas</p>
+  <p>Metodología de Felipe Vergara · 15 de diciembre de 2026</p>
+</div>
+</div>
+</body>
+</html>
