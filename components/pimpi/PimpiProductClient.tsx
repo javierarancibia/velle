@@ -23,25 +23,32 @@ import {
   type PimpiSku,
 } from "@/lib/pimpi";
 
-// Pimpi landing (17 Dec 2026): reservation without payment. AI photos, marked
-// "Imagen ilustrativa".
+// Pimpi landing (17 Dec 2026): reservation without payment. AI photos; since
+// 17 Dec (owner) without the "Imagen ilustrativa" label.
 
 const display = { fontFamily: "var(--font-pimpi-display), system-ui, sans-serif" };
 const eur = (cents: number) =>
   new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(cents / 100);
 const DEFAULT_SKU = PIMPI_PACK_ORDER.find((s) => PIMPI_PACKS[s].isDefault) ?? PIMPI_PACK_ORDER[0];
 
-// Photos generated with AI (scripts/pimpi/fal-pimpi.mjs, 17 Dec 2026), always
-// marked "Imagen ilustrativa" until there is real product. Each one carries a
+// Photos generated with AI (scripts/pimpi/fal-pimpi.mjs, 17 Dec 2026); the
+// first one is the owner's, with its stars recoloured to our pink (Starface's
+// are yellow). Each one carries a
 // short benefit on top and facts below (17 Dec, the owner: explain it from
 // the first photo). Same copy rules: absorbs, protects, hands off; never
 // cures or treats acne.
 const PHOTOS: { src: string; alt: string; say: string; chips: string[] }[] = [
   {
-    src: "/pimpi/cara.webp",
-    alt: "Chica sonriendo con tres estrellas rosas en la mejilla y el mentón",
+    src: "/pimpi/hero.webp",
+    alt: "Chica con sombrero rosa y gafas de sol con dos estrellas rosas en la cara",
     say: "Absorbe, protege y evita que lo toques",
     chips: [...PIMPI_BOX.ingredients],
+  },
+  {
+    src: "/pimpi/cara.webp",
+    alt: "Chica sonriendo con tres estrellas rosas en la mejilla y el mentón",
+    say: "Tapa el grano y lo protege del roce",
+    chips: ["Absorbe", "Protege", "Manos fuera"],
   },
   {
     src: "/pimpi/kit.webp",
@@ -59,7 +66,7 @@ const PHOTOS: { src: string; alt: string; say: string; chips: string[] }[] = [
     src: "/pimpi/cara-chico.webp",
     alt: "Chico sonriendo con estrellas rosas en la frente y la mandíbula",
     say: "Para el día o mientras duermes",
-    chips: ["Absorbe", "Protege", "Manos fuera"],
+    chips: ["De día, a la vista", "Toda la noche"],
   },
   {
     src: "/pimpi/espejo.webp",
@@ -91,7 +98,7 @@ function Gallery() {
           {photo.say}
         </p>
         {/* Facts below, on a dark fade so they read on any photo */}
-        <div className="absolute inset-x-0 bottom-0 px-3 pb-2.5 pt-10" style={{ background: `linear-gradient(to top, ${C.ink}cc, transparent)` }}>
+        <div className="absolute inset-x-0 bottom-0 px-3 pb-3 pt-10" style={{ background: `linear-gradient(to top, ${C.ink}cc, transparent)` }}>
           <ul className="flex flex-wrap gap-1.5">
             {photo.chips.map((c, k) => (
               <li
@@ -104,17 +111,16 @@ function Gallery() {
               </li>
             ))}
           </ul>
-          <p className="mt-1.5 text-right text-[10px] text-white/80">Imagen ilustrativa</p>
         </div>
       </div>
-      <div className="mt-3 flex gap-1.5 sm:gap-2 justify-center">
+      <div className="mt-3 flex gap-1.5 sm:gap-2 justify-start sm:justify-center overflow-x-auto pb-1 [scrollbar-width:none]">
         {PHOTOS.map((p, j) => (
           <button
             key={p.src}
             type="button"
             onClick={() => setI(j)}
             aria-label={p.alt}
-            className="relative h-12 w-12 sm:h-16 sm:w-16 flex-shrink-0 overflow-hidden rounded-xl"
+            className="relative h-12 w-12 sm:h-14 sm:w-14 flex-shrink-0 overflow-hidden rounded-xl"
             style={{ border: `3px solid ${j === i ? C.lime : "rgba(255,255,255,0.35)"}` }}
           >
             <Image src={p.src} alt="" fill sizes="64px" className="object-cover" />
@@ -318,7 +324,6 @@ export default function PimpiProductClient() {
         <div className="mx-auto max-w-5xl px-5 grid gap-8 md:grid-cols-2 md:items-center">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] rotate-[2deg]" style={{ border: `4px solid ${C.ink}` }}>
             <Image src="/pimpi/disco.webp" alt="Chica limpiándose la mejilla con un disco limpiador" fill sizes="(max-width: 768px) 92vw, 480px" className="object-cover" />
-            <span className="absolute bottom-2 right-3 text-[11px] text-white drop-shadow">Imagen ilustrativa</span>
           </div>
           <div>
             <p className="text-sm font-bold uppercase tracking-wide" style={{ color: C.pink }}>
@@ -363,7 +368,6 @@ export default function PimpiProductClient() {
         </p>
         <div className="relative mx-auto mt-9 aspect-[4/5] max-w-sm overflow-hidden rounded-[2rem] rotate-[-2deg]" style={{ border: `4px solid ${C.ink}` }}>
           <Image src="/pimpi/amigos.webp" alt="Tres amigos riendo por la noche con estrellas rosas en la cara" fill sizes="384px" className="object-cover" />
-          <span className="absolute bottom-2 right-3 text-[11px] text-white drop-shadow">Imagen ilustrativa</span>
         </div>
       </section>
 
@@ -375,7 +379,6 @@ export default function PimpiProductClient() {
           </h2>
           <div className="relative mx-auto mt-8 aspect-[4/3] max-w-md overflow-hidden rounded-[2rem]">
             <Image src="/pimpi/mano.webp" alt="Mano despegando una estrella rosa de la lámina" fill sizes="448px" className="object-cover" />
-            <span className="absolute bottom-2 right-3 text-[11px] text-white drop-shadow">Imagen ilustrativa</span>
           </div>
           <ol className="mt-8 grid gap-4 sm:grid-cols-3">
             {PIMPI_STEPS.map((s, i) => (

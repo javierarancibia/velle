@@ -11,7 +11,7 @@ Test de demanda de ≈25 € (decidido el 17 dic 2026): ¿hay gente en España q
 **Reglas de copy:**
 - Absorbe, protege, tapa, «manos fuera». Nunca «cura», «trata», «elimina el acné» ni antes/después de curación.
 - Sin reseñas ni clientes inventados: aún no hay compradores.
-- Las fotos son de IA y llevan «Imagen ilustrativa». Todas las personas son adultas.
+- Las fotos son de IA (desde el 17 dic, por decisión del dueño, sin «Imagen ilustrativa»). Todas las personas son adultas. Estrellas siempre rosas, nunca amarillas.
 - Política de Meta sobre atributos personales: no afirmar que quien lo ve tiene granos o acné («¿Tienes acné?», «tus granos», «deja de tocarte el grano»).
 
 **Imágenes** (4:5 y 9:16), en `Apps/Pimpi/Ads/Test enero 2027/`. En todas: foto arriba, logo Pimpi, pegatina lima «Kit Pimpi · 24,95 € · 84 estrellas + 40 discos», gancho grande, botón «Resérvalo sin pagar» y «Envío gratis». En 9:16, lo importante queda fuera de las franjas que tapan los Reels.
