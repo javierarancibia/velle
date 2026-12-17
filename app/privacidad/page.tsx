@@ -46,7 +46,7 @@ export default function PrivacidadPage() {
         </li>
         <li>
           <span className="text-foreground">Reservas sin pagar:</span> si reservas un producto que aún no ha salido,
-          guardamos tu nombre, tu WhatsApp, tu email si nos lo das, el pack elegido y de qué anuncio vienes, para
+          guardamos tu nombre, tu WhatsApp, tu email si nos lo das, lo que elegiste (pack, diseño) y de qué anuncio vienes, para
           escribirte cuando esté disponible con el enlace de pago. Base legal: tu solicitud. Si no llega a salir o
           no te interesa, borramos la reserva.
         </li>

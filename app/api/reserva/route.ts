@@ -20,6 +20,9 @@ export async function POST(req: Request) {
   const product = RESERVABLE[input.productSlug];
   const pack = product?.pack(input.sku);
   if (!product || !pack) return NextResponse.json({ error: "Pack not found" }, { status: 404 });
+  // What was chosen besides the pack (tarjetas: the design), checked per product.
+  const details = product.details ? product.details(input.details) : null;
+  if (product.details && !details) return NextResponse.json({ error: "Invalid details" }, { status: 400 });
 
   const email = input.email?.trim().toLowerCase() || null;
   let reservation;
@@ -35,6 +38,7 @@ export async function POST(req: Request) {
       // Only counts with an email to write to; the wording is the server's own.
       marketingConsentText: input.marketingConsent === true && email ? product.consentText : null,
       utm: input.utm && Object.keys(input.utm).length ? input.utm : null,
+      details,
     });
   } catch (err) {
     console.error("Reservation insert failed", err);
@@ -42,7 +46,8 @@ export async function POST(req: Request) {
   }
 
   // The reservation is saved either way; a failed email must not lose it.
-  await notifyOperatorOfReservation(reservation, product.brand).catch((err) =>
+  const chosen = details && product.describe ? product.describe(details) : null;
+  await notifyOperatorOfReservation(reservation, product.brand, chosen).catch((err) =>
     console.error(`Reservation operator email failed for ${reservation.id}`, err)
   );
 

@@ -95,6 +95,9 @@ export type CodOrderRequest = z.infer<typeof codOrderRequestSchema>;
 export const reservationRequestSchema = z.object({
   productSlug: z.string().max(60),
   sku: z.string().max(40),
+  // Lo que el cliente elige además del pack (las tarjetas: el diseño). Cada
+  // producto lo comprueba en lib/reservations.ts.
+  details: z.record(z.string().max(40), z.string().max(80)).optional(),
   name: z.string().trim().min(3).max(120),
   phone: z
     .string()

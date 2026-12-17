@@ -393,6 +393,7 @@ export type ReservationRow = {
   marketing_consent_at: string | null;
   marketing_consent_text: string | null;
   utm: Record<string, string> | null;
+  details: Record<string, string> | null;
   contacted_at: string | null;
   status: "reserved" | "paid" | "canceled";
 };
@@ -407,6 +408,7 @@ export async function createReservation(input: {
   customerEmail: string | null;
   marketingConsentText: string | null;
   utm: Record<string, string> | null;
+  details: Record<string, string> | null;
 }): Promise<ReservationRow> {
   const { data, error } = await supabase
     .from("reservations")
@@ -421,6 +423,7 @@ export async function createReservation(input: {
       marketing_consent_at: input.marketingConsentText ? new Date().toISOString() : null,
       marketing_consent_text: input.marketingConsentText,
       utm: input.utm,
+      details: input.details,
     })
     .select("*")
     .single();

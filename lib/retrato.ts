@@ -3,10 +3,12 @@
 // aquí; la landing, la validación del servidor y el pedido leen de este
 // archivo.
 //
-// Test de enero 2027 (decisión del dueño, 16 dic 2026): ya no es preventa.
-// Solo pago al recibir (contrareembolso): los pedidos son la métrica para
-// decidir una importación pequeña. Sin pago con tarjeta, sin mínimo de
-// pedidos ni reembolsos, y sin "hecho a mano en Países Bajos".
+// Test de enero 2027 (decisión del dueño, 17 dic 2026): reserva sin pagar,
+// como Pimpi, a precio de impulso (4 por 12,95 €, 8 por 19,95 €). Las reservas
+// son la métrica para decidir una importación pequeña; a quien reserva le
+// escribimos por WhatsApp con el enlace de pago cuando haya tarjetas.
+// Sustituye al contrareembolso a 29,95/39,95 € del 16 dic. Sin "hecho a mano
+// en Países Bajos".
 //
 // Los diseños están hechos de antemano, uno por raza de perro o color de gato.
 // No llevan el nombre de la mascota: el producto no es personalizado.
@@ -40,22 +42,31 @@ export const EDITION = {
 export const MARKETING_CONSENT_TEXT =
   "Quiero recibir por email ofertas y novedades de Las Tarjetas de Don Chucho (Velle). Puedo darme de baja cuando quiera.";
 
+// Nota de la reserva: la página y el formulario.
+export const RESERVATION_NOTE =
+  `No pagas nada ahora. Cuando salga la primera edición (prevista a partir del ${EDITION.shipFromShort}) te escribimos por WhatsApp con el enlace de pago. Si ya no te interesa, no pasa nada.`;
+
 // ─── Packs ─────────────────────────────────────────────────
-// La clave es el SKU de product_variants.sku (migración 0009). El precio sale
-// siempre de la base de datos; aquí solo va lo que se muestra alrededor.
+// La clave es el SKU de product_variants.sku (migración 0009). Con la reserva
+// (17 dic 2026) el precio vive aquí: el servidor lo toma de PACKS al guardar
+// la reserva (lib/reservations.ts). Los precios de la base de datos (29,95 /
+// 39,95 €) eran los del contrareembolso y ya no se usan en la página.
 
 export type RetratoSku = "RETRATO-8" | "RETRATO-4";
 
-// shippingCents: lo que paga el cliente por el envío, sumado al importe a
-// pagar al recibir. 16 dic 2026 (decisión del dueño): envío gratis en los dos
+// shippingCents: lo que paga el cliente por el envío, sumado al precio. 16 dic 2026 (decisión del dueño): envío gratis en los dos
 // packs; el Pack 4 pasa de 24,95 € + 4,95 € de envío a 29,95 € (migración 0012).
 // perk: lo que da el pack más allá del precio (duración real: ~1 semana por
 // tarjeta, ver FAQ). El del Pack 8 empuja a elegirlo por algo más que el
 // precio por tarjeta.
-export const PACKS: Record<RetratoSku, { cards: number; styles: string; shippingCents: number; perk: string; badge?: string; isDefault?: boolean }> = {
-  "RETRATO-8": { cards: 8, styles: "4 personajes × 2", shippingCents: 0, perk: "Casi 2 meses de aroma, o coche y casa a la vez", badge: "Mejor valor", isDefault: true },
-  "RETRATO-4": { cards: 4, styles: "4 personajes", shippingCents: 0, perk: "Alrededor de 1 mes de aroma" },
+export const PACKS: Record<RetratoSku, { label: string; priceCents: number; cards: number; styles: string; shippingCents: number; perk: string; badge?: string; isDefault?: boolean }> = {
+  "RETRATO-8": { label: "Pack 8", priceCents: 1995, cards: 8, styles: "4 personajes × 2", shippingCents: 0, perk: "Casi 2 meses de aroma, o coche y casa a la vez", badge: "Mejor valor", isDefault: true },
+  "RETRATO-4": { label: "Pack 4", priceCents: 1295, cards: 4, styles: "4 personajes", shippingCents: 0, perk: "Alrededor de 1 mes de aroma" },
 };
+
+export function isRetratoSku(v: unknown): v is RetratoSku {
+  return v === "RETRATO-8" || v === "RETRATO-4";
+}
 
 // "Envío gratis" o "Envío 4,95 €" para un pack.
 export function shippingText(sku: RetratoSku): string {

@@ -175,7 +175,8 @@ export async function sendOrderConfirmationToCustomer(order: OrderRow): Promise<
 
 // Operator email for a reservation (17 Dec 2026): nothing to ship yet, just
 // so the operator sees it and can say thanks on WhatsApp.
-export async function notifyOperatorOfReservation(r: ReservationRow, brand: string): Promise<void> {
+// `chosen`: what was picked besides the pack, in words (tarjetas: the breed).
+export async function notifyOperatorOfReservation(r: ReservationRow, brand: string, chosen: string | null = null): Promise<void> {
   const resend = resendClient();
   const to = process.env.OPERATOR_NOTIFY_EMAIL;
   if (!resend || !to) {
@@ -188,19 +189,20 @@ export async function notifyOperatorOfReservation(r: ReservationRow, brand: stri
     r.customer_phone,
     [
       `¡Hola ${first}! Te escribimos de ${brand} 💫`,
-      `Hemos recibido tu reserva: ${r.pack_label}, ${price} con envío gratis. No tienes que pagar nada ahora.`,
-      "Te escribiremos por aquí en cuanto salga la primera tirada, con el enlace de pago y la fecha de envío.",
+      `Hemos recibido tu reserva: ${r.pack_label}${chosen ? `, ${chosen}` : ""}, ${price} con envío gratis. No tienes que pagar nada ahora.`,
+      "Te escribiremos por aquí en cuanto esté lista la primera tirada, con el enlace de pago y la fecha de envío.",
     ].join("\n")
   );
   const { error } = await resend.emails.send(
     {
       from: FROM,
       to,
-      subject: `📝 Reserva ${brand}: ${r.pack_label}, ${price}`,
+      subject: `📝 Reserva ${brand}: ${r.pack_label}${chosen ? ` · ${chosen}` : ""}, ${price}`,
       text: [
         `Nueva reserva sin pagar de ${brand}.`,
         "",
         `Pack: ${r.pack_label} (${r.sku})`,
+        ...(chosen ? [`Elegido: ${chosen}`] : []),
         `Precio: ${price}`,
         `Nombre: ${r.customer_name}`,
         `Teléfono: ${displayPhone(r.customer_phone)}`,

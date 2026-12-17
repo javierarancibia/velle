@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import CodOrderForm from "@/components/CodOrderForm";
+import ReservationForm from "@/components/ReservationForm";
 import RetratoCard from "@/components/retrato/RetratoCard";
 import { trackMetaPixelEvent } from "@/lib/metaPixel";
 import {
@@ -20,6 +20,7 @@ import {
   PACK_ORDER,
   PACKS,
   PREVIEW_BENEFIT,
+  RESERVATION_NOTE,
   RETRATO_SLUG,
   shippingText,
   type AngleId,
@@ -27,7 +28,6 @@ import {
   type DesignId,
   type RetratoSku,
 } from "@/lib/retrato";
-import type { ProductRow, ProductVariantRow } from "@/lib/types";
 
 interface Photo {
   src: string;
@@ -37,8 +37,6 @@ interface Photo {
 }
 
 interface Props {
-  product: ProductRow;
-  variants: ProductVariantRow[]; // las dos variantes con sku RETRATO-8 / RETRATO-4
   photos: Photo[]; // solo las fotos que ya existen en /public
   angle: AngleId; // titular según el anuncio (?angulo=)
   initialDesign: DesignId | null; // diseño ya elegido (?raza=)
@@ -57,21 +55,20 @@ function validate(s: { design: DesignId | null }): Errors {
   return e;
 }
 
-export default function RetratoProductClient({ product, variants, photos, angle, initialDesign }: Props) {
-  const packs = PACK_ORDER
-    .map((sku) => ({ sku, variant: variants.find((v) => v.sku === sku) }))
-    .filter((p): p is { sku: RetratoSku; variant: ProductVariantRow } => Boolean(p.variant));
+// Reserva sin pagar (17 dic 2026): packs y precios de lib/retrato.ts.
+const packs = PACK_ORDER.map((sku) => ({ sku, priceCents: PACKS[sku].priceCents }));
 
+export default function RetratoProductClient({ photos, angle, initialDesign }: Props) {
   const [sku, setSku] = useState<RetratoSku>(packs.find((p) => PACKS[p.sku].isDefault)?.sku ?? packs[0].sku);
   const [design, setDesign] = useState<DesignId | null>(initialDesign);
   const [submitted, setSubmitted] = useState(false);
-  // Formulario de pago al recibir abierto (16 dic 2026: único modo de pedir).
-  const [codOpen, setCodOpen] = useState(false);
+  // Formulario de reserva abierto.
+  const [formOpen, setFormOpen] = useState(false);
   const [previewStyle, setPreviewStyle] = useState<CardStyleId>("alpino");
   const [photoIndex, setPhotoIndex] = useState<number | null>(null); // null = vista previa
 
   const selected = packs.find((p) => p.sku === sku) ?? packs[0];
-  const price = selected.variant.price_cents;
+  const price = selected.priceCents;
   // Los errores solo se muestran tras el primer intento, y se actualizan
   // mientras se corrige.
   const errors: Errors = submitted ? validate({ design }) : {};
@@ -83,7 +80,7 @@ export default function RetratoProductClient({ product, variants, photos, angle,
   useEffect(() => {
     trackMetaPixelEvent("ViewContent", {
       content_ids: [selected.sku],
-      content_name: product.name,
+      content_name: BRAND_NAME,
       content_type: "product",
       value: price / 100,
       currency: "EUR",
@@ -115,8 +112,8 @@ export default function RetratoProductClient({ product, variants, photos, angle,
     setPhotoIndex(null);
   }
 
-  // Abre el formulario de pago al recibir (el mismo del cuadro). El pedido
-  // lo crea /api/cod; la compra se cuenta en Meta en la página de gracias.
+  // Abre el formulario de reserva. La reserva la guarda /api/reserva; el
+  // formulario cuenta un Lead en Meta.
   function handleOrder() {
     setSubmitted(true);
     if (validate({ design }).design) {
@@ -125,13 +122,13 @@ export default function RetratoProductClient({ product, variants, photos, angle,
     }
     trackMetaPixelEvent("InitiateCheckout", {
       content_ids: [selected.sku],
-      content_name: product.name,
+      content_name: BRAND_NAME,
       content_type: "product",
       value: (price + PACKS[selected.sku].shippingCents) / 100,
       currency: "EUR",
       num_items: 1,
     });
-    setCodOpen(true);
+    setFormOpen(true);
   }
 
   // Lo que cuesta de más el Pack 8 frente al Pack 4, con envío. Va dentro de
@@ -141,13 +138,13 @@ export default function RetratoProductClient({ product, variants, photos, angle,
   const small = packs.find((p) => p.sku === "RETRATO-4");
   const bigExtraCents =
     big && small
-      ? big.variant.price_cents + PACKS[big.sku].shippingCents - (small.variant.price_cents + PACKS[small.sku].shippingCents)
+      ? big.priceCents + PACKS[big.sku].shippingCents - (small.priceCents + PACKS[small.sku].shippingCents)
       : null;
-  const buttonLabel = `Pedir · pago al recibir · ${eurES(price)}`;
+  const buttonLabel = `Reservar sin pagar · ${eurES(price)}`;
   const activePhoto = photoIndex === null ? null : photos[photoIndex];
   // Precio por tarjeta del pack más grande, para el beneficio "asequible".
   const bestPack = packs.reduce((a, b) => (PACKS[b.sku].cards > PACKS[a.sku].cards ? b : a));
-  const perCard = eurES(Math.round(bestPack.variant.price_cents / PACKS[bestPack.sku].cards));
+  const perCard = eurES(Math.round(bestPack.priceCents / PACKS[bestPack.sku].cards));
   const benefit = (activePhoto ? activePhoto.benefit : PREVIEW_BENEFIT).replace("{porTarjeta}", perCard);
   const errorText = (f: Field) =>
     errors[f] ? (
@@ -257,7 +254,7 @@ export default function RetratoProductClient({ product, variants, photos, angle,
 
         <div id="reservar" className="scroll-mt-6">
           <p className="text-xs uppercase tracking-[0.2em]" style={{ color: C.red }}>
-            Primera edición · Pago al recibir
+            Primera edición · Reserva sin pagar
           </p>
           <h1 className="mt-2 text-4xl sm:text-5xl leading-[1.05]" style={{ ...serif, fontWeight: 600 }}>
             {BRAND_NAME}
@@ -289,7 +286,7 @@ export default function RetratoProductClient({ product, variants, photos, angle,
           <fieldset className="mt-6">
             <legend className="text-sm font-medium mb-3">1. Elige tu pack</legend>
             <div className="space-y-3" role="radiogroup">
-              {packs.map(({ sku: s, variant }) => {
+              {packs.map(({ sku: s, priceCents }) => {
                 const pack = PACKS[s];
                 const isSel = s === sku;
                 // El pack con insignia (Pack 8) resalta aunque no esté elegido.
@@ -316,7 +313,7 @@ export default function RetratoProductClient({ product, variants, photos, angle,
                       {isSel ? <span className="w-2 h-2 rounded-full" style={{ background: C.teal }} /> : null}
                     </span>
                     <span className="flex-1 min-w-0">
-                      <span className="block font-medium">{variant.label}</span>
+                      <span className="block font-medium">{pack.label}</span>
                       <span className="block text-xs opacity-70 mt-0.5">
                         {pack.cards} tarjetas · {pack.styles}
                       </span>
@@ -330,8 +327,8 @@ export default function RetratoProductClient({ product, variants, photos, angle,
                       ) : null}
                     </span>
                     <span className="text-right flex-shrink-0">
-                      <span className="block font-medium">{eurES(variant.price_cents)}</span>
-                      <span className="block text-xs opacity-70">{eurES(Math.round(variant.price_cents / pack.cards))} por tarjeta</span>
+                      <span className="block font-medium">{eurES(priceCents)}</span>
+                      <span className="block text-xs opacity-70">{eurES(Math.round(priceCents / pack.cards))} por tarjeta</span>
                       <span className="block text-xs mt-0.5" style={{ color: pack.shippingCents === 0 ? C.teal : undefined, opacity: pack.shippingCents === 0 ? 1 : 0.7, fontWeight: pack.shippingCents === 0 ? 600 : undefined }}>
                         {shippingText(s)}
                       </span>
@@ -354,10 +351,9 @@ export default function RetratoProductClient({ product, variants, photos, angle,
             Aroma: <strong>{EDITION.scent}</strong>
           </p>
 
-          {/* Fecha de envío real, a la vista antes de pedir. */}
+          {/* Qué pasa al reservar, a la vista antes de hacerlo. */}
           <div className="mt-5 rounded-lg px-4 py-3 text-sm leading-relaxed" style={{ background: "#efe3cc" }}>
-            <strong>Primera edición</strong> · Envío a partir del {EDITION.shipFromShort} · No pagas nada ahora: pagas al repartidor
-            cuando lo recibes.
+            <strong>Primera edición</strong> · {RESERVATION_NOTE}
           </div>
 
           <button
@@ -369,7 +365,7 @@ export default function RetratoProductClient({ product, variants, photos, angle,
           >
             {buttonLabel}
           </button>
-          <p className="mt-3 text-center text-xs opacity-70">No pagas nada ahora: pagas al repartidor al recibirlo · Cancelación gratuita antes del envío</p>
+          <p className="mt-3 text-center text-xs opacity-70">Solo tu nombre y tu WhatsApp · Sin pagar nada ahora · Envío gratis</p>
         </div>
       </section>
 
@@ -392,16 +388,21 @@ export default function RetratoProductClient({ product, variants, photos, angle,
         </button>
       </div>
 
-      {codOpen && design ? (
-        <CodOrderForm
-          variant={selected.variant}
-          onClose={() => setCodOpen(false)}
-          shippingCents={PACKS[selected.sku].shippingCents}
-          extra={{ productSlug: RETRATO_SLUG, design }}
-          note={`Enviamos la primera edición a partir del ${EDITION.shipFromShort}.`}
-          noCanarias
+      {formOpen && design ? (
+        <ReservationForm
+          productSlug={RETRATO_SLUG}
+          sku={selected.sku}
+          details={{ design }}
+          title={`Reserva tu ${PACKS[selected.sku].label}`}
+          subtitle={`${PACKS[selected.sku].cards} tarjetas · ${eurES(price)} · ${shippingText(selected.sku).toLowerCase()}`}
+          note={RESERVATION_NOTE}
+          consentText={MARKETING_CONSENT_TEXT}
+          pixelName={`${BRAND_NAME} ${PACKS[selected.sku].label}`}
+          valueCents={price}
+          theme={{ ink: C.ink, accent: C.red, soft: "#efe3cc", overlay: "rgba(43,36,32,0.55)", focus: C.teal, heading: { ...serif, fontWeight: 600 } }}
           preview={<PackPreview design={design} sku={selected.sku} />}
-          marketingConsentLabel={MARKETING_CONSENT_TEXT}
+          doneText={`Te escribiremos por WhatsApp cuando salga la primera edición (prevista a partir del ${EDITION.shipFromShort}), con el enlace de pago. No tienes que hacer nada más.`}
+          onClose={() => setFormOpen(false)}
         />
       ) : null}
     </div>
@@ -450,12 +451,16 @@ function PackPreview({ design, sku }: { design: DesignId; sku: RetratoSku }) {
 
 const FAQ: { q: string; a: string }[] = [
   {
+    q: "¿Cómo funciona la reserva?",
+    a: RESERVATION_NOTE,
+  },
+  {
     q: "¿Cuándo lo recibo?",
-    a: `Enviamos la primera edición a partir del ${EDITION.shipFrom}, con seguimiento. Antes te escribimos por WhatsApp para confirmar tu pedido. Si hubiera cualquier retraso, te avisamos y puedes cancelar sin coste.`,
+    a: `La primera edición sale a partir del ${EDITION.shipFrom}. Cuando pagas, te la enviamos por correo en un sobre. Si hubiera cualquier retraso, te avisamos por WhatsApp.`,
   },
   {
     q: "¿Cómo se paga?",
-    a: "Al recibirlo: pagas al repartidor cuando te llega. No pagas nada al hacer el pedido.",
+    a: "Al reservar no pagas nada. Cuando salga la primera edición te mandamos por WhatsApp un enlace de pago seguro, y te la enviamos en cuanto pagas.",
   },
   {
     q: "¿Cuánto dura el aroma?",
@@ -466,8 +471,8 @@ const FAQ: { q: string; a: string }[] = [
     a: "No. Es un ambientador: perfuma el espacio con un aroma suave a algodón limpio, pero no elimina olores.",
   },
   {
-    q: "¿Puedo cancelar?",
-    a: "Sí, gratis y en cualquier momento antes del envío: como no has pagado nada, no hay nada que devolver. Escríbenos a info@velle.es o por WhatsApp con tu número de pedido.",
+    q: "¿Y si cambio de idea?",
+    a: "No pasa nada: una reserva no te compromete a nada. Si ya no te interesa, no pagues el enlace o escríbenos por WhatsApp o a info@velle.es y la borramos.",
   },
   {
     q: "¿Se puede devolver?",
@@ -505,8 +510,8 @@ function Sections({ photos }: { photos: Photo[] }) {
         </h2>
         <ol className="mt-8 grid gap-6 sm:grid-cols-3">
           {[
-            ["Eliges", "El diseño de tu raza de perro o de tu gato, y el pack."],
-            ["Lo recibes", "Te llega en un sobre y pagas al repartidor. Sin pagar nada por adelantado."],
+            ["Reservas", "Eliges el diseño de tu raza de perro o de tu gato y el pack, y dejas tu WhatsApp. Sin pagar nada."],
+            ["Lo recibes", "Cuando sale la primera edición te mandamos el enlace de pago, y te llega por correo en un sobre."],
             ["Lo cuelgas", "En el coche, el armario o la entrada. Cuando una tarjeta se apaga, cuelgas la siguiente."],
           ].map(([t, d], i) => (
             <li key={t} className="rounded-xl bg-white/70 p-6 text-center">
@@ -571,7 +576,7 @@ function Sections({ photos }: { photos: Photo[] }) {
           <ul className="mt-4 space-y-1.5 text-sm">
             <li>✓ Llega en un sobre, listo para regalar</li>
             <li>✓ 4 personajes de su raza: uno nuevo cada semana</li>
-            <li>✓ Envío gratis y pago al recibir</li>
+            <li>✓ Envío gratis</li>
           </ul>
         </div>
       </section>
@@ -640,8 +645,8 @@ function Sections({ photos }: { photos: Photo[] }) {
             <li>
               ✓ Envío gratis a España peninsular y Baleares.
             </li>
-            <li>✓ Con seguimiento, en un sobre. Pagas al repartidor al recibirlo.</li>
-            <li>✓ Envío a partir del {EDITION.shipFrom}.</li>
+            <li>✓ Por correo, en un sobre.</li>
+            <li>✓ Primera edición prevista a partir del {EDITION.shipFrom}.</li>
             <li>✗ De momento no enviamos a Canarias, Ceuta ni Melilla.</li>
           </ul>
         </div>
