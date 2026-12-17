@@ -10,8 +10,8 @@ Estado al 16 dic 2026: la página vende solo con pago al recibir (Pack 8 por def
 - [ ] Durante el test: confirmar por WhatsApp cada pedido contrareembolso y comparar con las compras que cuenta Meta.
 - [ ] Al terminar (17 ene): leer CTR, CPM, coste por clic, coste por formulario abierto y coste por pedido de cada avatar. Después, el correo de "confirmar o cancelar" a los que pidieron.
 - [ ] Antes de mandar la primera oferta por email: enlace para darse de baja que funcione.
-- [ ] Si hay envíos: adaptar a las tarjetas los correos "en preparación" y "enviado" (hoy solo existen para el cuadro).
-- [ ] Guardar en git los informes de investigación del 15 dic (`docs/marketing/*-2026-12-15.html`, `marca-cliente.json`).
+- [x] Correos "en preparación" y "enviado" adaptados a las tarjetas (17 dic). Falta que el dueño fije el plazo de entrega real (`EDITION.deliveryTime`, hoy "3–5 días laborables" provisional).
+- [x] Informes de investigación del 15 dic guardados en git (17 dic).
 - [ ] 2.ª ronda: el avatar "Quien regala" y los vídeos del ángulo que gane (guiones en el anexo del plan).
 
 ## Cash on delivery (contrareembolso) — live 17 Nov 2026
