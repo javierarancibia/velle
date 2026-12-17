@@ -130,4 +130,4 @@ export const PIMPI_FAQ = [
 
 // Casilla de ofertas por email en el formulario de reserva. Sin marcar.
 export const PIMPI_MARKETING_CONSENT_TEXT =
-  "Quiero recibir por email ofertas y novedades de Pimpi (Velle). Puedo darme de baja cuando quiera.";
+  "Quiero recibir por email ofertas y novedades de Pimpi. Puedo darme de baja cuando quiera.";
