@@ -14,5 +14,5 @@ export const LEGAL = {
   address: "Schinkelstraat 200, 3061 MN Rotterdam, Países Bajos",
   email: "info@velle.es",
   site: "velle.es",
-  updated: "12 de noviembre de 2026",
+  updated: "17 de diciembre de 2026",
 };

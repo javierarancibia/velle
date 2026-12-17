@@ -376,3 +376,54 @@ export async function insertFormEvent(row: {
   });
   if (error) throw error;
 }
+
+// ─── Reservations (migración 0016) ─────────────────────────
+
+export type ReservationRow = {
+  id: string;
+  created_at: string;
+  product_slug: string;
+  sku: string;
+  pack_label: string;
+  price_cents: number;
+  currency: string;
+  customer_name: string;
+  customer_phone: string;
+  customer_email: string | null;
+  marketing_consent_at: string | null;
+  marketing_consent_text: string | null;
+  utm: Record<string, string> | null;
+  contacted_at: string | null;
+  status: "reserved" | "paid" | "canceled";
+};
+
+export async function createReservation(input: {
+  productSlug: string;
+  sku: string;
+  packLabel: string;
+  priceCents: number;
+  customerName: string;
+  customerPhone: string;
+  customerEmail: string | null;
+  marketingConsentText: string | null;
+  utm: Record<string, string> | null;
+}): Promise<ReservationRow> {
+  const { data, error } = await supabase
+    .from("reservations")
+    .insert({
+      product_slug: input.productSlug,
+      sku: input.sku,
+      pack_label: input.packLabel,
+      price_cents: input.priceCents,
+      customer_name: input.customerName,
+      customer_phone: input.customerPhone,
+      customer_email: input.customerEmail,
+      marketing_consent_at: input.marketingConsentText ? new Date().toISOString() : null,
+      marketing_consent_text: input.marketingConsentText,
+      utm: input.utm,
+    })
+    .select("*")
+    .single();
+  if (error) throw error;
+  return data as ReservationRow;
+}

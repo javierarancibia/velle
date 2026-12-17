@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 // Landings de anuncios: cabecera solo con el logo, sin menú ni enlace a la
 // portada, para que quien llega de Meta no se vaya a otro producto (velle.es
 // también vende decoración religiosa). No hay carrito: se paga directamente.
-const LANDING_PATHS = ["/products/tarjetas-aromaticas"];
+const LANDING_PATHS = ["/products/tarjetas-aromaticas", "/products/parches-pimpi"];
 
 export default function SiteHeader() {
   const pathname = usePathname();

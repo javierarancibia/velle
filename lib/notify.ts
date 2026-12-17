@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 import { customerEmailBlocker } from "./customerEmails";
-import { getProductById, getVariantById, markCustomerEmailSent } from "./db";
+import { getProductById, getVariantById, markCustomerEmailSent, type ReservationRow } from "./db";
 import { buildCodOrderEmail, codConfirmationWhatsAppText, displayPhone, whatsAppLink } from "./emails/codOrder";
 import { addressLines, euros } from "./emails/shared";
 import { buildOrderConfirmationEmail } from "./emails/orderConfirmation";
@@ -171,4 +171,47 @@ export async function sendOrderConfirmationToCustomer(order: OrderRow): Promise<
   }
   if (!resendClient()) return;
   await sendCustomerEmail(order, "confirmation", { idempotencyKey: `order-confirmation/${order.id}` });
+}
+
+// Operator email for a reservation (17 Dec 2026): nothing to ship yet, just
+// so the operator sees it and can say thanks on WhatsApp.
+export async function notifyOperatorOfReservation(r: ReservationRow, brand: string): Promise<void> {
+  const resend = resendClient();
+  const to = process.env.OPERATOR_NOTIFY_EMAIL;
+  if (!resend || !to) {
+    console.warn("OPERATOR_NOTIFY_EMAIL not set — skipping operator email");
+    return;
+  }
+  const price = euros(r.price_cents, r.currency);
+  const first = r.customer_name.trim().split(/\s+/)[0];
+  const wa = whatsAppLink(
+    r.customer_phone,
+    [
+      `¡Hola ${first}! Te escribimos de ${brand} 💫`,
+      `Hemos recibido tu reserva: ${r.pack_label}, ${price} con envío gratis. No tienes que pagar nada ahora.`,
+      "Te escribiremos por aquí en cuanto salga la primera tirada, con el enlace de pago y la fecha de envío.",
+    ].join("\n")
+  );
+  const { error } = await resend.emails.send(
+    {
+      from: FROM,
+      to,
+      subject: `📝 Reserva ${brand}: ${r.pack_label}, ${price}`,
+      text: [
+        `Nueva reserva sin pagar de ${brand}.`,
+        "",
+        `Pack: ${r.pack_label} (${r.sku})`,
+        `Precio: ${price}`,
+        `Nombre: ${r.customer_name}`,
+        `Teléfono: ${displayPhone(r.customer_phone)}`,
+        `Email: ${r.customer_email ?? "—"}`,
+        `Ofertas por email: ${r.marketing_consent_at ? "sí" : "no"}`,
+        `Origen: ${r.utm ? Object.entries(r.utm).map(([k, v]) => `${k}=${v}`).join(" · ") : "—"}`,
+        "",
+        `Darle las gracias por WhatsApp (mensaje ya escrito):\n${wa}`,
+      ].join("\n"),
+    },
+    { idempotencyKey: `operator-reservation/${r.id}` }
+  );
+  if (error) throw new Error(`Resend: ${error.message}`);
 }

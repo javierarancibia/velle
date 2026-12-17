@@ -88,3 +88,21 @@ export const codOrderRequestSchema = z.object({
   marketingConsent: z.boolean().optional(),
 });
 export type CodOrderRequest = z.infer<typeof codOrderRequestSchema>;
+
+// Reserva sin pagar (17 dic 2026): producto, pack, nombre y WhatsApp; el
+// email es opcional. `website` es un honeypot. `utm` viene de la URL de la
+// página (qué anuncio la trajo), con claves y valores cortos.
+export const reservationRequestSchema = z.object({
+  productSlug: z.string().max(60),
+  sku: z.string().max(40),
+  name: z.string().trim().min(3).max(120),
+  phone: z
+    .string()
+    .trim()
+    .refine((v) => normalizeSpanishPhone(v) !== null, "Teléfono no válido"),
+  email: z.union([z.literal(""), z.string().trim().email().max(200)]).optional(),
+  marketingConsent: z.boolean().optional(),
+  website: z.string().max(0).optional(),
+  utm: z.record(z.string().max(40), z.string().max(200)).optional(),
+});
+export type ReservationRequest = z.infer<typeof reservationRequestSchema>;

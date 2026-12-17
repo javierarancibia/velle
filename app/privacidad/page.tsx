@@ -45,12 +45,18 @@ export default function PrivacidadPage() {
           tiempo que exige la normativa fiscal y mercantil. Base legal: obligación legal.
         </li>
         <li>
+          <span className="text-foreground">Reservas sin pagar:</span> si reservas un producto que aún no ha salido,
+          guardamos tu nombre, tu WhatsApp, tu email si nos lo das, el pack elegido y de qué anuncio vienes, para
+          escribirte cuando esté disponible con el enlace de pago. Base legal: tu solicitud. Si no llega a salir o
+          no te interesa, borramos la reserva.
+        </li>
+        <li>
           <span className="text-foreground">Cuando nos escribes:</span> tu email y lo que nos cuentas, para
           responderte. Base legal: tu solicitud y nuestro interés legítimo en atenderte.
         </li>
         <li>
           <span className="text-foreground">Ofertas y novedades por email:</span> solo si marcas la casilla al
-          hacer tu pedido y nos dejas tu email. Guardamos tu email, la fecha y el texto que aceptaste. Base legal:
+          hacer tu pedido o tu reserva y nos dejas tu email. Guardamos tu email, la fecha y el texto que aceptaste. Base legal:
           tu consentimiento. Puedes darte de baja cuando quieras con el enlace que va en cada email o
           escribiéndonos, y dejaremos de enviártelos.
         </li>
@@ -67,7 +73,7 @@ export default function PrivacidadPage() {
       <P>
         Los datos del pedido, mientras dure la garantía legal del producto (3 años desde la entrega). Los datos
         de facturación y contabilidad, hasta 6 años, como exige el Código de Comercio. Los mensajes que nos
-        envías, el tiempo necesario para resolver tu consulta. Tu email para ofertas, hasta que te des de baja.
+        envías, el tiempo necesario para resolver tu consulta. Las reservas sin pagar, hasta que el producto salga y te escribamos, o como mucho 6 meses. Tu email para ofertas, hasta que te des de baja.
         Pasados esos plazos, los borramos.
       </P>
 
