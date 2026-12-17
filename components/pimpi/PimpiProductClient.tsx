@@ -43,11 +43,33 @@ function Star({ size = 40, color = C.pink, className = "", style }: { size?: num
   );
 }
 
-function Logo({ color = "white", size = "text-3xl" }: { color?: string; size?: string }) {
+// The Pimpi logo (17 Dec 2026): chunky white wordmark with a hard ink shadow,
+// like a sticker, slightly tilted; the dots of both i's are stars (lime, pink).
+// Sized by font-size: pass a text-* class.
+function StarI({ color }: { color: string }) {
   return (
-    <span className={`inline-flex items-center gap-1 ${size}`} style={{ ...display, color }}>
-      Pimpi
-      <Star size={18} color={C.lime} className="-mt-4" />
+    <span className="relative inline-block">
+      ı
+      <svg viewBox="0 0 100 100" aria-hidden className="absolute left-1/2 -translate-x-1/2 top-[0.02em] w-[0.42em] h-[0.42em] rotate-12" style={{ filter: `drop-shadow(0.03em 0.03em 0 ${C.ink})` }}>
+        <path d="M50 6 L62 37 L95 38 L69 58 L78 91 L50 72 L22 91 L31 58 L5 38 L38 37 Z" fill={color} stroke={color} strokeWidth="8" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
+
+function Logo({ size = "text-6xl" }: { size?: string }) {
+  return (
+    <span
+      role="img"
+      aria-label="Pimpi"
+      className={`inline-block -rotate-3 leading-none tracking-tight ${size}`}
+      style={{ ...display, color: "white", textShadow: `0.05em 0.05em 0 ${C.ink}` }}
+    >
+      <span aria-hidden>
+        P<StarI color={C.lime} />
+        mp
+        <StarI color={C.pink} />
+      </span>
     </span>
   );
 }
@@ -202,18 +224,24 @@ export default function PimpiProductClient() {
     <div style={{ color: C.ink }}>
       {/* ─── Hero + buy box ─── */}
       <section className="relative overflow-hidden" style={{ background: C.blue }}>
-        <Star size={70} color={C.pink} className="absolute -left-6 top-[58%] md:top-10 rotate-[-15deg] opacity-90" />
+        <Star size={70} color={C.pink} className="hidden md:block absolute -left-6 top-10 rotate-[-15deg] opacity-90" />
         <Star size={34} color={C.lime} className="absolute right-6 top-6 rotate-12" />
         <Star size={52} color="white" className="absolute right-[-12px] top-1/2 rotate-[20deg] opacity-20" />
-        <Star size={28} color={C.lime} className="absolute left-1/3 bottom-6 rotate-[30deg] opacity-70" />
+        <Star size={28} color={C.lime} className="hidden md:block absolute left-1/3 bottom-6 rotate-[30deg] opacity-70" />
 
         <div className="relative mx-auto max-w-6xl px-5 py-10 sm:py-16 grid gap-10 md:grid-cols-2 md:items-center">
           <div className="md:order-1">
+            {/* On mobile the logo goes first: there is no site header here. */}
+            <div className="md:hidden mb-6 text-center">
+              <Logo size="text-6xl" />
+            </div>
             <Gallery />
           </div>
           <div className="md:order-2 text-white">
-            <Logo />
-            <h1 className="mt-4 text-5xl sm:text-6xl leading-[0.95]" style={display}>
+            <span className="hidden md:inline-block">
+              <Logo size="text-8xl" />
+            </span>
+            <h1 className="md:mt-5 text-5xl sm:text-6xl leading-[0.95]" style={display}>
               {PIMPI_HERO.title}
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-white/90">{PIMPI_HERO.intro}</p>

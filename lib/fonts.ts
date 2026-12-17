@@ -38,6 +38,7 @@ export const yellowtail = Yellowtail({
 // Pimpi (17 dic 2026): titulares redondos y gruesos de la landing.
 export const lilita = Lilita_One({
   variable: "--font-pimpi-display",
-  subsets: ["latin"],
+  // latin-ext: el logo usa la i sin punto (ı) y pone una estrella encima.
+  subsets: ["latin", "latin-ext"],
   weight: "400",
 });
