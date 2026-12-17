@@ -9,7 +9,7 @@ Estado al 16 dic 2026: la página vende solo con pago al recibir (Pack 8 por def
 - [ ] Revisar la campaña por la API (solo lectura) antes del 6 de enero: enlaces, textos, presupuestos y fechas.
 - [ ] Durante el test: confirmar por WhatsApp cada pedido contrareembolso y comparar con las compras que cuenta Meta.
 - [ ] Al terminar (17 ene): leer CTR, CPM, coste por clic, coste por formulario abierto y coste por pedido de cada avatar. Después, el correo de "confirmar o cancelar" a los que pidieron.
-- [ ] Antes de mandar la primera oferta por email: enlace para darse de baja que funcione.
+- [x] Enlace de baja (17 dic): página `/baja`, `/api/baja` (también la baja con un clic de Gmail/Hotmail) y tabla `marketing_unsubscribes` (migración 0015, la ejecuta el dueño). Al montar el primer correo de ofertas: `unsubscribeUrl()` en el pie, `unsubscribeHeaders()` en el envío y quitar `unsubscribedEmails()` de la lista (`lib/unsubscribe.ts`).
 - [x] Correos "en preparación" y "enviado" adaptados a las tarjetas (17 dic). Falta que el dueño fije el plazo de entrega real (`EDITION.deliveryTime`, hoy "3–5 días laborables" provisional).
 - [x] Informes de investigación del 15 dic guardados en git (17 dic).
 - [ ] 2.ª ronda: el avatar "Quien regala" y los vídeos del ángulo que gane (guiones en el anexo del plan).
