@@ -3,7 +3,7 @@
 import Link from "next/link";
 import CodOrderForm from "@/components/CodOrderForm";
 import { useEffect, useRef, useState } from "react";
-import { COMPARE_AT_CENTS, HAPPY_CUSTOMERS, MEDIA, REVIEWS, SIZE_LABEL, type Review } from "@/lib/cuadroJesus";
+import { COMPARE_AT_CENTS, HAPPY_CUSTOMERS, MEDIA, REVIEWS, SALE, SIZE_LABEL, type Review } from "@/lib/cuadroJesus";
 import { formatPrice } from "@/lib/format";
 import { trackMetaPixelEvent } from "@/lib/metaPixel";
 import type { ProductRow, ProductVariantRow } from "@/lib/types";
@@ -11,6 +11,9 @@ import type { ProductRow, ProductVariantRow } from "@/lib/types";
 interface Props {
   product: ProductRow;
   variants: ProductVariantRow[]; // ordered by price_cents ascending
+  // /navidad (17 Dec 2026): the variants are the sale ones, and every
+  // struck-through price is that pack's regular price (SALE.regularCents).
+  sale?: boolean;
 }
 
 // Velle's WhatsApp, digits with country code (same variable the COD success
@@ -274,7 +277,7 @@ function Accordion({ title, children, defaultOpen = false }: { title: string; ch
   );
 }
 
-export default function CuadroJesusProductClient({ product, variants }: Props) {
+export default function CuadroJesusProductClient({ product, variants, sale = false }: Props) {
   const packs = [...variants].sort((a, b) => quantityOf(a) - quantityOf(b));
   const single = packs[0];
   const bestPack = packs[packs.length - 1];
@@ -464,12 +467,18 @@ export default function CuadroJesusProductClient({ product, variants }: Props) {
             Marco de madera · Con luz LED · {SIZE_LABEL}
           </p>
           <div className="mt-4 flex items-center gap-3">
-            <span className="text-lg text-muted line-through">{eur(COMPARE_AT_CENTS)}</span>
+            <span className="text-lg text-muted line-through">{eur(sale ? SALE.regularCents[1] : COMPARE_AT_CENTS)}</span>
             <span className="text-2xl text-[#9b2c1f]">{price(single)}</span>
             <span className="rounded px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-white bg-[#c98b4f]">
-              Más vendido
+              {sale ? "Rebaja de Navidad" : "Más vendido"}
             </span>
           </div>
+          {sale ? (
+            <p className="mt-3 rounded-lg bg-[#fbf0e4] px-4 py-3 text-sm leading-relaxed">
+              <strong>Rebaja de Navidad para nuestros clientes</strong>, hasta el {SALE.endsLabel}. Un regalo con
+              mucho significado para alguien de tu familia.
+            </p>
+          ) : null}
 
           <p className="mt-5 text-muted leading-relaxed">
             Con la luz apagada, un niño camina solo. Al encenderla, aparece Jesús llevándolo de la mano:{" "}
@@ -484,7 +493,7 @@ export default function CuadroJesusProductClient({ product, variants }: Props) {
                 const qty = quantityOf(v);
                 const copy = PACK_COPY[qty] ?? { title: v.label, subtitle: "" };
                 const isSelected = v.id === selected.id;
-                const fullPriceCents = single.price_cents * qty;
+                const fullPriceCents = sale ? (SALE.regularCents[qty] ?? single.price_cents * qty) : single.price_cents * qty;
                 const savingCents = fullPriceCents - v.price_cents;
                 return (
                   <button
@@ -749,7 +758,7 @@ export default function CuadroJesusProductClient({ product, variants }: Props) {
         <div className="flex items-center gap-3 px-4 py-2.5">
           <a href="#comprar" className="min-w-0 flex-1" tabIndex={mainBuyVisible ? -1 : 0}>
             <span className="block truncate text-sm font-medium text-foreground">
-              {selected.label} · {price(selected)}
+              {PACK_COPY[quantityOf(selected)]?.title ?? selected.label} · {price(selected)}
             </span>
             <span className="block text-xs text-muted underline underline-offset-2">Cambiar pack</span>
           </a>

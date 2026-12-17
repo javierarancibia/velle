@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HAPPY_CUSTOMERS, MEDIA, PRODUCT_PATH, REVIEWS, SIZE_LABEL } from "@/lib/cuadroJesus";
+import { HAPPY_CUSTOMERS, isSaleVariant, MEDIA, PRODUCT_PATH, REVIEWS, SIZE_LABEL } from "@/lib/cuadroJesus";
 import { getActiveVariantsByProduct, getProductBySlug } from "@/lib/db";
 import { cormorant } from "@/lib/fonts";
 import { formatPrice } from "@/lib/format";
@@ -46,7 +46,7 @@ async function loadPacks(): Promise<ProductVariantRow[]> {
   try {
     const product = await getProductBySlug("cuadro-jesus");
     if (!product) return [];
-    const variants = await getActiveVariantsByProduct(product.id);
+    const variants = (await getActiveVariantsByProduct(product.id)).filter((v) => !isSaleVariant(v));
     return [...variants].sort((a, b) => (parseInt(a.label, 10) || 1) - (parseInt(b.label, 10) || 1));
   } catch (err) {
     console.error("Home: could not load cuadro-jesus prices", err);

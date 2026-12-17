@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createCodOrder, getProductBySlug, getVariantById } from "@/lib/db";
 import { notifyOperatorOfCodOrder, sendCustomerEmail } from "@/lib/notify";
 import { customerEmailBlocker } from "@/lib/customerEmails";
+import { saleVariantClosed } from "@/lib/cuadroJesus";
 import { MARKETING_CONSENT_TEXT, PACKS, RETRATO_SLUG, type RetratoSku } from "@/lib/retrato";
 import type { Personalization } from "@/lib/types";
 import { codOrderRequestSchema, normalizeSpanishPhone } from "@/lib/validation";
@@ -24,6 +25,9 @@ export async function POST(req: Request) {
   const variant = await getVariantById(input.variantId);
   if (!product || !variant || variant.product_id !== product.id || !variant.active) {
     return NextResponse.json({ error: "Variant not found" }, { status: 404 });
+  }
+  if (saleVariantClosed(variant)) {
+    return NextResponse.json({ error: "La rebaja de Navidad ha terminado" }, { status: 410 });
   }
 
   // Tarjetas: the design is required, shipping depends on the pack and is

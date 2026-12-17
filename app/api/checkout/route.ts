@@ -3,6 +3,7 @@ import { attachStripeSession, createPendingOrder, getProductBySlug, getVariantBy
 import { SHIP_COUNTRIES, SHIP_COUNTRIES_CUADRO_JESUS, stripe } from "@/lib/stripe";
 import { checkoutRequestSchema } from "@/lib/validation";
 import { designById, EDITION, PACKS } from "@/lib/retrato";
+import { isSaleVariant, SALE, saleVariantClosed } from "@/lib/cuadroJesus";
 
 export async function POST(req: Request) {
   const body = await req.json();
@@ -20,6 +21,9 @@ export async function POST(req: Request) {
   const variant = await getVariantById(variantId);
   if (!variant || variant.product_id !== product.id || !variant.active) {
     return NextResponse.json({ error: "Variant not found for this product" }, { status: 404 });
+  }
+  if (saleVariantClosed(variant)) {
+    return NextResponse.json({ error: "La rebaja de Navidad ha terminado" }, { status: 410 });
   }
 
   if (personalization.kind !== productSlug) {
@@ -65,7 +69,8 @@ export async function POST(req: Request) {
     line_items: [lineItem],
     metadata: { order_id: order.id, order_number: order.order_number },
     success_url: `${siteUrl}/checkout/success?order=${order.order_number}`,
-    cancel_url: `${siteUrl}/products/${productSlug}`,
+    // Back to the page they came from (the sale has its own).
+    cancel_url: isSaleVariant(variant) ? `${siteUrl}${SALE.path}` : `${siteUrl}/products/${productSlug}`,
     shipping_address_collection: {
       allowed_countries: spanish ? SHIP_COUNTRIES_CUADRO_JESUS : SHIP_COUNTRIES,
     },
