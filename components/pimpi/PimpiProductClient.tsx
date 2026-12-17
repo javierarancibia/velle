@@ -31,9 +31,9 @@ const eur = (cents: number) =>
   new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(cents / 100);
 const DEFAULT_SKU = PIMPI_PACK_ORDER.find((s) => PIMPI_PACKS[s].isDefault) ?? PIMPI_PACK_ORDER[0];
 
-// Photos generated with AI (scripts/pimpi/fal-pimpi.mjs, 17 Dec 2026); the
-// first one is the owner's, with its stars recoloured to our pink (Starface's
-// are yellow). Each one carries a
+// Model photos are the owner's (17 Dec 2026; the first one with its stars
+// recoloured to our pink, Starface's are yellow); product photos (kit, box,
+// hand) are AI-generated with scripts/pimpi/fal-pimpi.mjs. Each one carries a
 // short benefit on top and facts below (17 Dec, the owner: explain it from
 // the first photo). Same copy rules: absorbs, protects, hands off; never
 // cures or treats acne.
@@ -45,16 +45,16 @@ const PHOTOS: { src: string; alt: string; say: string; chips: string[] }[] = [
     chips: [...PIMPI_BOX.ingredients],
   },
   {
-    src: "/pimpi/cara.webp",
-    alt: "Chica sonriendo con tres estrellas rosas en la mejilla y el mentón",
-    say: "Tapa el grano y lo protege del roce",
-    chips: ["Absorbe", "Protege", "Manos fuera"],
-  },
-  {
     src: "/pimpi/kit.webp",
     alt: "Kit Pimpi: caja rosa de estrellas y bolsa de discos limpiadores",
     say: "El Kit: limpia la piel y ponle una estrella",
     chips: [`${PIMPI_PACKS["PIMPI-KIT"].boxes * PIMPI_BOX.stars} estrellas`, PIMPI_PADS.label, "Envío gratis"],
+  },
+  {
+    src: "/pimpi/telefono.webp",
+    alt: "Chico con bigote y gafas naranjas hablando por un móvil de tapa, con estrellas rosas en la cara",
+    say: "Un grano no es para tanto",
+    chips: ["Absorbe", "Protege", "Manos fuera"],
   },
   {
     src: "/pimpi/caja.webp",
@@ -63,16 +63,16 @@ const PHOTOS: { src: string; alt: string; say: string; chips: string[] }[] = [
     chips: ["Hidrocoloide", "Sin perfume", "Para todo tipo de piel"],
   },
   {
-    src: "/pimpi/cara-chico.webp",
-    alt: "Chico sonriendo con estrellas rosas en la frente y la mandíbula",
-    say: "Para el día o mientras duermes",
-    chips: ["De día, a la vista", "Toda la noche"],
+    src: "/pimpi/barcelona.webp",
+    alt: "Chico sonriendo en una calle con terrazas, con estrellas rosas en la frente y la cara",
+    say: "De día, a la vista, sin esconderte",
+    chips: ["De día", "Toda la noche"],
   },
   {
-    src: "/pimpi/espejo.webp",
-    alt: "Selfie en el espejo del baño con estrellas rosas en la cara",
-    say: "Un grano no es para tanto",
-    chips: ["A la vista, sin esconderte"],
+    src: "/pimpi/esponja.webp",
+    alt: "Chica guiñando un ojo con un disco limpiador en la mejilla y estrellas rosas en la cara",
+    say: "Limpia, seca y ponle una estrella",
+    chips: ["Discos limpiadores en el Kit", "Piel limpia: se pega mejor"],
   },
   {
     src: "/pimpi/mano.webp",
@@ -323,7 +323,7 @@ export default function PimpiProductClient() {
       <section className="py-14 bg-white">
         <div className="mx-auto max-w-5xl px-5 grid gap-8 md:grid-cols-2 md:items-center">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] rotate-[2deg]" style={{ border: `4px solid ${C.ink}` }}>
-            <Image src="/pimpi/disco.webp" alt="Chica limpiándose la mejilla con un disco limpiador" fill sizes="(max-width: 768px) 92vw, 480px" className="object-cover" />
+            <Image src="/pimpi/esponja.webp" alt="Chica con un disco limpiador en la mejilla y estrellas rosas en la cara" fill sizes="(max-width: 768px) 92vw, 480px" className="object-cover" />
           </div>
           <div>
             <p className="text-sm font-bold uppercase tracking-wide" style={{ color: C.pink }}>
@@ -367,7 +367,7 @@ export default function PimpiProductClient() {
           Ponle una estrella y sigue con tu día.
         </p>
         <div className="relative mx-auto mt-9 aspect-[4/5] max-w-sm overflow-hidden rounded-[2rem] rotate-[-2deg]" style={{ border: `4px solid ${C.ink}` }}>
-          <Image src="/pimpi/amigos.webp" alt="Tres amigos riendo por la noche con estrellas rosas en la cara" fill sizes="384px" className="object-cover" />
+          <Image src="/pimpi/barcelona.webp" alt="Chico sonriendo en la calle con estrellas rosas en la cara" fill sizes="384px" className="object-cover" />
         </div>
       </section>
 
