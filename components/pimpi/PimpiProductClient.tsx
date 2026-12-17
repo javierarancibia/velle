@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import ReservationForm from "@/components/ReservationForm";
 import { trackMetaPixelEvent } from "@/lib/metaPixel";
@@ -51,31 +52,38 @@ function Logo({ color = "white", size = "text-3xl" }: { color?: string; size?: s
   );
 }
 
-// The box, drawn: what you get, until real photos exist.
-function BoxMock() {
+// Photos generated with AI (scripts/pimpi/fal-pimpi.mjs, 17 Dec 2026), always
+// marked "Imagen ilustrativa" until there is real product.
+const PHOTOS = [
+  { src: "/pimpi/cara.webp", alt: "Chica sonriendo con tres estrellas rosas en la mejilla y el mentón" },
+  { src: "/pimpi/caja.webp", alt: "Caja rosa de Pimpi junto a una lámina de estrellas rosas" },
+  { src: "/pimpi/cara-chico.webp", alt: "Chico sonriendo con estrellas rosas en la frente y la mandíbula" },
+  { src: "/pimpi/espejo.webp", alt: "Selfie en el espejo del baño con estrellas rosas en la cara" },
+  { src: "/pimpi/mano.webp", alt: "Mano con uñas verde lima despegando una estrella de la lámina" },
+] as const;
+
+function Gallery() {
+  const [i, setI] = useState(0);
   return (
-    <div className="relative mx-auto w-full max-w-sm">
-      <div
-        className="relative aspect-[4/5] rounded-[2rem] p-6 shadow-[0_20px_60px_rgba(11,15,58,0.35)] overflow-hidden"
-        style={{ background: C.pink }}
-      >
-        <Logo size="text-5xl" />
-        <p className="mt-1 text-sm font-semibold uppercase tracking-wide" style={{ color: C.ink }}>
-          Parches de estrella para granos
-        </p>
-        <div className="absolute inset-x-6 bottom-6 top-32 rounded-2xl bg-white/95 p-4 grid grid-cols-4 place-items-center gap-2">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <Star key={i} size={i % 3 === 0 ? 40 : 28} color={i % 2 ? "#FFC2DA" : "#FFD9E8"} style={{ filter: "drop-shadow(0 2px 0 rgba(255,61,139,0.45))" }} />
-          ))}
-        </div>
-        <span
-          className="absolute right-5 top-5 rotate-12 rounded-full px-3 py-1 text-xs font-bold"
-          style={{ background: C.lime, color: C.ink }}
-        >
-          {PIMPI_BOX.stars} estrellas
-        </span>
+    <div className="mx-auto w-full max-w-md">
+      <div className="relative aspect-square md:aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_20px_60px_rgba(11,15,58,0.35)]" style={{ border: `4px solid ${C.ink}` }}>
+        <Image src={PHOTOS[i].src} alt={PHOTOS[i].alt} fill priority={i === 0} sizes="(max-width: 768px) 92vw, 448px" className="object-cover" />
+        <span className="absolute bottom-2 right-3 text-[11px] text-white drop-shadow">Imagen ilustrativa</span>
       </div>
-      <p className="mt-2 text-center text-[11px] text-white/70">Imagen ilustrativa</p>
+      <div className="mt-3 flex gap-2 justify-center">
+        {PHOTOS.map((p, j) => (
+          <button
+            key={p.src}
+            type="button"
+            onClick={() => setI(j)}
+            aria-label={p.alt}
+            className="relative h-14 w-14 sm:h-16 sm:w-16 overflow-hidden rounded-xl"
+            style={{ border: `3px solid ${j === i ? C.lime : "rgba(255,255,255,0.35)"}` }}
+          >
+            <Image src={p.src} alt="" fill sizes="64px" className="object-cover" />
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -200,10 +208,10 @@ export default function PimpiProductClient() {
         <Star size={28} color={C.lime} className="absolute left-1/3 bottom-6 rotate-[30deg] opacity-70" />
 
         <div className="relative mx-auto max-w-6xl px-5 py-10 sm:py-16 grid gap-10 md:grid-cols-2 md:items-center">
-          <div className="order-2 md:order-1">
-            <BoxMock />
+          <div className="md:order-1">
+            <Gallery />
           </div>
-          <div className="order-1 md:order-2 text-white">
+          <div className="md:order-2 text-white">
             <Logo />
             <h1 className="mt-4 text-5xl sm:text-6xl leading-[0.95]" style={display}>
               {PIMPI_HERO.title}
@@ -267,6 +275,10 @@ export default function PimpiProductClient() {
         <p className="mt-5 text-lg font-semibold" style={{ color: C.ink }}>
           Ponle una estrella y sigue con tu día.
         </p>
+        <div className="relative mx-auto mt-9 aspect-[4/5] max-w-sm overflow-hidden rounded-[2rem] rotate-[-2deg]" style={{ border: `4px solid ${C.ink}` }}>
+          <Image src="/pimpi/amigos.webp" alt="Tres amigos riendo por la noche con estrellas rosas en la cara" fill sizes="384px" className="object-cover" />
+          <span className="absolute bottom-2 right-3 text-[11px] text-white drop-shadow">Imagen ilustrativa</span>
+        </div>
       </section>
 
       {/* ─── How to use ─── */}
@@ -275,7 +287,11 @@ export default function PimpiProductClient() {
           <h2 className="text-4xl sm:text-5xl text-center" style={{ ...display, color: C.blue }}>
             Cómo se usa
           </h2>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-3">
+          <div className="relative mx-auto mt-8 aspect-[4/3] max-w-md overflow-hidden rounded-[2rem]">
+            <Image src="/pimpi/mano.webp" alt="Mano despegando una estrella rosa de la lámina" fill sizes="448px" className="object-cover" />
+            <span className="absolute bottom-2 right-3 text-[11px] text-white drop-shadow">Imagen ilustrativa</span>
+          </div>
+          <ol className="mt-8 grid gap-4 sm:grid-cols-3">
             {PIMPI_STEPS.map((s, i) => (
               <li key={s} className="rounded-3xl p-6" style={{ background: C.paper }}>
                 <span
