@@ -33,19 +33,37 @@ function StarI({ color }: { color: string }) {
   );
 }
 
-export function Logo({ size = "text-6xl" }: { size?: string }) {
+// color: the letters (white on dark backgrounds, blue on white ones).
+// stars: the two i-dots; change them on a lime or pink background.
+export function Logo({ size = "text-6xl", color = "white", stars = [C.lime, C.pink] }: { size?: string; color?: string; stars?: [string, string] }) {
   return (
     <span
       role="img"
       aria-label="Pimpi"
       className={`inline-block -rotate-3 leading-none tracking-tight ${size}`}
-      style={{ ...display, color: "white", textShadow: `0.05em 0.05em 0 ${C.ink}` }}
+      style={{ ...display, color, textShadow: `0.05em 0.05em 0 ${C.ink}` }}
     >
       <span aria-hidden>
-        P<StarI color={C.lime} />
+        P<StarI color={stars[0]} />
         mp
-        <StarI color={C.pink} />
+        <StarI color={stars[1]} />
       </span>
     </span>
+  );
+}
+
+// A text with the logo in place of the word "Pimpi" (17 Dec 2026, the owner):
+// "Kit Pimpi" → "Kit " + logo. The logo scales with the surrounding text.
+export function BrandText({ text, color = "white", scale = "text-[1.25em]", stars }: { text: string; color?: string; scale?: string; stars?: [string, string] }) {
+  const parts = text.split("Pimpi");
+  return (
+    <>
+      {parts.map((part, i) => (
+        <span key={i}>
+          {part}
+          {i < parts.length - 1 ? <Logo size={scale} color={color} stars={stars} /> : null}
+        </span>
+      ))}
+    </>
   );
 }

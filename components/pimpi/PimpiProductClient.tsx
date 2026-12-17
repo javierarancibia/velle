@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import ReservationForm from "@/components/ReservationForm";
-import { Logo, Star } from "@/components/pimpi/PimpiLogo";
+import { BrandText, Logo, Star } from "@/components/pimpi/PimpiLogo";
 import { trackMetaPixelEvent } from "@/lib/metaPixel";
 import {
   PIMPI_BENEFITS,
@@ -167,7 +167,7 @@ function PackPicker({ selected, onSelect }: { selected: PimpiSku; onSelect: (s: 
             </span>
             <span className="flex-1">
               <span className="block text-lg" style={display}>
-                {p.label}
+                <BrandText text={p.label} color={on ? C.blue : "white"} />
               </span>
               <span className="block text-xs opacity-80">{pimpiContents(sku)}</span>
               {p.pads ? (
@@ -195,7 +195,7 @@ function PimpiReservation({ sku, onClose }: { sku: PimpiSku; onClose: () => void
     <ReservationForm
       productSlug={PIMPI_SLUG}
       sku={sku}
-      title={pack.pads ? `Reserva tu ${pack.label}` : `Reserva ${pack.boxes > 1 ? `tus ${pack.label}` : "tu caja"}`}
+      title={<BrandText text={pack.pads ? `Reserva tu ${pack.label}` : `Reserva ${pack.boxes > 1 ? `tus ${pack.label}` : "tu caja"}`} color={C.blue} />}
       subtitle={`${pimpiContents(sku)} · ${eur(pack.priceCents)} · envío gratis`}
       note={PIMPI_RESERVATION_NOTE}
       consentText={PIMPI_MARKETING_CONSENT_TEXT}
@@ -326,10 +326,13 @@ export default function PimpiProductClient() {
             <Image src="/pimpi/esponja.webp" alt="Chica con un disco limpiador en la mejilla y estrellas rosas en la cara" fill sizes="(max-width: 768px) 92vw, 480px" className="object-cover" />
           </div>
           <div>
-            <p className="text-sm font-bold uppercase tracking-wide" style={{ color: C.pink }}>
-              El Kit Pimpi
+            <p className="flex items-end gap-2.5" aria-label="El Kit Pimpi">
+              <span aria-hidden className="text-3xl leading-none pb-1" style={{ ...display, color: C.pink }}>
+                El Kit
+              </span>
+              <Logo size="text-5xl" color={C.blue} />
             </p>
-            <h2 className="mt-2 text-4xl sm:text-5xl leading-[0.95]" style={{ ...display, color: C.blue }}>
+            <h2 className="mt-4 text-4xl sm:text-5xl leading-[0.95]" style={{ ...display, color: C.blue }}>
               Limpia. Seca. Estrella.
             </h2>
             <p className="mt-4 leading-relaxed">
@@ -411,7 +414,7 @@ export default function PimpiProductClient() {
           className="mt-7 rounded-full px-10 py-4 text-xl"
           style={{ ...display, background: C.lime, color: C.ink, boxShadow: `0 6px 0 ${C.ink}` }}
         >
-          Reservar {pack.label} · {eur(pack.priceCents)}
+          Reservar <BrandText text={pack.label} color={C.blue} stars={[C.pink, "white"]} /> · {eur(pack.priceCents)}
         </button>
       </section>
 
@@ -447,7 +450,7 @@ export default function PimpiProductClient() {
         <div className="flex items-center gap-3 px-4 py-3">
           <a href="#reservar" className="flex-1 min-w-0 text-white" tabIndex={ctaVisible ? -1 : 0}>
             <span className="block truncate" style={display}>
-              {pack.label} · {eur(pack.priceCents)}
+              <BrandText text={pack.label} /> · {eur(pack.priceCents)}
             </span>
             <span className="block text-xs text-white/70 underline underline-offset-2">Cambiar pack</span>
           </a>

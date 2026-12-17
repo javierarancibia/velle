@@ -24,7 +24,7 @@ interface Props {
   productSlug: string;
   sku: string;
   details?: Record<string, string>;
-  title: string; // "Reserva tus 3 cajas"
+  title: ReactNode; // "Reserva tus 3 cajas" (may carry a logo)
   subtitle: string; // "96 estrellas · 19,95 € · envío gratis"
   note: string; // what happens next, above the fields
   consentText: string; // shown only when there is an email
