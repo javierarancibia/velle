@@ -8,6 +8,15 @@
 // No usar amarillo con carita sonriente ni copiar envases, nombres, textos o
 // fotos de otra marca.
 //
+// Kit (17 dic 2026, decisión del dueño): el pack grande lleva además 40
+// discos limpiadores con nuestra marca, para subir el pedido medio. Son los
+// de un proveedor de Alibaba (bolsa plana de 40, ≈140 g, ≈1,06 €), que entran
+// en el sobre. Llevan cúrcuma, vitamina C y ácido kójico: el kójico está
+// limitado en la UE al 1 % en productos de cara (Reglamento 2024/996), así que
+// antes de vender de verdad hay que pedir la fórmula y los papeles de
+// cosmético. Textos de los discos: limpian y preparan la piel para la
+// estrella; nunca "aclaran manchas", "blanquean" ni "iluminan".
+//
 // Promesas: el hidrocoloide absorbe, protege y ayuda a no tocar el grano.
 // Nunca "cura", "elimina" ni "trata el acné": eso es una afirmación médica.
 
@@ -30,15 +39,25 @@ export const PIMPI_BOX = {
   sizes: "2 tamaños",
 } as const;
 
-export type PimpiSku = "PIMPI-1" | "PIMPI-3";
+export const PIMPI_PADS = { count: 40, label: "40 discos limpiadores" } as const;
+
+export type PimpiSku = "PIMPI-KIT" | "PIMPI-3" | "PIMPI-1";
 
 // Precio de lanzamiento, sin precio "antes" tachado: no ha habido otro
-// precio (Omnibus). Envío gratis en los dos.
-export const PIMPI_PACKS: Record<PimpiSku, { label: string; boxes: number; priceCents: number; badge?: string; isDefault?: boolean }> = {
-  "PIMPI-3": { label: "3 cajas", boxes: 3, priceCents: 1995, badge: "Más popular", isDefault: true },
-  "PIMPI-1": { label: "1 caja", boxes: 1, priceCents: 995 },
+// precio (Omnibus). Envío gratis en todos. El Kit va primero y elegido; el
+// pack de 3 cajas solo, al lado, hace que el Kit se vea como la mejor compra.
+export const PIMPI_PACKS: Record<PimpiSku, { label: string; boxes: number; pads: boolean; priceCents: number; badge?: string; isDefault?: boolean }> = {
+  "PIMPI-KIT": { label: "Kit Pimpi", boxes: 3, pads: true, priceCents: 2495, badge: "Más popular", isDefault: true },
+  "PIMPI-3": { label: "3 cajas", boxes: 3, pads: false, priceCents: 1995 },
+  "PIMPI-1": { label: "1 caja", boxes: 1, pads: false, priceCents: 995 },
 };
-export const PIMPI_PACK_ORDER: readonly PimpiSku[] = ["PIMPI-3", "PIMPI-1"];
+export const PIMPI_PACK_ORDER: readonly PimpiSku[] = ["PIMPI-KIT", "PIMPI-3", "PIMPI-1"];
+
+// "96 estrellas + 40 discos limpiadores"
+export function pimpiContents(sku: PimpiSku): string {
+  const p = PIMPI_PACKS[sku];
+  return `${p.boxes * PIMPI_BOX.stars} estrellas${p.pads ? ` + ${PIMPI_PADS.label}` : ""}`;
+}
 
 export function isPimpiSku(v: unknown): v is PimpiSku {
   return typeof v === "string" && v in PIMPI_PACKS;
@@ -58,7 +77,7 @@ export const PIMPI_BENEFITS = [
 ];
 
 export const PIMPI_STEPS = [
-  "Lava y seca bien la zona.",
+  "Limpia la zona con un disco limpiador (o con agua y jabón) y sécala bien: así la estrella se pega mejor.",
   "Pega la estrella encima del grano y presiona unos segundos.",
   "Déjala unas horas o toda la noche. Cuando se ponga blanca, cámbiala por otra.",
 ];
@@ -83,6 +102,10 @@ export const PIMPI_FAQ = [
   {
     q: "¿Cuántas estrellas trae cada caja?",
     a: `${PIMPI_BOX.stars} estrellas en ${PIMPI_BOX.sizes}.`,
+  },
+  {
+    q: "¿Qué son los discos limpiadores del Kit?",
+    a: `${PIMPI_PADS.count} discos empapados en un limpiador suave con cúrcuma y vitamina C, en una bolsa plana con cierre. Úsalos para limpiar la piel antes de ponerte la estrella: sobre piel limpia y seca, se pega mejor y aguanta más.`,
   },
   {
     q: "¿Cuánto cuesta el envío?",

@@ -15,6 +15,8 @@ import {
   PIMPI_MARKETING_CONSENT_TEXT,
   PIMPI_PACK_ORDER,
   PIMPI_PACKS,
+  PIMPI_PADS,
+  pimpiContents,
   PIMPI_RESERVATION_NOTE,
   PIMPI_SLUG,
   PIMPI_STEPS,
@@ -33,6 +35,7 @@ const DEFAULT_SKU = PIMPI_PACK_ORDER.find((s) => PIMPI_PACKS[s].isDefault) ?? PI
 // marked "Imagen ilustrativa" until there is real product.
 const PHOTOS = [
   { src: "/pimpi/cara.webp", alt: "Chica sonriendo con tres estrellas rosas en la mejilla y el mentón" },
+  { src: "/pimpi/kit.webp", alt: "Kit Pimpi: caja rosa de estrellas y bolsa de discos limpiadores" },
   { src: "/pimpi/caja.webp", alt: "Caja rosa de Pimpi junto a una lámina de estrellas rosas" },
   { src: "/pimpi/cara-chico.webp", alt: "Chico sonriendo con estrellas rosas en la frente y la mandíbula" },
   { src: "/pimpi/espejo.webp", alt: "Selfie en el espejo del baño con estrellas rosas en la cara" },
@@ -47,14 +50,14 @@ function Gallery() {
         <Image src={PHOTOS[i].src} alt={PHOTOS[i].alt} fill priority={i === 0} sizes="(max-width: 768px) 92vw, 448px" className="object-cover" />
         <span className="absolute bottom-2 right-3 text-[11px] text-white drop-shadow">Imagen ilustrativa</span>
       </div>
-      <div className="mt-3 flex gap-2 justify-center">
+      <div className="mt-3 flex gap-1.5 sm:gap-2 justify-center">
         {PHOTOS.map((p, j) => (
           <button
             key={p.src}
             type="button"
             onClick={() => setI(j)}
             aria-label={p.alt}
-            className="relative h-14 w-14 sm:h-16 sm:w-16 overflow-hidden rounded-xl"
+            className="relative h-12 w-12 sm:h-16 sm:w-16 flex-shrink-0 overflow-hidden rounded-xl"
             style={{ border: `3px solid ${j === i ? C.lime : "rgba(255,255,255,0.35)"}` }}
           >
             <Image src={p.src} alt="" fill sizes="64px" className="object-cover" />
@@ -103,13 +106,18 @@ function PackPicker({ selected, onSelect }: { selected: PimpiSku; onSelect: (s: 
               <span className="block text-lg" style={display}>
                 {p.label}
               </span>
-              <span className="block text-xs opacity-80">{p.boxes * PIMPI_BOX.stars} estrellas</span>
+              <span className="block text-xs opacity-80">{pimpiContents(sku)}</span>
+              {p.pads ? (
+                <span className="block text-xs font-bold mt-0.5" style={{ color: on ? C.pink : C.lime }}>
+                  Los discos, por solo {eur(p.priceCents - PIMPI_PACKS["PIMPI-3"].priceCents)} más
+                </span>
+              ) : null}
             </span>
             <span className="text-right">
               <span className="block text-xl" style={display}>
                 {eur(p.priceCents)}
               </span>
-              {p.boxes > 1 ? <span className="block text-[11px] opacity-80">{eur(Math.round(p.priceCents / p.boxes))} / caja</span> : null}
+              {p.boxes > 1 && !p.pads ? <span className="block text-[11px] opacity-80">{eur(Math.round(p.priceCents / p.boxes))} / caja</span> : null}
             </span>
           </button>
         );
@@ -124,8 +132,8 @@ function PimpiReservation({ sku, onClose }: { sku: PimpiSku; onClose: () => void
     <ReservationForm
       productSlug={PIMPI_SLUG}
       sku={sku}
-      title={`Reserva ${pack.boxes > 1 ? `tus ${pack.label}` : "tu caja"}`}
-      subtitle={`${pack.boxes * PIMPI_BOX.stars} estrellas · ${eur(pack.priceCents)} · envío gratis`}
+      title={pack.pads ? `Reserva tu ${pack.label}` : `Reserva ${pack.boxes > 1 ? `tus ${pack.label}` : "tu caja"}`}
+      subtitle={`${pimpiContents(sku)} · ${eur(pack.priceCents)} · envío gratis`}
       note={PIMPI_RESERVATION_NOTE}
       consentText={PIMPI_MARKETING_CONSENT_TEXT}
       pixelName={`${PIMPI_BRAND} ${pack.label}`}
@@ -184,7 +192,7 @@ export default function PimpiProductClient() {
         <Star size={52} color="white" className="absolute right-[-12px] top-1/2 rotate-[20deg] opacity-20" />
         <Star size={28} color={C.lime} className="hidden md:block absolute left-1/3 bottom-6 rotate-[30deg] opacity-70" />
 
-        <div className="relative mx-auto max-w-6xl px-5 py-10 sm:py-16 grid gap-10 md:grid-cols-2 md:items-center">
+        <div className="relative mx-auto max-w-6xl px-5 py-10 sm:py-16 grid gap-10 grid-cols-[minmax(0,1fr)] md:grid-cols-2 md:items-center">
           <div className="md:order-1">
             {/* On mobile the logo goes first: there is no site header here. */}
             <div className="md:hidden mb-6 text-center">
@@ -244,6 +252,44 @@ export default function PimpiProductClient() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── The kit ─── */}
+      <section className="py-14 bg-white">
+        <div className="mx-auto max-w-5xl px-5 grid gap-8 md:grid-cols-2 md:items-center">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] rotate-[2deg]" style={{ border: `4px solid ${C.ink}` }}>
+            <Image src="/pimpi/disco.webp" alt="Chica limpiándose la mejilla con un disco limpiador" fill sizes="(max-width: 768px) 92vw, 480px" className="object-cover" />
+            <span className="absolute bottom-2 right-3 text-[11px] text-white drop-shadow">Imagen ilustrativa</span>
+          </div>
+          <div>
+            <p className="text-sm font-bold uppercase tracking-wide" style={{ color: C.pink }}>
+              El Kit Pimpi
+            </p>
+            <h2 className="mt-2 text-4xl sm:text-5xl leading-[0.95]" style={{ ...display, color: C.blue }}>
+              Limpia. Seca. Estrella.
+            </h2>
+            <p className="mt-4 leading-relaxed">
+              Con piel limpia y seca, la estrella se pega mejor y aguanta más. Por eso el Kit trae, además de las 3 cajas,{" "}
+              {PIMPI_PADS.count} discos limpiadores con cúrcuma y vitamina C.
+            </p>
+            <ul className="mt-4 space-y-1.5 font-semibold">
+              <li>★ {pimpiContents("PIMPI-KIT")}</li>
+              <li>★ Los discos, por solo {eur(PIMPI_PACKS["PIMPI-KIT"].priceCents - PIMPI_PACKS["PIMPI-3"].priceCents)} más que las 3 cajas</li>
+              <li>★ Todo en un sobre, con envío gratis</li>
+            </ul>
+            <button
+              type="button"
+              onClick={() => {
+                setSku("PIMPI-KIT");
+                document.getElementById("reservar")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className="mt-6 rounded-full px-8 py-4 text-xl text-white"
+              style={{ ...display, background: C.pink, boxShadow: `0 6px 0 ${C.ink}` }}
+            >
+              Quiero el Kit · {eur(PIMPI_PACKS["PIMPI-KIT"].priceCents)}
+            </button>
           </div>
         </div>
       </section>

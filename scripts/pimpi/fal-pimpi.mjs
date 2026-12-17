@@ -27,6 +27,9 @@ export const SCENES = {
   espejo: `Mirror selfie in a bright small bathroom, young adult woman in her twenties in an oversized hoodie holding her phone, three ${STAR} on her face, hair in a claw clip, playful expression, morning light plus phone flash. ${LOOK}`,
   caja: `Product flat lay from above: ${BOX} lying open next to a clear sheet of 32 ${STAR.replace(", stuck on the skin", "")} in two sizes on a white backing sheet, on an electric blue (#2340FF) background with hard flash shadows. ${LOOK}`,
   mano: `Macro close-up of a hand with short painted lime-green nails peeling one ${STAR.replace(", stuck on the skin", "")} off a white backing sheet full of pink stars, hot pink (#FF3D8B) background. ${LOOK}`,
+  // Kit (17 dic 2026): caja + bolsa plana de 40 discos limpiadores amarillos (cúrcuma).
+  kit: `Product flat lay from above on an electric blue (#2340FF) background with hard flash shadows: ${BOX}, next to a flat resealable pouch in lime green (#C8F560) with the word "Pimpi" in chunky rounded hot-pink letters, a few round textured yellow cotton cleansing pads spilling out of the pouch, and a white sheet of ${STAR.replace(", stuck on the skin", "")}. ${LOOK}`,
+  disco: `Close-up of a young adult woman in her early twenties gently wiping her cheek with a round textured yellow cotton cleansing pad, eyes half closed, fresh relaxed expression, hair pulled back with a pink headband, hot pink (#FF3D8B) seamless background. ${LOOK}`,
   amigos: `Three young adult friends in their early twenties laughing together on a city street at night, each with one or two ${STAR} on their faces, candid, direct flash, colourful jackets. ${LOOK}`,
 };
 
