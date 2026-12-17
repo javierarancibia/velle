@@ -270,11 +270,11 @@ export default function PimpiProductClient() {
             <h1 className="md:mt-5 text-5xl sm:text-6xl leading-[0.95]" style={display}>
               {PIMPI_HERO.title}
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-white/90">{PIMPI_HERO.intro}</p>
-            <ul className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
-              {["Absorbe", "Protege", "Manos fuera", "Envío gratis"].map((t) => (
-                <li key={t} className="rounded-full px-3 py-1" style={{ background: "rgba(255,255,255,0.15)" }}>
-                  ★ {t}
+            <ul className="mt-5 space-y-2.5">
+              {PIMPI_HERO.bullets.map((t, k) => (
+                <li key={t} className="flex items-start gap-3 text-lg font-semibold leading-snug">
+                  <Star size={24} color={[C.pink, C.lime, "white", C.pink][k % 4]} className="flex-shrink-0 mt-0.5" style={{ transform: `rotate(${[-12, 8, -6, 14][k % 4]}deg)` }} />
+                  {t}
                 </li>
               ))}
             </ul>

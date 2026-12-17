@@ -68,6 +68,14 @@ export function isPimpiSku(v: unknown): v is PimpiSku {
 
 export const PIMPI_HERO = {
   title: "¿Grano? Ponle una estrella.",
+  // Bajo el titular, en puntos con estrellas de colores (17 dic 2026, el dueño).
+  bullets: [
+    "Hidrocoloide con ácido salicílico y árbol de té",
+    "Absorbe y protege el grano",
+    "Te ayuda a no tocarlo",
+    "A la vista o mientras duermes",
+  ],
+  // Descripción de la página para buscadores y enlaces compartidos.
   intro:
     "Parches de hidrocoloide con forma de estrella, con ácido salicílico y árbol de té. Absorben, protegen el grano y te ayudan a no tocarlo. A la vista o mientras duermes.",
 };
